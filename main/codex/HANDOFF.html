@@ -57,7 +57,7 @@
     <link rel="search" title="Search" href="../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Nov 17, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 08, 2026"/>
   </head>
   
   
@@ -483,104 +483,62 @@ document.write(`
                   
   <section id="lego2">
 <h1>Lego2 项目交接<a class="headerlink" href="#lego2" title="Link to this heading">#</a></h1>
-<p>更新时间：2026-11-17（Asia/Shanghai）。唯一交接入口，先读<span class="xref myst">AGENTS</span>。</p>
+<p>核验日期：2026-12-08（Asia/Shanghai）。先读 <span class="xref myst">AGENTS.md</span>，本页是唯一跨会话交接入口。</p>
 <section id="id1">
 <h2>当前目标<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>本体盲走轮足越障，中央坑高度课程，参考300 mm。
-用户新录屏已查看并做离线姿态核查；当前评估先修改还是长训，建议先小幅补平地稳定姿态目标，尚待用户选择。
-用户最关注后腿借关节撑台与出坑后低机身；v1由用户commit/push保留，v2独立任务/日志。</p>
+<p>推进<strong>第二总体阶段：以速度跟踪为主的盲走越障</strong>，首个目标 300 mm。训练用中央坑和高度课程，
+正式泛化另测直线高台。第一总体阶段的高台专项路线已归档；它和本计划的“实施阶段 2”不是同一回事。</p>
 </section>
 <section id="id2">
 <h2>当前进展<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>阶段0～2和原阶段3软件核验/训练已有回传；v1两模型原始60回合/33718帧已离线核对。</p></li>
-<li><p>model1198原30 cm三速度4/10、10/10、10/10；model2197为9/10、10/10、8/10，速度误差降低但未全面改善。</p></li>
-<li><p>v2独立13项：俯仰±25°死区/侧倾保留，非轮接触-0.5/通道，平整地面最低root净空0.34 m、权重-2。</p></li>
-<li><p>v2保持actor144/critic254、动作12及资产/课程/PPO配置；阶段4未触发，正式泛化/大样本未验收。</p></li>
-<li><p>初始v2仅继承父2197 actor/归一化/分布，critic/优化器/计数新建；512环境×300更新后为model299。</p></li>
-<li><p>用户要求充分训练再比较，随后从299完整恢复训练状态，1024环境新增1900次，实际2198路径已回传。</p></li>
-<li><p>stdout核对300+1900次、3686400+46694400=50380800样本；初始actor继承v1，非同起点奖励消融。</p></li>
+<li><p>实施阶段 0～2 已完成，阶段 3 已选定阶段 5 评估候选。各版共享盲走 144/254 维观测和 12 维动作。</p></li>
+<li><p>v1～v3 的历史对照见 <a class="reference internal" href="CURRENT_STATUS.html"><span class="std std-doc">CURRENT_STATUS</span></a>，跨版本对照保留 v3/10000。</p></li>
+<li><p><strong>当前候选为 v4/<code class="docutils literal notranslate"><span class="pre">model_19999.pt</span></code></strong>，任务入口为 <code class="docutils literal notranslate"><span class="pre">Mjlab-Blind-Pit-Lego2-RewardV4</span></code>。
+扫描判平地时启用贴地、最低净空和俯仰回正。四轮有效同层支撑时即计腿姿代价。
+参数见 <a class="reference internal" href="REFACTOR_PLAN.html#61-奖励设计"><span class="std std-ref">正式计划 §6.1</span></a>。</p></li>
 </ul>
 </section>
 <section id="id3">
 <h2>最近一次开发<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
-<p>本批查看20.22 s新录屏并抽帧，起步后腿抬落/左右前腿伸展差异/出坑后前后构型不同可见。
-录像20 s处约222步（约4.44 s仿真），画面无模型SHA或腿名；不直接证明每个关节的量值/因果。
-归档9父/9候选作FK；候选高速六回合首次complete+1 s后，RF相对自身髋部的前向偏移比LF多约7.9 cm，
-持续3.4～3.6 s。所取1059帧无非轮接触/饱和，实际硬限余量≥14.16°；未推进物理时间。
-左右差异是持续构型偏置，但未发现上述窗口有必须立即中断的证据；前后原始关节角不能强制相等。
-建议先一项弱姿态回归，仅局部平地/直行/稳定时启用，过沿和转向保留自由；起步抬腿暂不罚。
-此为建议而非已采纳技术决策，未改奖励/src/PPO或开训；若用户优先v2能力上限，可选+1000受控对照。
-详见EXPERIMENT_LOG最新条目及新姿态核查JSON；原2198保持参照，后续先有限微调/评估再长训。</p>
-<p>最新用户证据目录：<code class="docutils literal notranslate"><span class="pre">/home/ajifang/zrq/backups/reward_v2_continue_20261116_scKcS4</span></code>。
-模型：<code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_blind_pit_reward_v2/2026-11-16_22-25-03_v2_continue_1024x1900_20261116_222451_3365307/model_2198.pt</span></code>。
-新SHA：<code class="docutils literal notranslate"><span class="pre">27c1bdf3a05fa3455a16932dd4d5493fef526680575caee01e31a5c0d169248c</span></code>（仅回传，未下载权重）。
-30 cm、0.3 m/s各3回合：父2197通过2/3，v2为3/3；完整出坑均3/3、failed均0。
-低净空/有效帧70.7173%→0.7126%，有效覆盖58.2882%→60.2289%；
-首次complete后非轮接触帧占比39.2894%→0，最低root-台面高度0.215999→0.338516 m。
-速度RMSE为0.025294→0.029422 m/s，略增；不能称速度也改善。
-出坑后指标不能证明后腿爬台全程无刮擦，root高度不能保证关节绝对安全。</p>
-<p>两轮归档已到diagnostics/20261117_reward_v2_continue_remote/remote_evidence_tCcuUA.tar.gz。
-SHA为775e111e57cf2e9296578f46eadcd058868059b52bccf9c709065bd80b248f4f，98成员/85文件，不含模型。
-四组比较报告hash/来源清单/实际reset/汇总重算通过，尚未逐帧动力学重建。
-本轮v2三条件均3/3（共9/9），父为3/3、1/3、2/3；顺序为3 cm/.5、30 cm/.5、30 cm/.3。
-0.5 m/s两组v2低净空约72%，出坑后最低root-台面约0.325 m；非轮接触均0，不能只推广低速结果。
-同父跨轮初态差0、来源hash同，但高台两速度通过仍1↔2，原因待轨迹核查。
-已核对临时注册固定30 cm/0.50 m/s、1环境、自动reset、Viser默认8080入口，给用户进程内指令。
-仅配置/API验证，未本地启动仿真或网页；不写远程脚本，不改src/奖励/PPO，不更新参数。
-27文件注释仍仅本地，执行AST与旧源码一致，但文本hash不同；旧清单不改，不混入远程来源证据。
-长期中文注释要求统一见<span class="xref myst">CLAUDE规范</span>。</p>
+<p>v4 从 11499 续训 8501 次至 <strong><code class="docutils literal notranslate"><span class="pre">model_19999.pt</span></code></strong>。
+固定 30 cm、0.50 m/s、seed 7/8/9 中，11499、16000、19999 各 3/3。
+末轮起步左轮最小间隙 28.7～30.6 cm，出坑约 0.40～0.44 s 开始保持俯仰 ±3°。
+用户 Viser 观察也支持 v4 较前版起步与回正改善。见<a class="reference internal" href="EXPERIMENT_LOG.html#2026-12-08-v4-长训回传及候选权重比较"><span class="std std-ref">长训记录</span></a>。</p>
 </section>
 <section id="id4">
 <h2>当前问题<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>高速0.34 m以下净空和左右约7.9 cm偏置持续；无当前姿态偏好奖励，不能保证长训自然去除。</p></li>
-<li><p>同父高台复评波动存在，跨轮实际初态差0且来源hash一致；接触复现根因仍待核查。</p></li>
-<li><p>每条件3组为初筛；本轮接触/净空方向改善，尚非正式验收、单项奖励因果或整体所有条件更优。</p></li>
-<li><p>首次trial的model299不出坑，低净空0和post-complete null不能当改善；历史结果保留，不再当最终退化结论。</p></li>
-<li><p>v2首个续训尝试zNd3XT在自备份失败，未训练；已修正cd前realpath。新scKcS4为用户已回传完成的实际运行。</p></li>
-<li><p>旧顶层上传物整理是否完成未回传；不要因续训完成而假定整理已完成。</p></li>
-<li><p>全库旧类型/lint问题未修复；本地注释批Ruff13/ty5/Pyright5问题未增减，不声称全库通过。</p></li>
+<li><p>v4/19999 出坑后略有侧倾（约 2°），seed 8 左轮支撑短时中断后仍稳定通过。
+其他速度、坑深和独立直线高台待评。</p></li>
+<li><p>阶段 4 按可重现且实际影响越障的问题触发，阶段 5 正式泛化待验收。</p></li>
 </ul>
 </section>
 <section id="id5">
 <h2>下一步任务<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
-<li><p>等用户选择先补平地稳定姿态目标或原v2受控续训；本次只核查/建议，不视为开训授权。</p></li>
-<li><p>若选新候选，核对适用条件/量级/加载边界，独立run有限验证，再决定长训；不全程强制对称。</p></li>
-<li><p>配对筛查先扩样本约10/条件，继续关注接触/净空/限位/力矩与姿态；正式验收仍待后续。</p></li>
-<li><p>保留父2197、v2模型299/2198及旧结果；正式独立高台/平地/更多命令验收待后续。</p></li>
+<li><p>以 v4/19999 为候选，按正式计划 §8 准备多坑深、独立直线高台以及平地指令和出生扰动评估。</p></li>
+<li><p>保留 v4/11499 与 v4/16000，遇到影响越台的问题时用同条件定位差异。</p></li>
+<li><p>按阶段 5 结果确认 300 mm 泛化表现，按实际需要决定是否补阶段 4 的局部改动。</p></li>
 </ol>
 </section>
 <section id="git">
 <h2>Git 与实验状态<a class="headerlink" href="#git" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>GitHub只供用户可选版本管理，是否commit/push由用户决定；服务器使用SSH/SCP直传。</p></li>
-<li><p>远程执行.sh及配套清单/包统一到<code class="docutils literal notranslate"><span class="pre">~/zrq/mjlab_lego2/docs/codex/artifacts/</span></code>，同名先备份，不再散放~/zrq。</p></li>
-<li><p>旧上传物先快照、按已知清单移入artifacts/_legacy_uploads/独立目录；冲突/相同副本都保留，不覆盖当前入口。</p></li>
-<li><p>历史Git接入方案停用；恢复资料<code class="docutils literal notranslate"><span class="pre">artifacts/git_history_before_20261115_jlp8m7cp/</span></code>禁止自动清理。</p></li>
-<li><p>源码继续~/zrq/mjlab_lego2，不删除logs/.venv/checkpoint；原始实验由EXPERIMENT_LOG维护。</p></li>
-<li><p>历史phase3/reset_fix包含旧上下文，不重放覆盖当前交接；trial_v2冻结包无上下文，保留原50来源hash。</p></li>
-<li><p>本地注释文本不同于远程；本批无源码同步或commit/push，Git工作区已有改动均保留。</p></li>
+<li><p>本地 <code class="docutils literal notranslate"><span class="pre">main</span></code> 的 HEAD 为 <code class="docutils literal notranslate"><span class="pre">9ae9d7f</span></code>，工作区含 v3/v4 实现、证据和文档改动。</p></li>
+<li><p><a class="reference download internal" download="" href="../_downloads/b2607b97d69ae05cc86651a95ea56f6b/v4_long_eval_AmcY5V.tar.gz"><span class="xref download myst">最新长训原包</span></a> 与配套清单已核对。
+远端目录、SCP/SSH、备份及 screen 规则见<a class="reference internal" href="PROJECT_CONTEXT.html#同步训练与回放约定"><span class="std std-ref">项目约定</span></a>。</p></li>
 </ul>
 </section>
 <section id="id6">
 <h2>需要进一步查阅的文档<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="CURRENT_STATUS.html"><span class="std std-doc">CURRENT_STATUS</span></a>：详细当前状态、工具核验和限制。</p></li>
-<li><p><a class="reference internal" href="PROJECT_CONTEXT.html"><span class="std std-doc">PROJECT_CONTEXT</span></a>：架构、SSH/screen、统一上传目录与自主版本管理。</p></li>
-<li><p><a class="reference internal" href="DECISIONS.html"><span class="std std-doc">DECISIONS</span></a>：v2奖励/加载边界/延长训练和目录决策。</p></li>
-<li><p><a class="reference internal" href="EXPERIMENT_LOG.html"><span class="std std-doc">EXPERIMENT_LOG</span></a>：实际run、SHA、回传及历史证据。</p></li>
-<li><p><a class="reference internal" href="REFACTOR_PLAN.html"><span class="std std-doc">REFACTOR_PLAN</span></a>：正式阶段及验收要求。</p></li>
-<li><p><a class="reference download internal" download="" href="../_downloads/5527bfa5a24b09f7a152428ecd18e34e/20261117_reward_v2_continue_remote_receipt.json"><span class="xref download myst">最新回执</span></a>与
-<a class="reference download internal" download="" href="../_downloads/c1f9eaf4825cc023f6f9f101ff50897d/20261117_v2_continue_collection_validation.json"><span class="xref download myst">新收集工具核验</span></a>、
-<a class="reference download internal" download="" href="../_downloads/44ac6d538e691d77044d00c14cb1e8c0/20261117_v2_downloaded_reports_analysis.json"><span class="xref download myst">已下载报告核对</span></a>及
-<a class="reference download internal" download="" href="../_downloads/f8ce9b68c09b853926b16bf77f0fdc81/20261117_v2_play_entry_validation.json"><span class="xref download myst">回放配置核验</span></a>、
-<a class="reference download internal" download="" href="../_downloads/9f610019efdf11eb0f995cb5f8b1bb16/20261117_v2_video_posture_review.json"><span class="xref download myst">新视频/姿态核查</span></a>及
-<a class="reference download internal" download="" href="../_downloads/32df628c4ebaebf8b400dcb09b7f3db9/20261117_v2_video_keyframes.jpg"><span class="xref download myst">关键帧</span></a>。</p></li>
-<li><p><a class="reference download internal" download="" href="../_downloads/6aca2ac53ccb68afef0cf42000d63ec3/20261115_model2197_comparison_analysis.json"><span class="xref download myst">v1逐帧核验</span></a>及
-<a class="reference download internal" download="" href="../_downloads/5d8359b710e1dbd3b4cfe8af1a3ee54b/20261116_v2_trial_validation.json"><span class="xref download myst">v2初始迁移核验</span></a>、
-<a class="reference download internal" download="" href="../_downloads/35150bb6394bca87be003621c687dfb9/20261116_v2_continue_validation.json"><span class="xref download myst">完整续训加载核验</span></a>。</p></li>
+<li><p><a class="reference internal" href="CURRENT_STATUS.html"><span class="std std-doc">CURRENT_STATUS</span></a>：当前候选、证据范围和待评项目。</p></li>
+<li><p><a class="reference internal" href="REFACTOR_PLAN.html"><span class="std std-doc">REFACTOR_PLAN</span></a>：§6 各版权重及迭代方式，§7 按需局部对照，§8 泛化验收。
+§7 的 v3 姿态窗口适用于历史 v3 对照，当前 v4 的门控见 §6.1。</p></li>
+<li><p><a class="reference internal" href="DECISIONS.html"><span class="std std-doc">DECISIONS</span></a>：奖励演进依据、迁移状态边界及已撤回的方案。</p></li>
+<li><p><a class="reference internal" href="EXPERIMENT_LOG.html"><span class="std std-doc">EXPERIMENT_LOG</span></a>：训练量、模型身份、原始归档、回放与逐段对照。</p></li>
+<li><p><a class="reference internal" href="PROJECT_CONTEXT.html"><span class="std std-doc">PROJECT_CONTEXT</span></a>：源码结构、SSH/Viser 工作流和第一总体阶段备份。</p></li>
 </ul>
 </section>
 </section>
@@ -652,7 +610,7 @@ By The mjlab Developers
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 17, 2026.
+  Last updated on Dec 08, 2026.
   <br/>
 </p>
   </div>

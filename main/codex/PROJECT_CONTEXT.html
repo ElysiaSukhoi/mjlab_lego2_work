@@ -57,7 +57,7 @@
     <link rel="search" title="Search" href="../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Nov 17, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 08, 2026"/>
   </head>
   
   
@@ -463,13 +463,11 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">项目目标与平台</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">框架与总体架构</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ppo">控制与PPO默认配置速查</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">源码、服务器与历史副本</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">关键源码路径</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">训练、续训与回放流程</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">技术证据与研究位置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">目标与命名</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">架构和默认配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">源码入口和日志</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">同步、训练与回放约定</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">第一总体阶段归档</a></li>
 </ul>
             </nav>
         </div>
@@ -483,290 +481,163 @@ document.write(`
                   
   <section id="lego2">
 <h1>Lego2 高台攀爬项目上下文<a class="headerlink" href="#lego2" title="Link to this heading">#</a></h1>
-<p>本文件保存长期项目事实；当前阶段和同步状态见 <a class="reference internal" href="CURRENT_STATUS.html"><span class="std std-doc">CURRENT_STATUS.md</span></a>。
-跨会话唯一交接入口为 <a class="reference internal" href="HANDOFF.html"><span class="std std-doc">HANDOFF.md</span></a>，维护规则见 <span class="xref myst">AGENTS.md</span>。</p>
-<p>更新时间：2026-11-15（Asia/Shanghai）。</p>
+<p>核订：2026-12-08（Asia/Shanghai）。本页保存长期事实与操作约定；
+<a class="reference internal" href="HANDOFF.html"><span class="std std-doc">HANDOFF.md</span></a> 是唯一交接入口，当前状态见 <a class="reference internal" href="CURRENT_STATUS.html"><span class="std std-doc">CURRENT_STATUS</span></a>。</p>
 <section id="id1">
-<h2>项目目标与平台<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>目标是让 Lego2 四足轮足机器人依靠本体感知稳定越过高台，既有目标参考为300 mm。
-任务已明确为盲走：部署 actor 不读取高度扫描、地图位置或训练接触真值；
-critic、奖励和评估可以使用训练特权信息。其他机器人80 cm演示不证明Lego2可达同一高度。</p>
-<p>原始Lego2配置关闭actor的height_scan。用户后来注释了删除扫描的语句，
-使修改后的Rough/Platform-Climb保留扫描；不能将这一修改说成原始设计。
-新路线的选择依据和适用状态由 <a class="reference internal" href="DECISIONS.html"><span class="std std-doc">DECISIONS.md</span></a> 管理；
-具体设计与验收参数查阅 <a class="reference internal" href="REFACTOR_PLAN.html"><span class="std std-doc">REFACTOR_PLAN.md</span></a>，不从本页推断已实现阶段。</p>
-</section>
-<section id="id2">
-<h2>框架与总体架构<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<h2>目标与命名<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>目标是让 Lego2 在没有地形扫描输入的情况下，依靠本体感知与轮腿协同稳定越过单级高台，首个目标 300 mm。
+部署 actor 不读高度地图、世界位置或训练接触真值；critic、奖励和诊断可使用训练特权信息。</p>
 <ul class="simple">
-<li><p>环境：mjlab <code class="docutils literal notranslate"><span class="pre">ManagerBasedRlEnv</span></code>，以manager组织观测、动作、指令、事件、奖励、课程和终止。</p></li>
-<li><p>仿真：MuJoCo + MuJoCo-Warp；原生CPU诊断与Warp动态接触验证属于不同证据。</p></li>
-<li><p>强化学习：RSL-RL PPO，现有actor/critic为MLP；配置入口为 <code class="docutils literal notranslate"><span class="pre">lego2_ppo_runner_cfg()</span></code>。</p></li>
-<li><p>控制：8个腿关节位置目标＋4个轮关节速度目标，控制周期0.02 s。
-任务配置的腿/轮scale为0.45/5；缩放不等于动作裁剪。</p></li>
-<li><p>机器人实际加载：<code class="docutils literal notranslate"><span class="pre">lego2_constants.py:get_spec()</span></code> → <code class="docutils literal notranslate"><span class="pre">xmls/lego2.xml</span></code>。
-URDF不是训练时的实时转换入口；两格式的资产修复需要分别保持一致。</p></li>
-<li><p>Rough、Flat和Platform-Climb共享机器人资产，资产变化可能影响三个任务。</p></li>
+<li><p><strong>第一总体阶段</strong>：固定高台和越台过程专项奖励，已归档。</p></li>
+<li><p><strong>第二总体阶段</strong>：速度跟踪主导、中央坑、高度课程和盲走历史。
+<a class="reference internal" href="REFACTOR_PLAN.html"><span class="std std-doc">实施计划</span></a> 的阶段 0～5 都属于第二总体阶段，其中阶段 2 指地形/课程，
+阶段 3 的 Reward v1～v4 指奖励版本。记录模型须带奖励版本，<code class="docutils literal notranslate"><span class="pre">v2/2198</span></code> 和 <code class="docutils literal notranslate"><span class="pre">v3/2198</span></code> 是不同权重。</p></li>
 </ul>
 </section>
-<section id="ppo">
-<h2>控制与PPO默认配置速查<a class="headerlink" href="#ppo" title="Link to this heading">#</a></h2>
-<p>本节整合自<a class="reference internal" href="#/home/asus/work/mjlab_doc_quarantine/20261031_approved_cleanup_b5b1f0c3/files/Jiche_Project/%E7%B2%97%E7%B3%99%E5%9C%B0%E9%9D%A2%E9%80%9F%E5%BA%A6%E8%B7%9F%E8%B8%AA/%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%E8%A7%A3%E6%9E%90.txt"><span class="xref myst">旧核心代码解析</span></a>，并于2026-10-31只读核对
-<code class="docutils literal notranslate"><span class="pre">env_cfgs.py</span></code>和<code class="docutils literal notranslate"><span class="pre">rl_cfg.py</span></code>。下表是当前源码默认值，不证明任一历史run实际采用它们；
-运行配置仍须查该run的<code class="docutils literal notranslate"><span class="pre">params/env.yaml</span></code>和<code class="docutils literal notranslate"><span class="pre">params/agent.yaml</span></code>。</p>
+<section id="id2">
+<h2>架构和默认配置<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ManagerBasedRlEnv</span></code> 按观测、动作、指令、事件、奖励、指标、课程和终止组织环境；仿真使用
+MuJoCo / MuJoCo-Warp，原生 CPU 动作诊断与 Warp 动态接触软件步进是不同证据。强化学习为 RSL-RL PPO。</p>
+<ul class="simple">
+<li><p>中央坑各版从 Rough 训练配置独立派生；控制周期 0.02 s，8 个腿位置目标和 4 个轮速度目标，
+动作乘数分别 0.45、5。运行时由 <code class="docutils literal notranslate"><span class="pre">lego2_constants.py:get_spec()</span></code> 加载 <code class="docutils literal notranslate"><span class="pre">xmls/lego2.xml</span></code>；
+URDF 是独立资产表示，训练不从 URDF 现场转换。资产变更会影响共用该机器人的任务。</p></li>
+<li><p>actor 的角速度、重力投影、腿位置偏差、全关节速度各用 5 帧，按每项从旧到新拼接；
+上一动作和前进/转向命令用当前值。actor 144 维、critic 254 维、动作 12 维。
+角速度、腿位置偏差、关节速度的输入缩放分别为 0.25、1.0、0.05。
+部署和回放需保持同一排列、缩放、动作映射和资产，不能直接加载旧 Flat/Platform-Climb 权重。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rl_cfg.py</span></code> 的 actor/critic 均为 512→256→128 MLP、ELU、独立输入归一化；
+新 actor 以高斯标准差 1.0 起步。PPO 默认每环境每轮采样 24 步、5 个 epoch、4 个 minibatch，
+clip=0.2、初始学习率 1e-3（按 KL 自适应）、entropy=0.01、gamma=0.99、GAE λ=0.95。
+默认保存间隔 50、预算 10000 次；训练入口可覆盖，实际看 run 的 <code class="docutils literal notranslate"><span class="pre">params/env.yaml</span></code>、
+<code class="docutils literal notranslate"><span class="pre">params/agent.yaml</span></code> 及 stdout。采样量是环境数×rollout×实际更新数。</p></li>
+<li><p>每步 PPO 奖励默认是原始项×权重×控制周期。<code class="docutils literal notranslate"><span class="pre">Episode_Reward/*</span></code> 按最大回合时长归一化，
+提前结束时不等于按实际时长平均。奖励、课程、通过和门控各有不同统计口径，见实施计划 §6。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>源码入口和日志<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>以下配置/奖励文件在 <code class="docutils literal notranslate"><span class="pre">src/mjlab/tasks/velocity/config/lego2/</span></code>。<code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> 注册任务，
+训练和回放入口 (<code class="docutils literal notranslate"><span class="pre">src/mjlab/scripts/train.py</span></code>、<code class="docutils literal notranslate"><span class="pre">play.py</span></code>) 按任务选择环境和 <code class="docutils literal notranslate"><span class="pre">rl_cfg.py</span></code> 的 PPO 配置。</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>配置</p></th>
-<th class="head"><p>当前默认值及含义</p></th>
+<tr class="row-odd"><th class="head"><p>奖励</p></th>
+<th class="head"><p>任务 ID</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/</span></code> 下的目录</p></th>
+<th class="head"><p>配置/实现</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>腿/轮控制</p></td>
-<td><p>腿为位置目标，轮为速度目标；动作、物理关节目标和观测缩放是不同量</p></td>
+<tr class="row-even"><td><p>v1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Mjlab-Blind-Pit-Lego2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lego2_blind_pit/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">blind_pit_env_cfg.py</span></code>；<code class="docutils literal notranslate"><span class="pre">blind_pit_curriculums.py</span></code>、<code class="docutils literal notranslate"><span class="pre">blind_pit_metrics.py</span></code> 提供共享课程与进度</p></td>
 </tr>
-<tr class="row-odd"><td><p>actor观测缩放</p></td>
-<td><p>角速度0.25、腿关节位置偏差1.0、关节速度0.05；旧任务当前保留扫描的原因见前文</p></td>
+<tr class="row-odd"><td><p>v2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Mjlab-Blind-Pit-Lego2-RewardV2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lego2_blind_pit_reward_v2/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">blind_pit_reward_v2_env_cfg.py</span></code> 配权重，<code class="docutils literal notranslate"><span class="pre">blind_pit_rewards.py</span></code> 算代价</p></td>
 </tr>
-<tr class="row-even"><td><p>actor / critic</p></td>
-<td><p>均为512→256→128 MLP，ELU，启用观测归一化</p></td>
+<tr class="row-even"><td><p>v3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Mjlab-Blind-Pit-Lego2-RewardV3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lego2_blind_pit_reward_v3/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">blind_pit_reward_v3_env_cfg.py</span></code> 继承 v2；<code class="docutils literal notranslate"><span class="pre">blind_pit_posture.py</span></code> 算稳定条件、计时和误差</p></td>
 </tr>
-<tr class="row-odd"><td><p>探索分布</p></td>
-<td><p>GaussianDistribution，初始标准差1.0，scalar标准差类型</p></td>
-</tr>
-<tr class="row-even"><td><p>PPO更新</p></td>
-<td><p>clip_param=0.2，5个learning epochs，4个mini batches</p></td>
-</tr>
-<tr class="row-odd"><td><p>学习率与探索项</p></td>
-<td><p>learning_rate=1e-3，adaptive schedule，entropy_coef=0.01</p></td>
-</tr>
-<tr class="row-even"><td><p>折扣与GAE</p></td>
-<td><p>gamma=0.99，lam=0.95</p></td>
-</tr>
-<tr class="row-odd"><td><p>更新约束</p></td>
-<td><p>desired_kl=0.01，max_grad_norm=1.0，value_loss_coef=1.0，use_clipped_value_loss=True</p></td>
-</tr>
-<tr class="row-even"><td><p>rollout与保存</p></td>
-<td><p>每环境每轮24步；save_interval=50，默认max_iterations=10000；不据此猜测实际模型编号</p></td>
+<tr class="row-odd"><td><p>v4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Mjlab-Blind-Pit-Lego2-RewardV4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lego2_blind_pit_reward_v4/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">blind_pit_reward_v4_env_cfg.py</span></code> 继承 v2；<code class="docutils literal notranslate"><span class="pre">blind_pit_rewards.py</span></code> 算扫描与机身代价，<code class="docutils literal notranslate"><span class="pre">blind_pit_posture.py</span></code> 算支撑与腿姿代价</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>采样量按“环境数×每环境rollout步数×实际完成的更新轮数”理解。
-以24步rollout为例，4096环境每轮98,304条、256环境每轮6,144条；
-若4096环境确实完成10,000轮，理论总量为983,040,000条，而非实际完成量的证明。</p>
-<p>旧解析里的腿scale常量0.25、旧奖励表及<code class="docutils literal notranslate"><span class="pre">rl_cfgs.py</span></code>写法属于历史描述；
-当前生效腿scale与实际文件名分别见前文及关键路径表。
-这些历史说明不作为新盲走任务的已实现配置，也不据奖励正负名称推断函数语义。</p>
-<p>历史已确认的本地环境为Ubuntu 22.04、RTX 4060 Laptop GPU（8 GB）、
-项目隔离的uv <code class="docutils literal notranslate"><span class="pre">.venv</span></code>、Python 3.13.16、PyTorch 2.9.0+cu128、MuJoCo 3.11.0。
-这些是既有记录，不代表每个执行环境都能访问CUDA；当次能力和验证范围记录在CURRENT_STATUS。
-远程GPU为RTX 4090（24 GB），可用显存需在实际试训前确认。</p>
+<p>旧 Rough/Flat/Platform-Climb 保留；其日志目录分别为 <code class="docutils literal notranslate"><span class="pre">lego2_velocity/rough/</span></code>、
+<code class="docutils literal notranslate"><span class="pre">lego2_velocity/flat/</span></code>、<code class="docutils literal notranslate"><span class="pre">lego2_platform_climb/</span></code>（同属 <code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/</span></code>）。
+旧 Platform-Climb 注册任务固定 15 cm，使用第一总体阶段的专项配置。
+正式计划 §8 的独立直线高台需按候选的观测、动作和评估条件核验。</p>
+<p><code class="docutils literal notranslate"><span class="pre">scripts/tools/evaluate_lego2_blind_pit.py</span></code> 的 <code class="docutils literal notranslate"><span class="pre">--reward-version</span></code> 支持 <code class="docutils literal notranslate"><span class="pre">v1</span></code>～<code class="docutils literal notranslate"><span class="pre">v4</span></code>，默认 <code class="docutils literal notranslate"><span class="pre">v1</span></code>；
+固定坑深可另指定 <code class="docutils literal notranslate"><span class="pre">--forward-speed</span></code>。当前 v4 权重评估显式传 <code class="docutils literal notranslate"><span class="pre">--reward-version</span> <span class="pre">v4</span></code>；
+<code class="docutils literal notranslate"><span class="pre">compare_lego2_reward_v2.py</span></code> 和 <code class="docutils literal notranslate"><span class="pre">compare_lego2_reward_v3.py</span></code> 用于各自的历史配对流程，
+其中 v3 比较器只接受 v3 报告。最新 v4 配对的方法和结果见 <a class="reference internal" href="EXPERIMENT_LOG.html"><span class="std std-doc">实验记录</span></a>。
+迁移入口 <code class="docutils literal notranslate"><span class="pre">train_lego2_blind_pit_reward_v2.py</span></code>、<code class="docutils literal notranslate"><span class="pre">train_lego2_blind_pit_reward_v3.py</span></code> 分别调用
+<code class="docutils literal notranslate"><span class="pre">blind_pit_warmstart.py</span></code> 和 <code class="docutils literal notranslate"><span class="pre">blind_pit_v3_warmstart.py</span></code>。同配置续训用通用训练入口；
+跨奖励迁移有不同的状态继承边界，见 <a class="reference internal" href="DECISIONS.html"><span class="std std-doc">DECISIONS</span></a>。</p>
 </section>
-<section id="id3">
-<h2>源码、服务器与历史副本<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h2>同步、训练与回放约定<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>用途</p></th>
-<th class="head"><p>路径或位置</p></th>
+<th class="head"><p>路径或设置</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>本地日常编辑与uv环境</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/home/asus/work/mjlab_lego2_work</span></code></p></td>
+<tr class="row-even"><td><p>本地唯一开发入口</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/home/asus/work/mjlab_lego2_work</span></code>，用项目 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>可选GitHub版本管理仓库</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">https://github.com/ElysiaSukhoi/mjlab_lego2_work</span></code>（私有）；不作服务器传输中转</p></td>
+<tr class="row-odd"><td><p>远程连接和训练源码</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">-p</span> <span class="pre">10395</span> <span class="pre">ajifang&#64;27.128.203.222</span></code>；<code class="docutils literal notranslate"><span class="pre">~/zrq/mjlab_lego2</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>外层研究项目</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/home/asus/work/Jiche_Project</span></code>；旧中文项目路径已迁移，非Jicha_Project</p></td>
+<tr class="row-even"><td><p>远程脚本、校验清单和上传包</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">~/zrq/mjlab_lego2/docs/codex/artifacts/</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>远程SSH</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ajifang&#64;27.128.203.222</span></code>，端口 <code class="docutils literal notranslate"><span class="pre">10395</span></code></p></td>
+<tr class="row-odd"><td><p>本地远程测试回传</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/home/asus/work/mjlab_lego2_work/docs/codex/remote_results/</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>远程训练源码</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">~/zrq/mjlab_lego2</span></code></p></td>
+<tr class="row-even"><td><p>本地回退备份与分析</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs/codex/backups/</span></code> 保存改前备份，<code class="docutils literal notranslate"><span class="pre">docs/codex/diagnostics/</span></code> 保存本地核查和派生分析</p></td>
 </tr>
-<tr class="row-odd"><td><p>远程脚本/配套上传物默认目录</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">~/zrq/mjlab_lego2/docs/codex/artifacts/</span></code>；不再上传到<code class="docutils literal notranslate"><span class="pre">~/zrq/</span></code>顶层</p></td>
-</tr>
-<tr class="row-even"><td><p>历史Git接入候选目录</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">~/zrq/mjlab_lego2_git*</span></code>；接入计划已停用，已有目录或失败现场保留，不作为训练入口</p></td>
-</tr>
-<tr class="row-odd"><td><p>旧远程只读快照</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/home/asus/work/Jiche_Project/高台训练/remote_snapshot/20261015_204549/mjlab_lego2</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>历史工作副本，非编辑入口</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/home/asus/work/Jiche_Project/高台训练/working_copy/mjlab_lego2</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>远程源码备份记录</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">~/zrq/backups/mjlab_lego2_pre_platform_climb_20261015_215244/</span></code>，内有 <code class="docutils literal notranslate"><span class="pre">source.tar.gz</span></code> 和 <code class="docutils literal notranslate"><span class="pre">remote_state.txt</span></code></p></td>
+<tr class="row-odd"><td><p>远程长训</p></td>
+<td><p>screen <code class="docutils literal notranslate"><span class="pre">zrq</span></code>；既有 RTX 4090（24 GB），实际显存、磁盘和进程状态按启动时核对</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>快照没有后来新增的platform_climb专用模块，不能代表当前远程源码。
-源码拷贝可能不含Git元数据；当次分支/HEAD可否取得及版本比较依据见CURRENT_STATUS。
-快照、备份和实验日志保留其原有来源，不把本地备份冒充远程备份。</p>
-</section>
-<section id="id4">
-<h2>关键源码路径<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
-<p>下列路径相对本地源码根目录；旧高台专用模块实际位于 <code class="docutils literal notranslate"><span class="pre">config/lego2/</span></code>。</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>功能</p></th>
-<th class="head"><p>源码路径</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>任务注册</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">src/mjlab/tasks/velocity/config/lego2/__init__.py</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Rough/Flat配置</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">src/mjlab/tasks/velocity/config/lego2/env_cfgs.py</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>盲走任务配置</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">src/mjlab/tasks/velocity/config/lego2/blind_pit_env_cfg.py</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>旧高台配置</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">src/mjlab/tasks/velocity/config/lego2/platform_climb_env_cfg.py</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>旧高台奖励/指标/终止</p></td>
-<td><p>同目录 <code class="docutils literal notranslate"><span class="pre">platform_climb_rewards.py</span></code>、<code class="docutils literal notranslate"><span class="pre">platform_climb_metrics.py</span></code>、<code class="docutils literal notranslate"><span class="pre">platform_climb_terminations.py</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>PPO配置</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">src/mjlab/tasks/velocity/config/lego2/rl_cfg.py</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>机器人加载与驱动</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">src/mjlab/asset_zoo/robots/lego2/lego2_constants.py</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>MJCF / URDF</p></td>
-<td><p>同目录 <code class="docutils literal notranslate"><span class="pre">xmls/lego2.xml</span></code> / <code class="docutils literal notranslate"><span class="pre">urdf/urdf_legowheel2.urdf</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>环境生命周期</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">src/mjlab/envs/manager_based_rl_env.py</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>观测历史</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">src/mjlab/managers/observation_manager.py</span></code>、<code class="docutils literal notranslate"><span class="pre">src/mjlab/utils/buffers/circular_buffer.py</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>地形及等级</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">src/mjlab/terrains/primitive_terrains.py</span></code>、<code class="docutils literal notranslate"><span class="pre">terrain_generator.py</span></code>、<code class="docutils literal notranslate"><span class="pre">terrain_entity.py</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>通用奖励/课程/终止</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">src/mjlab/tasks/velocity/mdp/</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>训练 / 回放</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">src/mjlab/scripts/train.py</span></code> / <code class="docutils literal notranslate"><span class="pre">src/mjlab/scripts/play.py</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>旧Platform-Climb通过deepcopy派生自Rough，保留独立注册：
-<code class="docutils literal notranslate"><span class="pre">Mjlab-Platform-Climb-Lego2</span></code>；另有 <code class="docutils literal notranslate"><span class="pre">Mjlab-Velocity-Rough-Lego2</span></code>、
-<code class="docutils literal notranslate"><span class="pre">Mjlab-Velocity-Flat-Lego2</span></code>。新任务的实施和注册状态只查CURRENT_STATUS。</p>
-<p>独立入口<code class="docutils literal notranslate"><span class="pre">Mjlab-Blind-Pit-Lego2</span></code>使用<code class="docutils literal notranslate"><span class="pre">lego2_blind_pit_env_cfg()</span></code>，日志名
-<code class="docutils literal notranslate"><span class="pre">lego2_blind_pit</span></code>。actor与critic分别deepcopy，避免基础工厂共享term造成历史污染。
-actor按角速度/重力/腿位置/全关节速度排列，各5帧；动作12维和xz命令2维只保留当前值。
-原生历史按term-major、各term内旧到新拼接，actor共144维；部分reset按环境回填新首帧。
-train/play共用工厂，play关闭actor噪声及高度课程。保持12维动作和现有PPO参数。
-最初144维盲走任务不直接迁移旧Flat/Platform模型；同接口续训/迁移需明确配置及状态处理，
-阶段验收及是否具备开训条件以CURRENT_STATUS为准。</p>
-<p>奖励v2独立入口为<code class="docutils literal notranslate"><span class="pre">Mjlab-Blind-Pit-Lego2-RewardV2</span></code>，工厂位于
-<code class="docutils literal notranslate"><span class="pre">blind_pit_reward_v2_env_cfg.py</span></code>，实验目录<code class="docutils literal notranslate"><span class="pre">lego2_blind_pit_reward_v2</span></code>；
-原<code class="docutils literal notranslate"><span class="pre">Mjlab-Blind-Pit-Lego2</span></code>继续保存v1配置。v2只调整奖励/诊断，接口和资产与v1相同，
-不得把旧模型加载新奖励配置的回放称为已学到v2；训练/效果状态查CURRENT_STATUS。
-v2迁移工具为<code class="docutils literal notranslate"><span class="pre">blind_pit_warmstart.py</span></code>和<code class="docutils literal notranslate"><span class="pre">scripts/tools/train_lego2_blind_pit_reward_v2.py</span></code>：
-仅迁移actor/归一化/动作分布，critic/优化器/计数新建，并在独立run保存迁移审计。
-通用评估器以可选reward_version区分v1/v2，默认v1；配对质量比较工具核对真实reset并记录净空/非轮接触。</p>
-<p>新任务地形由十行独立10×10 m地块组成，每块中央3×3 m单级坑，深度3～30 cm。
-origin已在坑底，出生采用origin加默认root高度0.47 m，无二次减深度。
-20 s episode保持固定vx命令，heading反馈修正yaw；训练从等级0开始。
-<code class="docutils literal notranslate"><span class="pre">blind_pit_curriculums.py</span></code>提供独立课程和局部边界：按名称匹配轮子/接触，
-用完整轮包络、轮底/接触点高度及向下接触法向确认坑沿支撑，再按单环境结果升降级。
-课程只处理已终止episode；play关闭课程，中途手动reset不更新等级。
-root超过局部4 m或轮子包络到达4.9 m时truncate，此信号不等于越障成功。</p>
-</section>
-<section id="id5">
-<h2>训练、续训与回放流程<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
-<p>2026-11-15按用户最新要求，服务器同步恢复SSH直传，GitHub仅用于用户自行决定的本地代码版本管理：
-按批修改并解释核心代码 → Codex完成本地uv验证并说明范围/未通过项 →
-提供明确文件清单、旧源码备份与SCP/SSH传输指令 → 服务器核对文件内容校验值、运行远程验证 →
-配置与功能验收通过后在screen内按阶段试训 → 记录实际结果后决定下一步。
-是否commit/push及何时进行均由用户决定，不是上述同步或验证的前置条件；Codex不自动commit/push。
-不要求每个小批次建立单独Git版本阶段，也不要求用户回传提交号后才继续机器人工作。
-GitHub连接、CI状态及Git提交号均不充当服务器传输门槛，本地与远程uv验证约定仍保留。</p>
-<p>远程编辑/训练入口继续为<code class="docutils literal notranslate"><span class="pre">~/zrq/mjlab_lego2</span></code>，用户已确认该目录无Git元数据，不要求初始化。
-此前GitHub中转、固定SHA bootstrap以及stage1下载方案均已停用，历史脚本/归档/失败现场保留。
-新/更新的远程测试.sh只执行当批验证，不包含Git下载/更新，不硬编码期望commit SHA。
-同步与验证分开；使用传输清单、实际文件SHA256和真实run配置追溯实验，不需要为同步创建提交。
-远程.sh及配套清单/包统一传到<code class="docutils literal notranslate"><span class="pre">~/zrq/mjlab_lego2/docs/codex/artifacts/</span></code>，同名目标先备份。
-脚本在cd前解析自身绝对路径，资源位置依据源码根目录或该绝对路径，不依赖启动目录。
-顶层历史上传物按清单先备份，再移入artifacts/_legacy_uploads/独立目录；保留重复和冲突版本，
-不覆盖artifacts根目录现有文件。部分旧脚本仍硬编码~/zrq路径，归档只留存，不直接重新执行。
-同步前按清单备份旧源码，传输不覆盖logs/checkpoint/.venv或无关文件，不自动解压旧文档快照。
-代码/观测/资产变更须按实际模型来源核对；运行中的训练或评估使用的源码在进程结束前不更新。
-依赖清单变化时另行安排环境核验，不因传输源码而自动更新依赖。
-GitHub仍可用于本地代码版本管理；轻量脚本/清单可以跟踪，训练logs/.venv及历史同步压缩包仍忽略。
-旧实验结果、已跟踪诊断/历史资料及Git失败现场不自动删除。</p>
-<ul class="simple">
-<li><p>本地终端与远程SSH终端分开标注；远程通过 <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">-p</span> <span class="pre">10395</span> <span class="pre">ajifang&#64;27.128.203.222</span></code>
-连接后进入 <code class="docutils literal notranslate"><span class="pre">~/zrq/mjlab_lego2</span></code>。禁止未经核对的全目录覆盖或 <code class="docutils literal notranslate"><span class="pre">rsync</span> <span class="pre">--delete</span></code>。</p></li>
-<li><p>长训练固定screen名 <code class="docutils literal notranslate"><span class="pre">zrq</span></code>：先 <code class="docutils literal notranslate"><span class="pre">screen</span> <span class="pre">-ls</span></code>；存在时 <code class="docutils literal notranslate"><span class="pre">screen</span> <span class="pre">-r</span> <span class="pre">zrq</span></code>，
-不存在才 <code class="docutils literal notranslate"><span class="pre">screen</span> <span class="pre">-S</span> <span class="pre">zrq</span></code>。用Ctrl-A、D脱离会话。</p></li>
-<li><p>相同配置续训先确认实际checkpoint；Tyro布尔参数为 <code class="docutils literal notranslate"><span class="pre">--agent.resume</span> <span class="pre">True</span></code>，
-不能写小写true。<code class="docutils literal notranslate"><span class="pre">--agent.load-run</span></code>、<code class="docutils literal notranslate"><span class="pre">--agent.load-checkpoint</span></code>取自真实日志文件。
-不保证Ctrl-C恰好保存中断时的迭代，只能从实际存在的checkpoint恢复。</p></li>
-<li><p>观测/奖励/地形/资产变化须按相应技术决策核对新run和版本归属，
-不把旧checkpoint与新配置混成一个可比较实验。</p></li>
-</ul>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>旧任务</p></th>
-<th class="head"><p>远程日志根目录</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Platform-Climb</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_platform_climb/</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Rough / Flat</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_velocity/rough/</span></code> / <code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_velocity/flat/</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>实验名称、参数、完整checkpoint及结果只由 <a class="reference internal" href="EXPERIMENT_LOG.html"><span class="std std-doc">EXPERIMENT_LOG.md</span></a> 保存。
-查看实际模型可用远程 <code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">logs/rsl_rl</span> <span class="pre">-type</span> <span class="pre">f</span> <span class="pre">-name</span> <span class="pre">'model_*.pt'</span></code>；
-不能由run后缀或编号猜日期目录、环境数和训练资产。</p>
-<p>远程TensorBoard命令：<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">tensorboard</span> <span class="pre">--logdir</span> <span class="pre">logs/rsl_rl</span> <span class="pre">--bind_all</span></code>。
-本地另开终端建立隧道：</p>
+<ol class="arabic simple">
+<li><p>本地修改、中文说明和 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> 专项验证按 <span class="xref myst">AGENTS.md</span>。先按清单备份远程同名
+文件，再通过 SCP/SSH 同步与核对内容 SHA256，验证单独运行；不覆盖 <code class="docutils literal notranslate"><span class="pre">logs/</span></code>、模型、<code class="docutils literal notranslate"><span class="pre">.venv</span></code> 或
+正在运行的源码。已核对 <code class="docutils literal notranslate"><span class="pre">context_20261031_remote_acceptance.tar.gz</span></code> 与旧 phase0～phase3
+同步包内含早期上下文快照，按历史档案查阅，当前交接以工作区的六个文件为准。</p></li>
+<li><p>脚本切换目录前解析自身绝对路径，测试脚本不执行 Git 下载/更新或锁定提交 SHA。
+整理旧上传物先做备份和映射，同名不覆盖，历史副本放 <code class="docutils literal notranslate"><span class="pre">artifacts/_legacy_uploads/</span></code>；旧硬编码路径
+的脚本不作为当前入口。GitHub 仅用于用户自行决定的 commit/push。旧 Git bootstrap/中转已停用；
+<a class="reference internal" href="#../../artifacts/git_history_before_20261115_jlp8m7cp/"><span class="xref myst">本地 Git 恢复材料</span></a> 保留，服务器不依赖它。</p></li>
+<li><p>长训由用户按实验需要决定。先 <code class="docutils literal notranslate"><span class="pre">screen</span> <span class="pre">-ls</span></code>；已有 <code class="docutils literal notranslate"><span class="pre">screen</span> <span class="pre">-r</span> <span class="pre">zrq</span></code>，否则 <code class="docutils literal notranslate"><span class="pre">screen</span> <span class="pre">-S</span> <span class="pre">zrq</span></code>；
+Ctrl-A、D 脱离。核对断点、真实配置和资源，保存新日志及模型。<code class="docutils literal notranslate"><span class="pre">--agent.resume</span> <span class="pre">True</span></code> 续训，
+<code class="docutils literal notranslate"><span class="pre">--agent.load-run</span></code> / <code class="docutils literal notranslate"><span class="pre">--agent.load-checkpoint</span></code> 取实际文件；<code class="docutils literal notranslate"><span class="pre">--agent.max-iterations</span></code> 是本次
+新增次数。同配置原生续训从 checkpoint 中保存的迭代编号开始，日志上限为保存编号加本次
+更新次数，末轮编号比该上限小 1。实际采样量按更新数计算。恢复学习/计数时，仿真状态和
+逐环境课程重新初始化；中断从已写盘的 checkpoint 重启。</p></li>
+<li><p>每个新奖励候选先短训约 1000～2000 次更新，用户先看 Viser 并回报观察，再按 Codex
+提供的指令在远程做基本测试。SCP 下载和采集指令给出明确的本地 <code class="docutils literal notranslate"><span class="pre">remote_results/</span></code> 路径。
+原始报告、轨迹、日志、压缩包及校验清单按批次留存。既有资料按实验记录引用原路径。
+长训资格结合回放与基本测试判断，阶段 5 另做正式验收，见 <a class="reference internal" href="REFACTOR_PLAN.html"><span class="std std-doc">计划 §6</span></a>。</p></li>
+<li><p>普通注册 play 从 3 cm 出生，关闭课程并不等于固定 30 cm。Viser 用相应 <code class="docutils literal notranslate"><span class="pre">*_eval_cfg</span></code> 设真实深度、
+速度、单环境和 seed，回放按需设 <code class="docutils literal notranslate"><span class="pre">auto_reset=True</span></code>，不启动 PPO。评估器显式 reset，结算完整回合。
+Viser 默认端口 8080，近期固定坑深回放显式监听远端 <code class="docutils literal notranslate"><span class="pre">127.0.0.1:18080</span></code>。TensorBoard 默认
+端口 6006，可在远端源码目录执行 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">tensorboard</span> <span class="pre">--logdir</span> <span class="pre">logs/rsl_rl</span> <span class="pre">--host</span> <span class="pre">127.0.0.1</span></code>。
+监听端口以当次日志为准。本地另开 SSH 隧道：</p></li>
+</ol>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-N<span class="w"> </span>-o<span class="w"> </span><span class="nv">ExitOnForwardFailure</span><span class="o">=</span>yes<span class="w"> </span>-p<span class="w"> </span><span class="m">10395</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-L<span class="w"> </span><span class="m">8080</span>:localhost:8080<span class="w"> </span>-L<span class="w"> </span><span class="m">6006</span>:localhost:6006<span class="w"> </span>ajifang@27.128.203.222
+<span class="w">  </span>-L<span class="w"> </span><span class="m">18080</span>:127.0.0.1:18080<span class="w"> </span>-L<span class="w"> </span><span class="m">6006</span>:127.0.0.1:6006<span class="w"> </span>ajifang@27.128.203.222
 </pre></div>
 </div>
-<p>浏览器使用 <code class="docutils literal notranslate"><span class="pre">http://localhost:8080</span></code>（Viser）及 <code class="docutils literal notranslate"><span class="pre">http://localhost:6006</span></code>。
-回放使用实际注册任务、<code class="docutils literal notranslate"><span class="pre">--checkpoint-file</span></code>、<code class="docutils literal notranslate"><span class="pre">--num-envs</span> <span class="pre">1</span> <span class="pre">--viewer</span> <span class="pre">viser</span></code>；
-若Viser监听端口不同，按日志调整隧道。回放加载当前源码配置/资产，
-不会自动还原模型训练时的资产；须先核对输入与资产版本。</p>
 </section>
-<section id="id6">
-<h2>技术证据与研究位置<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<section id="id5">
+<h2>第一总体阶段归档<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>只保留固定正面高台、专项引导的总体思路和备份。旧参数与测试不带入当前任务；
+具体旧 run / 失败范围见 <a class="reference internal" href="EXPERIMENT_LOG.html#第一总体阶段实验归档"><span class="std std-ref">实验归档</span></a>。</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="IMPLEMENTATION_READINESS_20261030.html"><span class="std std-doc">本地接口核查</span></a>：历史、reset、课程和地形原点接口证据。</p></li>
-<li><p><a class="reference internal" href="INERTIA_AUDIT_20261027.html"><span class="std std-doc">资产审计</span></a>：URDF/MJCF圆柱近似修复、CAD及雷达质量待确认项；
-<a class="reference download internal" download="" href="../_downloads/b697a7777ef6c6b140c6876de7df7257/manifest.json"><span class="xref download myst">修复前资产</span></a> 保留回滚依据。</p></li>
-<li><p><a class="reference internal" href="#/home/asus/work/Jiche_Project/%E9%AB%98%E5%8F%B0%E8%AE%AD%E7%BB%83/2026-10-29_%E7%9B%B2%E8%B5%B0%E8%BD%AE%E8%B6%B3%E9%AB%98%E5%8F%B0%E5%BC%80%E6%BA%90%E5%AF%B9%E6%AF%94%E6%8A%A5%E5%91%8A.md"><span class="xref myst">开源交叉对比报告</span></a>
-与 <a class="reference internal" href="#/home/asus/work/Jiche_Project/OpenSource/SOURCES_20261029.md"><span class="xref myst">来源/版本清单</span></a> 管理研究证据。</p></li>
-<li><p>参考副本在 <code class="docutils literal notranslate"><span class="pre">/home/asus/work/Jiche_Project/OpenSource/</span></code>：
-Dreamwaq-highplatform、LocoWheeledLegged、DeepRobotics_rl_training、robot_lab；
-仅用于研究，不作为当前训练环境安装或替换。</p></li>
-<li><p>用户原有 <a class="reference internal" href="#/home/asus/work/Jiche_Project/Dreamwaq%E9%AB%98%E5%8F%B0%E8%AE%AD%E7%BB%83%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90.md"><span class="xref myst">Dreamwaq分析</span></a>、
-<span class="xref myst">保留的部署手册</span>及高台训练目录早期交接txt继续保留。</p></li>
-<li><p>2026-10-31获批移出的4份旧文本，原文、原始路径、SHA-256及恢复映射见
-<a class="reference internal" href="#/home/asus/work/mjlab_doc_quarantine/20261031_approved_cleanup_b5b1f0c3/manifest.json"><span class="xref myst">隔离恢复清单</span></a>；当前操作仍用本页SSH与screen约定。
-旧服务器指南中的<code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">mjlab-server</span></code>别名和<code class="docutils literal notranslate"><span class="pre">zrq_lego2</span></code>会话名只作历史信息，未核实为当前设置。</p></li>
-<li><p><span class="xref myst">原人工实验日志</span>被<code class="docutils literal notranslate"><span class="pre">log_viewer.html</span></code>读取，原文继续保留；
-档案覆盖范围与实验归属说明见EXPERIMENT_LOG，不把其中“待测”改为已完成。
-旧文档不是新的执行授权；当前工作从HANDOFF进入，不从额外索引或历史单篇报告进入。</p></li>
+<li><p><a class="reference internal" href="backups/20261030_handoff_link_audit/docs/codex/EXPERIMENT_LOG.html"><span class="std std-doc">旧实验记录备份</span></a>、
+<span class="xref myst">原人工日志</span> 保存早期配置和观察；<a class="reference internal" href="#/home/asus/work/Jiche_Project/%E9%AB%98%E5%8F%B0%E8%AE%AD%E7%BB%83/remote_snapshot/20261015_204549/mjlab_lego2"><span class="xref myst">旧远程快照</span></a>
+与 <a class="reference internal" href="#/home/asus/work/Jiche_Project/%E9%AB%98%E5%8F%B0%E8%AE%AD%E7%BB%83/working_copy/mjlab_lego2"><span class="xref myst">历史工作副本</span></a> 是只读参考，
+不代表现行源码。远程备份记录 <code class="docutils literal notranslate"><span class="pre">~/zrq/backups/mjlab_lego2_pre_platform_climb_20261015_215244/</span></code>。</p></li>
+<li><p><a class="reference internal" href="INERTIA_AUDIT_20261027.html"><span class="std std-doc">惯量核查</span></a>与<a class="reference download internal" download="" href="../_downloads/b697a7777ef6c6b140c6876de7df7257/manifest.json"><span class="xref download myst">修正前资产</span></a>
+保留圆柱近似轴向、轮质心修正和回退依据。<a class="reference internal" href="#/home/asus/work/mjlab_doc_quarantine/20261031_approved_cleanup_b5b1f0c3/manifest.json"><span class="xref myst">旧说明恢复清单</span></a>
+可查原路径、SHA256 及旧资料存放位置。原实验、快照及这些资料均保留。</p></li>
+<li><p>立项资料另见 <a class="reference internal" href="IMPLEMENTATION_READINESS_20261030.html"><span class="std std-doc">本地接口核查</span></a> 与
+<a class="reference download internal" download="" href="../_downloads/e608ecd7136ea85261700619eb1a823b/manifest.json"><span class="xref download myst">参考源码归档</span></a>。参考项目只借鉴思路，不替换当前训练环境；
+早期资料索引中的阶段 0 快照不作当前进展或操作依据。</p></li>
 </ul>
 </section>
 </section>
@@ -798,13 +669,11 @@ Dreamwaq-highplatform、LocoWheeledLegged、DeepRobotics_rl_training、robot_lab
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">项目目标与平台</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">框架与总体架构</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ppo">控制与PPO默认配置速查</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">源码、服务器与历史副本</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">关键源码路径</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">训练、续训与回放流程</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">技术证据与研究位置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">目标与命名</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">架构和默认配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">源码入口和日志</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">同步、训练与回放约定</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">第一总体阶段归档</a></li>
 </ul>
   </nav></div>
 
@@ -838,7 +707,7 @@ By The mjlab Developers
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 17, 2026.
+  Last updated on Dec 08, 2026.
   <br/>
 </p>
   </div>

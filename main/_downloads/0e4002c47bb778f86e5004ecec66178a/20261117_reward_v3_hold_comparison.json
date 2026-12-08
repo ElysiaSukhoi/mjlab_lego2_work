@@ -1,0 +1,229 @@
+{
+  "samples": [
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.030000.jsonl",
+      "episode": 0,
+      "hold_time_options": {
+        "1.0": {
+          "all_frame_fraction": 0.012135922330097087,
+          "delayed_post_complete_fraction": 0.02824858757062147,
+          "climb_active_frames": 0
+        },
+        "0.5": {
+          "all_frame_fraction": 0.17233009708737865,
+          "delayed_post_complete_fraction": 0.4011299435028249,
+          "climb_active_frames": 0
+        },
+        "0.3": {
+          "all_frame_fraction": 0.26941747572815533,
+          "delayed_post_complete_fraction": 0.5706214689265536,
+          "climb_active_frames": 0
+        }
+      }
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.030000.jsonl",
+      "episode": 1,
+      "hold_time_options": {
+        "1.0": {
+          "all_frame_fraction": 0.07603686635944701,
+          "delayed_post_complete_fraction": 0.19186046511627908,
+          "climb_active_frames": 0
+        },
+        "0.5": {
+          "all_frame_fraction": 0.2534562211981567,
+          "delayed_post_complete_fraction": 0.6104651162790697,
+          "climb_active_frames": 0
+        },
+        "0.3": {
+          "all_frame_fraction": 0.3456221198156682,
+          "delayed_post_complete_fraction": 0.7848837209302325,
+          "climb_active_frames": 0
+        }
+      }
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.030000.jsonl",
+      "episode": 2,
+      "hold_time_options": {
+        "1.0": {
+          "all_frame_fraction": 0.08470588235294117,
+          "delayed_post_complete_fraction": 0.2033898305084746,
+          "climb_active_frames": 0
+        },
+        "0.5": {
+          "all_frame_fraction": 0.2752941176470588,
+          "delayed_post_complete_fraction": 0.615819209039548,
+          "climb_active_frames": 0
+        },
+        "0.3": {
+          "all_frame_fraction": 0.36941176470588233,
+          "delayed_post_complete_fraction": 0.7853107344632768,
+          "climb_active_frames": 0
+        }
+      }
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.300000.jsonl",
+      "episode": 0,
+      "hold_time_options": {
+        "1.0": {
+          "all_frame_fraction": 0.0705596107055961,
+          "delayed_post_complete_fraction": 0.16201117318435754,
+          "climb_active_frames": 0
+        },
+        "0.5": {
+          "all_frame_fraction": 0.22384428223844283,
+          "delayed_post_complete_fraction": 0.5139664804469274,
+          "climb_active_frames": 0
+        },
+        "0.3": {
+          "all_frame_fraction": 0.31630170316301703,
+          "delayed_post_complete_fraction": 0.6927374301675978,
+          "climb_active_frames": 0
+        }
+      }
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.300000.jsonl",
+      "episode": 1,
+      "hold_time_options": {
+        "1.0": {
+          "all_frame_fraction": 0.032036613272311214,
+          "delayed_post_complete_fraction": 0.07954545454545454,
+          "climb_active_frames": 0
+        },
+        "0.5": {
+          "all_frame_fraction": 0.21052631578947367,
+          "delayed_post_complete_fraction": 0.5,
+          "climb_active_frames": 0
+        },
+        "0.3": {
+          "all_frame_fraction": 0.32494279176201374,
+          "delayed_post_complete_fraction": 0.6704545454545454,
+          "climb_active_frames": 0
+        }
+      }
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.300000.jsonl",
+      "episode": 2,
+      "hold_time_options": {
+        "1.0": {
+          "all_frame_fraction": 0.04964539007092199,
+          "delayed_post_complete_fraction": 0.11797752808988764,
+          "climb_active_frames": 0
+        },
+        "0.5": {
+          "all_frame_fraction": 0.25295508274231676,
+          "delayed_post_complete_fraction": 0.4606741573033708,
+          "climb_active_frames": 0
+        },
+        "0.3": {
+          "all_frame_fraction": 0.35224586288416077,
+          "delayed_post_complete_fraction": 0.6404494382022472,
+          "climb_active_frames": 0
+        }
+      }
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.3/trace_0.300000.jsonl",
+      "episode": 0,
+      "hold_time_options": {
+        "1.0": {
+          "all_frame_fraction": 0.2717557251908397,
+          "delayed_post_complete_fraction": 0.5760517799352751,
+          "climb_active_frames": 0
+        },
+        "0.5": {
+          "all_frame_fraction": 0.39083969465648855,
+          "delayed_post_complete_fraction": 0.7378640776699029,
+          "climb_active_frames": 0
+        },
+        "0.3": {
+          "all_frame_fraction": 0.45190839694656487,
+          "delayed_post_complete_fraction": 0.8025889967637541,
+          "climb_active_frames": 0
+        }
+      }
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.3/trace_0.300000.jsonl",
+      "episode": 1,
+      "hold_time_options": {
+        "1.0": {
+          "all_frame_fraction": 0.17639257294429708,
+          "delayed_post_complete_fraction": 0.307909604519774,
+          "climb_active_frames": 0
+        },
+        "0.5": {
+          "all_frame_fraction": 0.3169761273209549,
+          "delayed_post_complete_fraction": 0.519774011299435,
+          "climb_active_frames": 0
+        },
+        "0.3": {
+          "all_frame_fraction": 0.3912466843501326,
+          "delayed_post_complete_fraction": 0.6214689265536724,
+          "climb_active_frames": 0
+        }
+      }
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.3/trace_0.300000.jsonl",
+      "episode": 2,
+      "hold_time_options": {
+        "1.0": {
+          "all_frame_fraction": 0.12209302325581395,
+          "delayed_post_complete_fraction": 0.2641509433962264,
+          "climb_active_frames": 0
+        },
+        "0.5": {
+          "all_frame_fraction": 0.2543604651162791,
+          "delayed_post_complete_fraction": 0.5,
+          "climb_active_frames": 0
+        },
+        "0.3": {
+          "all_frame_fraction": 0.32558139534883723,
+          "delayed_post_complete_fraction": 0.5974842767295597,
+          "climb_active_frames": 0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "1.0": {
+      "all_frame_fraction_range": [
+        0.012135922330097087,
+        0.2717557251908397
+      ],
+      "delayed_fraction_range": [
+        0.02824858757062147,
+        0.5760517799352751
+      ],
+      "max_climb_frames": 0
+    },
+    "0.5": {
+      "all_frame_fraction_range": [
+        0.17233009708737865,
+        0.39083969465648855
+      ],
+      "delayed_fraction_range": [
+        0.4011299435028249,
+        0.7378640776699029
+      ],
+      "max_climb_frames": 0
+    },
+    "0.3": {
+      "all_frame_fraction_range": [
+        0.26941747572815533,
+        0.45190839694656487
+      ],
+      "delayed_fraction_range": [
+        0.5706214689265536,
+        0.8025889967637541
+      ],
+      "max_climb_frames": 0
+    }
+  },
+  "limits": "Existing-v2 trace re-scoring only, not new trained policy"
+}

@@ -1,0 +1,137 @@
+{
+  "reward_weight": -0.05,
+  "params": {
+    "sensor_name": "terrain_scan",
+    "command_name": "twist",
+    "hold_time": 0.5,
+    "pose_scale": 0.5,
+    "max_ground_relief": 0.03,
+    "max_contact_height_spread": 0.02,
+    "max_tilt_deg": 10.0,
+    "min_forward_speed": 0.1,
+    "max_lateral_speed": 0.05,
+    "max_yaw_speed": 0.1
+  },
+  "archive_sha256": "775e111e57cf2e9296578f46eadcd058868059b52bccf9c709065bd80b248f4f",
+  "samples": [
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.030000.jsonl",
+      "episode": 0,
+      "frames": 412,
+      "active_frames": 71,
+      "active_fraction": 0.1723300963640213,
+      "active_climb_frames": 0,
+      "delayed_post_complete_fraction": 0.40112993121147156,
+      "mean_penalty_rate_when_active": -0.03448394685983658,
+      "mean_penalty_rate_all_frames": -0.005942621733993292
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.030000.jsonl",
+      "episode": 1,
+      "frames": 434,
+      "active_frames": 110,
+      "active_fraction": 0.2534562349319458,
+      "active_climb_frames": 0,
+      "delayed_post_complete_fraction": 0.6104651093482971,
+      "mean_penalty_rate_when_active": -0.03646361455321312,
+      "mean_penalty_rate_all_frames": -0.009241930209100246
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.030000.jsonl",
+      "episode": 2,
+      "frames": 425,
+      "active_frames": 117,
+      "active_fraction": 0.27529412508010864,
+      "active_climb_frames": 0,
+      "delayed_post_complete_fraction": 0.6158192157745361,
+      "mean_penalty_rate_when_active": -0.03358376771211624,
+      "mean_penalty_rate_all_frames": -0.009245413355529308
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.300000.jsonl",
+      "episode": 0,
+      "frames": 411,
+      "active_frames": 92,
+      "active_fraction": 0.2238442748785019,
+      "active_climb_frames": 0,
+      "delayed_post_complete_fraction": 0.5139665007591248,
+      "mean_penalty_rate_when_active": -0.03492401912808418,
+      "mean_penalty_rate_all_frames": -0.007817542180418968
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.300000.jsonl",
+      "episode": 1,
+      "frames": 437,
+      "active_frames": 92,
+      "active_fraction": 0.21052631735801697,
+      "active_climb_frames": 0,
+      "delayed_post_complete_fraction": 0.5,
+      "mean_penalty_rate_when_active": -0.036043260246515274,
+      "mean_penalty_rate_all_frames": -0.007588054984807968
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.300000.jsonl",
+      "episode": 2,
+      "frames": 423,
+      "active_frames": 107,
+      "active_fraction": 0.2529550790786743,
+      "active_climb_frames": 0,
+      "delayed_post_complete_fraction": 0.4606741666793823,
+      "mean_penalty_rate_when_active": -0.030327802523970604,
+      "mean_penalty_rate_all_frames": -0.0076715718023478985
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.3/trace_0.300000.jsonl",
+      "episode": 0,
+      "frames": 655,
+      "active_frames": 256,
+      "active_fraction": 0.39083969593048096,
+      "active_climb_frames": 0,
+      "delayed_post_complete_fraction": 0.737864077091217,
+      "mean_penalty_rate_when_active": -0.02780669368803501,
+      "mean_penalty_rate_all_frames": -0.010867959819734097
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.3/trace_0.300000.jsonl",
+      "episode": 1,
+      "frames": 754,
+      "active_frames": 239,
+      "active_fraction": 0.3169761300086975,
+      "active_climb_frames": 0,
+      "delayed_post_complete_fraction": 0.5197740197181702,
+      "mean_penalty_rate_when_active": -0.0240633524954319,
+      "mean_penalty_rate_all_frames": -0.007627508137375116
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.3/trace_0.300000.jsonl",
+      "episode": 2,
+      "frames": 688,
+      "active_frames": 175,
+      "active_fraction": 0.25436046719551086,
+      "active_climb_frames": 0,
+      "delayed_post_complete_fraction": 0.5,
+      "mean_penalty_rate_when_active": -0.028220778331160545,
+      "mean_penalty_rate_all_frames": -0.0071782516315579414
+    }
+  ],
+  "summary": {
+    "active_fraction_range": [
+      0.1723300963640213,
+      0.39083969593048096
+    ],
+    "delayed_fraction_range": [
+      0.40112993121147156,
+      0.737864077091217
+    ],
+    "active_penalty_rate_range": [
+      -0.03646361455321312,
+      -0.0240633524954319
+    ]
+  },
+  "method": "Counterfactual score/coverage on existing v2 traces using saved scan-eligibility flag at unchanged relief threshold; no policy updates. Initial 1-second calibration retained separately.",
+  "limits": [
+    "Not v3 trained-policy results",
+    "Gate may be avoided by learned changes in contact/posture; monitor eligibility/activation and capability together",
+    "No raw-ray replay; scan eligibility comes from saved v2 evaluator"
+  ]
+}

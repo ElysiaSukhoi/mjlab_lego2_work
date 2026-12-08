@@ -58,7 +58,7 @@
     <link rel="prev" title="Research" href="research.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Nov 17, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 08, 2026"/>
   </head>
   
   
@@ -544,6 +544,15 @@ document.write(`
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>Added Lego2 RewardV4 with level-ground wheel support and pitch costs,
+immediate leg-pose recovery on same-level support, and fixed-depth evaluation.</p></li>
+<li><p>Added read-only SSH collection of reward-v3 trial evidence matched to its
+training run, excluding model weights and caches and preserving partial downloads.</p></li>
+<li><p>Added audited reward-v3 fine-tuning with inherited optimizer state and paired
+pose comparison in a window independent of reward activation.</p></li>
+<li><p>Added an isolated Lego2 reward-v3 candidate with a weak leg-pose cost gated
+by sustained level-ground support and straight commands, with coverage metrics
+and inference-safe per-environment timers, retaining the reward-v2 baseline.</p></li>
 <li><p>Added read-only collection of reward-v2 continuation and earlier trial evidence
 for paired quality and cross-run reproducibility review.</p></li>
 <li><p>Added reward-v2 full-state continuation to a planned 2200 updates under the
@@ -1803,7 +1812,7 @@ By The mjlab Developers
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 17, 2026.
+  Last updated on Dec 08, 2026.
   <br/>
 </p>
   </div>

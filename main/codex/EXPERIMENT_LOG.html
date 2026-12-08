@@ -57,7 +57,7 @@
     <link rel="search" title="Search" href="../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Nov 17, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 08, 2026"/>
   </head>
   
   
@@ -463,48 +463,51 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">2026-08-25至2026-09-07：继承的早期实验档案</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zrq-first-run">2026-09-22：zrq_first_run历史指令线索（执行结果待确认）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rough-v1">2026-10-12：Rough V1 基线</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-climb">2026-10-15 至 2026-10-20：Platform-Climb 基线与诊断</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mm">300 mm、短训与续训</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">300 mm、接触诊断</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">150 mm、几何阈值修正后的诊断</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">150 mm、前足抬升奖励</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">150 mm、前足抬升后的较大规模运行</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#oom">4096 环境 OOM 尝试</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">第一总体阶段实验归档</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reward-v1">第二总体阶段：Reward v1 基线</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iterations">2026-10-31：阶段3首次流程短训128环境/200 iterations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2026-11-01：阶段3固定高度评估因指标缓存异常中止</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2026-11-01：固定高度评估仍在推进的用户回传（未完成）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-199-pt">2026-11-01：model_199.pt固定高度初筛完成（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">2026-11-01：1024环境低阶续训正常结束（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-1198-pt">2026-11-01：model_1198.pt低高度复评完成（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">2026-11-14：高高度初筛完成（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cm">2026-11-14：高高度原始证据及30 cm轨迹离线核查</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-119830-cm">2026-11-15：model_1198的30 cm固定速度配对初筛完成（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-2197">2026-11-15：第二轮原基线续训完成，model_2197待复评（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">2026-11-15：model_2197配对复评完成，低速改善伴随高速稳定率退步（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">2026-11-15：两模型原始配对证据已下载，支撑连续性退步离线核验</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">2026-10-21：前足接触后继续前移奖励（代码阶段，训练待验证）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">历史待验证项与当前研究边界</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">2026-10-29：全量回放反馈与研究暂停点</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">记录规则</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-9999">2026-10-30：全量训练checkpoint 9999的重复失败反馈</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2">2026-10-30：正式计划v2与接口就绪核查（非训练实验）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run">2026-10-31：指定旧run文件定位更正（非新增训练）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iterations">2026-10-31：阶段3首次流程短训128环境/200 iterations</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">2026-11-01：阶段3固定高度评估因指标缓存异常中止</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">2026-11-01：固定高度评估仍在推进的用户回传（未完成）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-199-pt">2026-11-01：model_199.pt固定高度初筛完成（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">2026-11-01：1024环境低阶续训正常结束（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-1198-pt">2026-11-01：model_1198.pt低高度复评完成（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">2026-11-14：高高度初筛完成（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cm">2026-11-14：高高度原始证据及30 cm轨迹离线核查</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-119830-cm">2026-11-15：model_1198的30 cm固定速度配对初筛完成（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-2197">2026-11-15：第二轮原基线续训完成，model_2197待复评（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">2026-11-15：model_2197配对复评完成，低速改善伴随高速稳定率退步（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">2026-11-15：两模型原始配对证据已下载，支撑连续性退步离线核验</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#viserv2">2026-11-15：用户Viser录屏反馈与奖励v2本地软件核验（尚未训练）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">2026-11-16：奖励v2远程核验部分回传，最终测试统计待确认</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#list-envs">2026-11-16：更正远程核验状态，list-envs退出码导致提前终止</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2cpu-gpu">2026-11-16：奖励v2远程CPU/GPU补验完整通过（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">2026-11-16：v2迁移短训与质量复评入口本地核验完成（远程尚未执行）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-30-cm">2026-11-16：v2真实迁移短训与配对结束回传，低速30 cm初筛明显退步</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">2026-11-16：用户要求延长v2训练，续训入口本地验证完成（计划，未远程执行）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">2026-11-16：v2续训启动在自备份失败，未进入训练</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">2026-11-17：用户回传v2续训结束，30 cm低速三回合质量初筛改善</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-viser">2026-11-17：v2两轮证据已下载，报告/配对/训练量核对，准备Viser观察</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">2026-11-17：新录屏三处姿态反馈核查及后续路线建议（未修改奖励/未开训）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reward-v2">第二总体阶段：Reward v2 俯仰、非轮接触和净空</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#viserv2">2026-11-15：用户Viser录屏反馈与奖励v2本地软件核验（尚未训练）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-envs">2026-11-16：远程软件核验在list-envs提前退出</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v2cpu-gpu">2026-11-16：奖励v2远程CPU/GPU补验完整通过（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v2">2026-11-16：v2迁移短训与质量复评入口本地核验完成（远程尚未执行）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-299-30-cm">2026-11-16：v2/299迁移短训回传，低速30 cm三回合均未完整出坑</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">2026-11-16：用户要求延长v2训练，续训入口本地验证完成（计划，未远程执行）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">2026-11-16：v2续训启动在自备份失败，未进入训练</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-30-cm">2026-11-17：用户回传v2续训结束，30 cm低速三回合质量初筛改善</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">2026-11-17：v2两轮证据已下载，报告/配对/实际训练量核对</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">2026-11-17：新录屏三处姿态反馈核查及后续路线建议（未修改奖励/未开训）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reward-v3">第二总体阶段：Reward v3 稳定直行腿构型</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v2push">2026-11-17：用户采纳姿态候选路线，v2已push保留（无新训练）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v3-v3">2026-11-17：奖励v3本地实现与软件验证，尚无v3训练</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v3cpu29-gpu1">2026-11-17：v3远程软件核验CPU29/GPU1通过（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v3">2026-11-17：v3有限微调/姿态配对工具本地核验完成（远程未运行）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">2026-11-18：v3有限微调完成及一组比较片段（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">2026-11-18：v3原始证据下载及四组比较重算完成</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">2026-11-18：训练后段趋势和前轮上台过渡段核对</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v3model2198">2026-11-18：v3续训至model2198（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v3-30-cm">2026-11-20 v3 长训回传及固定 30 cm 三快照对照</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v4">2026-12-07 v4 方案的离线门控核对</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v4-30-cm">2026-12-07 v4 短训回传及固定 30 cm 配对核验</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">2026-12-08 v4 长训末尾回执</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">2026-12-08 v4 长训回传及候选权重比较</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -518,206 +521,32 @@ document.write(`
                   
   <section id="id1">
 <h1>训练实验记录<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p>资料位置与关联见<a class="reference internal" href="README.html"><span class="std std-doc">统一资料索引</span></a>；当前交接入口见<a class="reference internal" href="HANDOFF.html"><span class="std std-doc">HANDOFF.md</span></a>。
-原始日志数值保留；早期行为解释中的撤回/更正已紧邻标出，不能当当前成功证据。</p>
-<p>实验结论仅按已确认的完成或中止状态记录。另行保留有来源的历史指令线索，明确标注执行状态待确认，不能当作完成训练。缺少可靠run、checkpoint或原始日志时不补猜。</p>
-<p>资产版本说明：2026-10-27之前的已列实验基于圆柱惯量修复前MJCF；
-后续全量run及回放所用资产的对应仍待确认，不能一概归入同一版本。
-本地现已修正 hip/FOOT 圆柱惯量轴向和 FOOT 近似质心，详见
-<a class="reference internal" href="INERTIA_AUDIT_20261027.html"><span class="std std-doc">惯量核查报告</span></a>。修复后的训练尚未确认完成，
-不能将 CPU 编译/数值验证记为登顶训练实验；后续记录应附资产版本与实际 run 参数。</p>
+<p>本页保存真实 run、权重、参数、回放、评估结果及对应证据；带日期的预检或尝试只说明当批状态。
+交接从 <a class="reference internal" href="HANDOFF.html"><span class="std std-doc">HANDOFF.md</span></a> 开始。当前进度见 <a class="reference internal" href="CURRENT_STATUS.html"><span class="std std-doc">CURRENT_STATUS</span></a>，
+奖励的生效设置和验收标准见 <a class="reference internal" href="REFACTOR_PLAN.html"><span class="std std-doc">正式计划</span></a>。</p>
+<p>需要区分用户回传、原始日志/轨迹核验和软件检查；按配置推算的采样量注明推算。
+模型注明奖励版本、实际 run、checkpoint 和已知 SHA；不以文件编号推算实际总轮次，不用
+训练奖励、帧占比或少量固定高度样本冒充泛化验收。Reward v1～v4 都属于第二总体阶段。
+历史条目中的计划、待核对项和工作区状态按各自日期理解，后续核验见对应条目。</p>
 <section id="id2">
-<h2>2026-08-25至2026-09-07：继承的早期实验档案<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<h2>第一总体阶段实验归档<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>来源：<span class="xref myst">源码根目录原人工日志</span>，按原文日期覆盖Flat与Rough的早期试验。
-这是继承的历史记录，不是本轮复现实验；原文和<code class="docutils literal notranslate"><span class="pre">log_viewer.html</span></code>均原样保留。</p></li>
-<li><p>Flat记录含skid转向、默认姿态/接触/平滑项消融；Rough记录含地形拼接、
-terrain/command/friction课程及轮速协同配置的演变，日期目录和具体参数保留在原日志。</p></li>
-<li><p>原文多处训练、sim2sim或sim2real仍标“待测”；另有约model_8100、5450等中断记录。
-不将这些条目统一标为训练完成、部署通过或本项目已复现。</p></li>
-<li><p>历史日期目录、checkpoint文件是否仍存在以及与当前资产的关系均待远程核查；
-此处只建立档案索引，不复制整份原始表格或改写其观察结论。</p></li>
+<li><p>旧 Flat/Rough 的速度训练为前期尝试；固定 150/300 mm 正面高台试验用过接近、边缘抬升、接触前移等专项奖励。
+未可靠解决稳定越台；轮心、原始接触数与专项奖励均值不能证实主动抬腿或有效台面支撑。</p></li>
+<li><p>用户确认旧全量 checkpoint 编号 9999，多次 reset 时前轮撞台不抬、后腿反抬；未记录试验总数，
+不给精确通过率。阶段 0 用户回传指定旧 run 的实际位置：
+<code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_platform_climb/2026-10-20_22-08-39_platform_climb_front_lift_full_150mm_2048_v1/model_9999.pt</span></code>，
+同目录有 <code class="docutils literal notranslate"><span class="pre">params/env.yaml</span></code>、<code class="docutils literal notranslate"><span class="pre">params/agent.yaml</span></code>；未读取参数，不用目录名确认实际资产与训练量。</p></li>
+<li><p>早期配置、原始数值与更正见 <span class="xref myst">原人工日志</span> 和
+<a class="reference internal" href="backups/20261030_handoff_link_audit/docs/codex/EXPERIMENT_LOG.html"><span class="std std-doc">旧实验记录备份</span></a>；
+另外的历史训练指令线索可从 <a class="reference internal" href="#/home/asus/work/mjlab_doc_quarantine/20261031_approved_cleanup_b5b1f0c3/manifest.json"><span class="xref myst">旧说明恢复清单</span></a>
+查原文，执行结果待确认。旧源码、资产与远程备份位置见 <a class="reference internal" href="PROJECT_CONTEXT.html#第一总体阶段归档"><span class="std std-ref">项目归档</span></a>。</p></li>
 </ul>
 </section>
-<section id="zrq-first-run">
-<h2>2026-09-22：zrq_first_run历史指令线索（执行结果待确认）<a class="headerlink" href="#zrq-first-run" title="Link to this heading">#</a></h2>
-<p>2026-10-31经用户批准，从两份旧说明迁入；本次没有启动训练或回放。</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>项目</p></th>
-<th class="head"><p>原文记载及证据范围</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>来源</p></td>
-<td><p><a class="reference internal" href="#/home/asus/work/mjlab_doc_quarantine/20261031_approved_cleanup_b5b1f0c3/files/Jiche_Project/%E7%B2%97%E7%B3%99%E5%9C%B0%E9%9D%A2%E9%80%9F%E5%BA%A6%E8%B7%9F%E8%B8%AA/%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%AE%AD%E7%BB%83%E7%9B%B8%E5%85%B3%E6%8C%87%E4%BB%A4.txt"><span class="xref myst">第一次训练指令原文</span></a>；旧路径<code class="docutils literal notranslate"><span class="pre">/home/asus/work/Jiche_Project/粗糙地面速度跟踪/第一次训练相关指令.txt</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>任务/run</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Mjlab-Velocity-Rough-Lego2</span></code>；<code class="docutils literal notranslate"><span class="pre">zrq_first_run</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>指令意图</p></td>
-<td><p>4096环境、max_iterations=10000、TensorBoard；原指令未写resume参数，不能据此推断实际优化器状态</p></td>
-</tr>
-<tr class="row-odd"><td><p>日期目录线索</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_velocity/rough/2026-09-22_20-49-03_zrq_first_run/</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>checkpoint线索</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_velocity/rough/2026-09-22_20-49-03_zrq_first_run/model_9999.pt</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>完成/续训/资产对应</p></td>
-<td><p><strong>待确认</strong>；原文称其为最终模型，本轮未连接服务器验证文件、实际迭代量、配置、NaN/OOM或结果</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><a class="reference internal" href="#/home/asus/work/mjlab_doc_quarantine/20261031_approved_cleanup_b5b1f0c3/files/Jiche_Project/%E7%B2%97%E7%B3%99%E5%9C%B0%E9%9D%A2%E9%80%9F%E5%BA%A6%E8%B7%9F%E8%B8%AA/%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%E8%A7%A3%E6%9E%90.txt"><span class="xref myst">旧核心代码解析原文</span></a>还提及256环境、10轮短测及
-61,440条累计step。只确认该历史文字记载，run目录、原始event及配置版本待确认，
-不作为新增完成实验或速度跟踪/登顶成功证据。</p>
-<p>原指令包含<code class="docutils literal notranslate"><span class="pre">\\//</span></code>式讲解注释，不能直接当作验证过的shell脚本执行。
-通用控制/PPO解释已按当前源码整合至<a class="reference internal" href="PROJECT_CONTEXT.html"><span class="std std-doc">PROJECT_CONTEXT</span></a>；
-保留的部署手册及当前SSH/screen约定不由旧示例覆盖。
-上述原文的SHA-256、移出前路径和可恢复位置均在<a class="reference internal" href="#/home/asus/work/mjlab_doc_quarantine/20261031_approved_cleanup_b5b1f0c3/manifest.json"><span class="xref myst">恢复清单</span></a>中，
-其余粗糙地面曲线分析和历史交接保持原样，未据其估读值补写本run结果。</p>
-</section>
-<section id="rough-v1">
-<h2>2026-10-12：Rough V1 基线<a class="headerlink" href="#rough-v1" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>任务：<code class="docutils literal notranslate"><span class="pre">Mjlab-Velocity-Rough-Lego2</span></code></p></li>
-<li><p>参数：4096 环境，10000 iterations，run <code class="docutils literal notranslate"><span class="pre">high_platform_300mm_v1</span></code>，TensorBoard logger。</p></li>
-<li><p>checkpoint：<code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_velocity/rough/2026-10-12_20-28-29_high_platform_300mm_v1/model_9999.pt</span></code></p></li>
-<li><p>结果：有一定越障能力，但平地抬腿、高台卡边和偶发成功；<code class="docutils literal notranslate"><span class="pre">Episode_Reward/upward</span></code> 不是登顶成功指标。</p></li>
-</ul>
-</section>
-<section id="platform-climb">
-<h2>2026-10-15 至 2026-10-20：Platform-Climb 基线与诊断<a class="headerlink" href="#platform-climb" title="Link to this heading">#</a></h2>
-<section id="mm">
-<h3>300 mm、短训与续训<a class="headerlink" href="#mm" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>任务：<code class="docutils literal notranslate"><span class="pre">Mjlab-Platform-Climb-Lego2</span></code>，128 环境，约 200 iterations；之后有一次不改代码的续训。</p></li>
-<li><p>结果：无 NaN、无 CUDA OOM、无翻倒；<code class="docutils literal notranslate"><span class="pre">platform_approach_mean</span></code> 约 <code class="docutils literal notranslate"><span class="pre">0.6733</span></code>，续训约 <code class="docutils literal notranslate"><span class="pre">0.7507</span></code>；顶部奖励、顶部指标和成功终止均为 0。</p></li>
-</ul>
-</section>
-<section id="id3">
-<h3>300 mm、接触诊断<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">platform_front_contact_count_max=2</span></code>，<code class="docutils literal notranslate"><span class="pre">platform_contact_count_max=4</span></code>，<code class="docutils literal notranslate"><span class="pre">platform_root_z_max=0.1705</span></code>。</p></li>
-<li><p>当时解释：前足接触台阶但机身未抬升。<strong>后续更正</strong>：接触计数不区分低地、墙面和台面，
-不能单独证明碰到台壁；根部高度应与对应回放/坐标一起判断。原始数值保留。</p></li>
-</ul>
-</section>
-<section id="id4">
-<h3>150 mm、几何阈值修正后的诊断<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">platform_root_x_max=-1.8044</span></code>，<code class="docutils literal notranslate"><span class="pre">platform_root_z_max=0.3197</span></code>，前足接触最大 2、总接触最大 4。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">platform_edge_lift=0</span></code>，顶部到达/稳定/成功均为 0。</p></li>
-<li><p>结论：降低高度后仍未自动形成抬升动作，下一步增加局部引导。</p></li>
-</ul>
-</section>
-<section id="id5">
-<h3>150 mm、前足抬升奖励<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>修改：<code class="docutils literal notranslate"><span class="pre">platform_edge_lift</span></code> 低根部参考下移 0.05 m；新增 <code class="docutils literal notranslate"><span class="pre">platform_front_lift</span></code>，权重 <code class="docutils literal notranslate"><span class="pre">0.75</span></code>，只在 <code class="docutils literal notranslate"><span class="pre">x∈[-2.1,-1.5]</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">foot_height_scan</span></code> 前足高度。</p></li>
-<li><p>结果：<code class="docutils literal notranslate"><span class="pre">platform_approach_mean=0.8790</span></code>；<code class="docutils literal notranslate"><span class="pre">platform_edge_lift_mean=0.0007</span></code>；<code class="docutils literal notranslate"><span class="pre">platform_front_lift_mean=0.3268</span></code>；前足奖励均值约 <code class="docutils literal notranslate"><span class="pre">0.2268</span></code>；顶部到达、稳定和成功仍为 0。</p></li>
-<li><p>当时解释为“前足抬升被诱导”。<strong>该解释已撤回</strong>：轮心正常着地也可能获得正奖励，
-此组均值不能证明主动抬前腿；仍保留未登顶的观察及原始数值。</p></li>
-</ul>
-</section>
-<section id="id6">
-<h3>150 mm、前足抬升后的较大规模运行<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>结果：<code class="docutils literal notranslate"><span class="pre">platform_root_x_max=-1.6119</span></code>，<code class="docutils literal notranslate"><span class="pre">platform_root_z_max=0.3255</span></code>，前足接触最大 2，总接触最大约 3.1667，<code class="docutils literal notranslate"><span class="pre">platform_edge_lift_mean=0.1048</span></code>，<code class="docutils literal notranslate"><span class="pre">platform_front_lift_mean=0.5188</span></code>；顶部到达、稳定和成功均为 0。</p></li>
-<li><p>当时据此提出接触耦合奖励。<strong>后续更正</strong>：这些批量均值不证明前足已抬升或台面支撑；
-root-x的统计距边缘约0.11m不代表每个机器人都停在该点。旧路线保留归档，不据此续加shaping。</p></li>
-<li><p>run 名称、精确迭代数、checkpoint 路径：<strong>待确认</strong>。</p></li>
-</ul>
-</section>
-<section id="oom">
-<h3>4096 环境 OOM 尝试<a class="headerlink" href="#oom" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>在 CUDA Graph 创建阶段出现 <code class="docutils literal notranslate"><span class="pre">Warp</span> <span class="pre">CUDA</span> <span class="pre">error</span> <span class="pre">2:</span> <span class="pre">out</span> <span class="pre">of</span> <span class="pre">memory</span></code>。</p></li>
-<li><p>结论：先用 2048，必要时 1024；这次没有证据表明是奖励或地形代码错误。</p></li>
-<li><p>精确命令、显存采样和 checkpoint：<strong>待确认</strong>。</p></li>
-</ul>
-</section>
-</section>
-<section id="id7">
-<h2>2026-10-21：前足接触后继续前移奖励（代码阶段，训练待验证）<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>目标：解决机器人前足已经抬升/接触平台，但 root x 停在边缘前约 <code class="docutils literal notranslate"><span class="pre">0.11</span> <span class="pre">m</span></code> 的问题。</p></li>
-<li><p>本地修改：在 <code class="docutils literal notranslate"><span class="pre">platform_climb_rewards.py</span></code> 新增 <code class="docutils literal notranslate"><span class="pre">platform_front_contact_advance</span></code>；在 <code class="docutils literal notranslate"><span class="pre">platform_climb_env_cfg.py</span></code> 注册为权重 <code class="docutils literal notranslate"><span class="pre">1.5</span></code>，x 门控范围 <code class="docutils literal notranslate"><span class="pre">(-2.1,-1.0)</span></code>，接触传感器为 <code class="docutils literal notranslate"><span class="pre">feet_ground_contact</span></code>，力阈值为 <code class="docutils literal notranslate"><span class="pre">1.0</span></code>。</p></li>
-<li><p>信号定义：<code class="docutils literal notranslate"><span class="pre">edge_progress</span> <span class="pre">×</span> <span class="pre">front_contact_fraction</span></code>。只在前足接触时提供额外的边缘前移信号，并把门控范围延伸到边缘之后。</p></li>
-<li><p>本地状态：编译、任务注册、配置加载、参数断言和合成接触数值测试通过。</p></li>
-<li><p>远程同步状态：<strong>待确认</strong>。run 名称、环境数、迭代数、checkpoint、NaN/OOM 和顶部成功指标：<strong>待确认</strong>。</p></li>
-<li><p>训练决策：奖励/配置发生变化，因此不从旧 checkpoint 续训；先进行新的 150 mm 短 run。</p></li>
-</ul>
-</section>
-<section id="id8">
-<h2>历史待验证项与当前研究边界<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
-<p>2026-10-28 用户指定回放已训练的 run <code class="docutils literal notranslate"><span class="pre">platform_climb_front_lift_full_150mm_2048_v1</span></code>，
-暂不进行下一步训练。2026-10-30用户确认视频对应全量训练checkpoint编号9999；
-实际日期目录、完整参数以及与该run和上述日志的精确对应仍待确认，不凭run名称推定环境数。</p>
-<p><code class="docutils literal notranslate"><span class="pre">platform_front_contact_advance</span></code>的远程同步/实验归属仍未确认，作为旧路线历史待验证项保留；
-当前重构不再安排继续该shaping实验，不把它当作下一条训练指令。</p>
-</section>
-<section id="id9">
-<h2>2026-10-29：全量回放反馈与研究暂停点<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>用户确认URDF/资产纠偏完成且远程已同步；没有提供新增修改文件或逐文件版本。</p></li>
-<li><p>用户查看全量训练回放，认为效果不理想，提供
-<code class="docutils literal notranslate"><span class="pre">/home/asus/视频/录屏/录屏</span> <span class="pre">2026年10月28日</span> <span class="pre">21时58分42秒.webm</span></code>（约10.1s）。
-抽帧未见完整稳定通过，不能由片段推算成功率。</p></li>
-<li><p>2026-10-28已指定run <code class="docutils literal notranslate"><span class="pre">platform_climb_front_lift_full_150mm_2048_v1</span></code>，但本视频与
-该run、环境数/iterations、训练和回放资产的对应仍待确认；编号9999已于10月30日由用户确认。</p></li>
-<li><p>更正旧结论：front_lift是轮心高度门控，普通着地也可能得分；接触计数不区分台面；
-contact_advance为位置×接触，不保证正在前移。旧日志均值不是主动抬腿或台面支撑的证明。</p></li>
-<li><p>用户明确先研究盲走＋坑式＋初始高度课程＋通用速度奖励路线，本轮没有新训练实验。
-研究报告和源码来源记录在外层Jiche_Project；不把参考项目结果计为本项目实验结果。</p></li>
-</ul>
-</section>
-<section id="id10">
-<h2>记录规则<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
-<p>每次实验至少记录任务 ID、环境数、iterations、run 名称、是否续训、关键 checkpoint、NaN/OOM、顶部指标和下一步结论。日志只报告实际观察到的量，不把接近奖励或 <code class="docutils literal notranslate"><span class="pre">upward</span></code> 当作成功率。</p>
-</section>
-<section id="checkpoint-9999">
-<h2>2026-10-30：全量训练checkpoint 9999的重复失败反馈<a class="headerlink" href="#checkpoint-9999" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>证据来源：用户确认，非新增本地/远程训练。视频使用全量训练编号9999的checkpoint。</p></li>
-<li><p>用户多次Reset均无法通过；每次碰台后前轮完全无法抬起，后腿反而抬起。</p></li>
-<li><p>测试总次数未提供，不能计算精确成功率；记录为多次测试均失败的可重复行为模式。</p></li>
-<li><p>原始项目actor不输入height_scan；用户后来注释掉删除语句，才使后续版本保留扫描。</p></li>
-<li><p>更正旧解读：奖励均值增大不等于前腿已学会抬升；不把此轮失败归结为仅需延长相同配置。</p></li>
-<li><p>checkpoint完整目录、实际env/agent配置、训练和回放资产对应仍待核对。</p></li>
-<li><p>后续候选：重构前先核对足端/动作映射、关节符号与限幅及前腿运动学可行性，
-配合既定盲走、坑式高度课程和通用奖励路线讨论。尚未证实映射错误或某项惩罚是主因。</p></li>
-<li><p>本轮仅更新文档，没有改业务代码或启动训练。</p></li>
-</ul>
-</section>
-<section id="v2">
-<h2>2026-10-30：正式计划v2与接口就绪核查（非训练实验）<a class="headerlink" href="#v2" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>正式计划见<a class="reference internal" href="REFACTOR_PLAN.html"><span class="std std-doc">REFACTOR_PLAN.md</span></a>，接口检查见
-<a class="reference internal" href="IMPLEMENTATION_READINESS_20261030.html"><span class="std std-doc">就绪核查</span></a>；阶段0～5未实施，无新任务run/checkpoint。</p></li>
-<li><p>已只读核对本地注册、历史、动作、地形/课程、reset和奖励接口，无需用户补传源码。</p></li>
-<li><p>用现有uv环境CPU检查候选3/15/30cm坑几何/原点、历史buffer局部reset回填，均通过。
-这些不属于PPO训练、完整环境验收或越障能力结果，未运行GPU训练。</p></li>
-<li><p>保留checkpoint9999多次失败反馈与版本待确认信息；起始奖励表和课程参数仅为未验证提案。</p></li>
-</ul>
-</section>
-<section id="run">
-<h2>2026-10-31：指定旧run文件定位更正（非新增训练）<a class="headerlink" href="#run" title="Link to this heading">#</a></h2>
-<p>证据为用户回传的远程find输出，非本轮自行访问远程。此前“完整目录待确认”
-已对以下指定run文件得到补充；不改写旧训练原始结果或推定未读取的参数。</p>
-<ul class="simple">
-<li><p>checkpoint：<code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_platform_climb/2026-10-20_22-08-39_platform_climb_front_lift_full_150mm_2048_v1/model_9999.pt</span></code>。</p></li>
-<li><p>同一run目录存在<code class="docutils literal notranslate"><span class="pre">params/env.yaml</span></code>及<code class="docutils literal notranslate"><span class="pre">params/agent.yaml</span></code>；内容尚未读取。</p></li>
-<li><p>实际环境数/训练命令/资产版本、该文件与视频的逐一对应仍待确认，
-不因目录含2048、150mm或checkpoint编号而推定实际配置/训练完成量。</p></li>
-<li><p>本轮没有开训、续训或回放。阶段0远程CPU流程通过的当前状态归CURRENT_STATUS维护，
-不把CPU诊断计为新的训练实验或越障成功。</p></li>
-</ul>
-</section>
+<section id="reward-v1">
+<h2>第二总体阶段：Reward v1 基线<a class="headerlink" href="#reward-v1" title="Link to this heading">#</a></h2>
 <section id="iterations">
-<h2>2026-10-31：阶段3首次流程短训128环境/200 iterations<a class="headerlink" href="#iterations" title="Link to this heading">#</a></h2>
+<h3>2026-10-31：阶段3首次流程短训128环境/200 iterations<a class="headerlink" href="#iterations" title="Link to this heading">#</a></h3>
 <p>证据来源为用户回传训练末段日志、实际文件清单及脚本退出码，未自行访问远程或读取完整stdout。
 任务<code class="docutils literal notranslate"><span class="pre">Mjlab-Blind-Pit-Lego2</span></code>；对应已校验启动脚本参数为128环境、rollout24、200 iterations、
 seed7、TensorBoard、resume=False，首训即启用高度课程。实际params内容尚未回传核对。</p>
@@ -741,8 +570,8 @@ stable_pass=0是本次回传日志窗口，不足以断言整个run从未出现�
 下一步对<code class="docutils literal notranslate"><span class="pre">model_199.pt</span></code>在3/6/9 cm各10个完整episode做初筛，关闭课程、保留终止及0.5 s稳定定义，
 记录真实n/通过/前后轮支撑/失败/停滞和轨迹后再决定低阶能力训练；此评估尚未执行。</p>
 </section>
-<section id="id11">
-<h2>2026-11-01：阶段3固定高度评估因指标缓存异常中止<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<section id="id3">
+<h3>2026-11-01：阶段3固定高度评估因指标缓存异常中止<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>证据：用户回传evaluate_lego2_blind_pit.py → wrapper.reset → MetricsManager.reset →
 PitProgress.reset堆栈，报“Inplace update to inference tensor outside InferenceMode”。
@@ -751,24 +580,23 @@ PitProgress.reset堆栈，报“Inplace update to inference tensor outside Infer
 不把残留trace片段当作3/6/9 cm完整评估或填入成功率，不推定失败发生在哪个episode/高度。</p></li>
 <li><p>原128环境/200 iterations短训退出码0及model_199.pt存在的记录仍有效；本轮没有重训或删除旧结果。</p></li>
 <li><p>本地复现并修复指标缓存生命周期；本地零动作/临时随机权重检查只作软件回归，
-不计为真实model_199.pt策略的越障评估。修复验收范围归CURRENT_STATUS维护。</p></li>
-<li><p>下一步先部署修复并核验，再以同一model_199.pt和同一稳定定义，在新输出目录重新完成固定高度初筛。</p></li>
+不计为真实model_199.pt策略的越障评估；缓存设计及修复理由见<a class="reference internal" href="DECISIONS.html"><span class="std std-doc">DECISIONS</span></a>。</p></li>
+<li><p>修复后以同一model_199.pt和原稳定定义在新目录完成固定高度初筛，结果见下文。</p></li>
 </ul>
 </section>
-<section id="id12">
-<h2>2026-11-01：固定高度评估仍在推进的用户回传（未完成）<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h3>2026-11-01：固定高度评估仍在推进的用户回传（未完成）<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>目录：<code class="docutils literal notranslate"><span class="pre">/home/ajifang/zrq/backups/phase3_eval_20261101_172748_2195875</span></code>。</p></li>
 <li><p>进程命令确认使用本次model_199.pt、cuda:0、3/6/9 cm各10个episode、seed7；未指定max_steps。</p></li>
 <li><p>用户快照：Python PID2195929运行25:56，CPU100%；同PID GPU显存924 MiB，GPU利用率13%。</p></li>
 <li><p>相隔20秒，3 cm trace均5994行、6 cm均9297行，9 cm由8482增至8792行，总行数23773→24083。
 因此确认该观察窗口内评估持续推进，约15.5步/s；终端静默不能据此判为卡死。</p></li>
-<li><p>已进入最后高度；行数不是成功episode数，也不提供通过率。最终退出码、summary/report仍待回传。</p></li>
-<li><p>本轮没有自行连接远程、停止/重启评估或修改业务代码；继续等待该进程完成，保留所有原目录。</p></li>
+<li><p>已进入最后高度；行数不是成功episode数。进程随后完成，完整初筛的通过数见下一条回传。</p></li>
 </ul>
 </section>
 <section id="model-199-pt">
-<h2>2026-11-01：model_199.pt固定高度初筛完成（用户回传）<a class="headerlink" href="#model-199-pt" title="Link to this heading">#</a></h2>
+<h3>2026-11-01：model_199.pt固定高度初筛完成（用户回传）<a class="headerlink" href="#model-199-pt" title="Link to this heading">#</a></h3>
 <p>证据为用户回传最终summary及“评估结束”行；原始report/trace未下载，脚本数字退出码未回传。
 对应3/6/9 cm、每高度10个完整episode、seed7的同一评估，保留旧失败目录。</p>
 <ul class="simple">
@@ -837,8 +665,8 @@ PitProgress.reset堆栈，报“Inplace update to inference tensor outside Infer
 新建run，1024环境新增1000 iterations；课程重新由3 cm起步，之后同条件固定高度评估。
 该续训脚本仅准备并本地核对参数，尚未执行；不预填新run/checkpoint或新增采样完成量。</p>
 </section>
-<section id="id13">
-<h2>2026-11-01：1024环境低阶续训正常结束（用户回传）<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<section id="id5">
+<h3>2026-11-01：1024环境低阶续训正常结束（用户回传）<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>实际run：<code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_blind_pit/2026-11-01_20-17-22_phase3_low_1024x1000_v1_20261101_201712_2200851</span></code>。</p></li>
 <li><p>用户回传model_200.pt至model_1150.pt间多个checkpoint、末尾model_1198.pt，
@@ -856,7 +684,7 @@ PitProgress.reset堆栈，报“Inplace update to inference tensor outside Infer
 </ul>
 </section>
 <section id="model-1198-pt">
-<h2>2026-11-01：model_1198.pt低高度复评完成（用户回传）<a class="headerlink" href="#model-1198-pt" title="Link to this heading">#</a></h2>
+<h3>2026-11-01：model_1198.pt低高度复评完成（用户回传）<a class="headerlink" href="#model-1198-pt" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>checkpoint：<code class="docutils literal notranslate"><span class="pre">/home/ajifang/zrq/mjlab_lego2/logs/rsl_rl/lego2_blind_pit/2026-11-01_20-17-22_phase3_low_1024x1000_v1_20261101_201712_2200851/model_1198.pt</span></code>。</p></li>
 <li><p>用户回传SHA256：<code class="docutils literal notranslate"><span class="pre">7780cf0d2557c86f51c0486f870e7d471b13703777e9cee5e1854427def05027</span></code>。</p></li>
@@ -904,8 +732,8 @@ PitProgress.reset堆栈，报“Inplace update to inference tensor outside Infer
 据能力边界决定继续课程训练还是事件诊断；该高高度评估仅准备脚本，尚未执行。
 当前不改模型/观测/动作/奖励/资产，不直接启动更大训练；旧模型和全部评估结果保留。</p>
 </section>
-<section id="id14">
-<h2>2026-11-14：高高度初筛完成（用户回传）<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<section id="id6">
+<h3>2026-11-14：高高度初筛完成（用户回传）<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>证据目录：<code class="docutils literal notranslate"><span class="pre">/home/ajifang/zrq/backups/phase3_upper1198_20261114_214623_3270561</span></code>。</p></li>
 <li><p>用户贴出四个高度最终summary及“评估结束”行；原始report/trace及数字退出码未回传。</p></li>
@@ -992,7 +820,7 @@ PitProgress.reset堆栈，报“Inplace update to inference tensor outside Infer
 本轮未改奖励/任务/资产/模型、未新增训练或自行访问远程；旧结果保留，阶段4仍未触发。</p>
 </section>
 <section id="cm">
-<h2>2026-11-14：高高度原始证据及30 cm轨迹离线核查<a class="headerlink" href="#cm" title="Link to this heading">#</a></h2>
+<h3>2026-11-14：高高度原始证据及30 cm轨迹离线核查<a class="headerlink" href="#cm" title="Link to this heading">#</a></h3>
 <p>用户下载<a class="reference download internal" download="" href="../_downloads/d1ab847350fa0b9dfc885d9e27b7244c/report.json"><span class="xref download myst">原始report</span></a>、同目录trace_0.300000.jsonl与checkpoint.sha256。
 实读确认：model_1198.pt完整路径与上条预期相同，seed7、cuda:0、checkpoint SHA为
 <code class="docutils literal notranslate"><span class="pre">7780cf0d2557c86f51c0486f870e7d471b13703777e9cee5e1854427def05027</span></code>，
@@ -1050,7 +878,7 @@ trace未记contact.pos，且仅控制帧采样，不能断言真实跳跃/卸载
 阶段4未触发，不因本次8/10自动追加大训练；正式大样本/多seed条件/独立高台/平地验证仍待实施。</p>
 </section>
 <section id="model-119830-cm">
-<h2>2026-11-15：model_1198的30 cm固定速度配对初筛完成（用户回传）<a class="headerlink" href="#model-119830-cm" title="Link to this heading">#</a></h2>
+<h3>2026-11-15：model_1198的30 cm固定速度配对初筛完成（用户回传）<a class="headerlink" href="#model-119830-cm" title="Link to this heading">#</a></h3>
 <p>用户回传三组最终摘要、<code class="docutils literal notranslate"><span class="pre">PASS:</span> <span class="pre">10</span> <span class="pre">paired</span> <span class="pre">resets,</span> <span class="pre">tolerance=1e-6</span></code>及“评估完成/没有PPO更新”。
 证据目录：<code class="docutils literal notranslate"><span class="pre">/home/ajifang/zrq/backups/phase3_speed_20261115_185511_3295996</span></code>。
 <a class="reference download internal" download="" href="../_downloads/becec1907aff57323677aab3dd2e307c/20261115_phase3_speed_user_summary.json"><span class="xref download myst">结构化回传</span></a>只转录用户输出，非下载的原始报告。
@@ -1113,7 +941,7 @@ trace未记contact.pos，且仅控制帧采样，不能断言真实跳跃/卸载
 结束后以同样10组配对初态复评0.30/0.40/0.50 m/s，检查低速改善及中高速保留，再决定后续预算。</p>
 </section>
 <section id="model-2197">
-<h2>2026-11-15：第二轮原基线续训完成，model_2197待复评（用户回传）<a class="headerlink" href="#model-2197" title="Link to this heading">#</a></h2>
+<h3>2026-11-15：第二轮原基线续训完成，model_2197待复评（用户回传）<a class="headerlink" href="#model-2197" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>实际run：<code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_blind_pit/2026-11-15_19-28-14_phase3_continue_1024x1000_v1_20261115_192803_3297676</span></code>。</p></li>
 <li><p>用户回传model_1200.pt～model_2150.pt间多个checkpoint及末尾model_2197.pt，params/env.yaml、agent.yaml存在。</p></li>
@@ -1138,8 +966,8 @@ pit_complete为阶段时间占比，不是episode稳定通过率；训练误差�
 合成JSON只用于验证汇总/拒绝错误输入逻辑，不是新模型成功率；远程复评尚未执行。
 本轮未改src/模型/奖励或启动第三轮训练，全部旧结果保留，GitHub不参与服务器传输。</p>
 </section>
-<section id="id15">
-<h2>2026-11-15：model_2197配对复评完成，低速改善伴随高速稳定率退步（用户回传）<a class="headerlink" href="#id15" title="Link to this heading">#</a></h2>
+<section id="id7">
+<h3>2026-11-15：model_2197配对复评完成，低速改善伴随高速稳定率退步（用户回传）<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <p>用户回传30 cm三速度各10次完整评估，组内及新/父模型初态核对均通过（容差1e-6），无PPO更新。
 证据目录：<code class="docutils literal notranslate"><span class="pre">/home/ajifang/zrq/backups/phase3_eval2197_20261115_201606_3299957</span></code>；
 父模型目录：<code class="docutils literal notranslate"><span class="pre">/home/ajifang/zrq/backups/phase3_speed_20261115_185511_3295996</span></code>。
@@ -1205,8 +1033,8 @@ pit_complete为阶段时间占比，不是episode稳定通过率；训练误差�
 <a class="reference download internal" download="" href="../_downloads/9904a5a52d0c4500969943a2489b987a/20261115_phase3_collection_validation.json"><span class="xref download myst">离线连线/中断保留核验</span></a>通过，实际下载待用户执行。
 该入口只在服务器运行tar读取证据，压缩流写入本地新文件；不装环境、不读模型权重、不启动仿真或更新源码。</p>
 </section>
-<section id="id16">
-<h2>2026-11-15：两模型原始配对证据已下载，支撑连续性退步离线核验<a class="headerlink" href="#id16" title="Link to this heading">#</a></h2>
+<section id="id8">
+<h3>2026-11-15：两模型原始配对证据已下载，支撑连续性退步离线核验<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
 <p>用户回传下载完成，本地实际读取归档
 <code class="docutils literal notranslate"><span class="pre">diagnostics/20261115_model2197_comparison_remote/remote_evidence_kO71wR.tar.gz</span></code>，
 SHA256=<code class="docutils literal notranslate"><span class="pre">501d3b382997b001c98eb8e11a3a24d0670392c497697526852848eb5d4e8aaf</span></code>。
@@ -1282,14 +1110,17 @@ force在接触坐标系，只报告旋转不变范数，不把其第3分量误�
 <p>结论：低速爬出/跟踪改善已确认；三个退步样本的直接不通过项是四轮有效支撑连续性，
 并非倾角超45°、几何未出坑或没有足够评估时间。真实动力学根因仍待确认：
 20 ms控制帧中的found=0/force=0不能独立区分真实短暂卸载、传感/碰撞处理或接触求解现象。
-保持两模型和原0.5 s判据；下一批建议两模型×上述三个条件小规模配对视频/5 ms子步接触回放，
-核对姿态与非轮接触分担，再决定训练调整。回放入口尚未实现或执行，不记作已完成实验。
+保留两模型和原0.5 s判据。曾建议做5 ms子步接触回放核对根因，未实现；此后用户回放发现的低姿态和
+非轮接触缺口成为v2组合调整的依据。
 本批分析脚本Ruff/格式/ty/Pyright定向检查通过；不涉及src/奖励/资产修改或第三轮训练。</p>
 </section>
+</section>
+<section id="reward-v2">
+<h2>第二总体阶段：Reward v2 俯仰、非轮接触和净空<a class="headerlink" href="#reward-v2" title="Link to this heading">#</a></h2>
 <section id="viserv2">
-<h2>2026-11-15：用户Viser录屏反馈与奖励v2本地软件核验（尚未训练）<a class="headerlink" href="#viserv2" title="Link to this heading">#</a></h2>
-<p>用户提供<a class="reference internal" href="#/home/asus/%E8%A7%86%E9%A2%91/%E5%BD%95%E5%B1%8F/%E5%BD%95%E5%B1%8F%202026%E5%B9%B411%E6%9C%8815%E6%97%A5%2022%E6%97%B617%E5%88%8645%E7%A7%92.webm"><span class="xref myst">录屏</span></a>，
-时长23.242798 s，SHA256=<code class="docutils literal notranslate"><span class="pre">8162a9fe50aa7a17999c0d7eabc23a4ed4ad9619f90deddc2745fbd790e1a7d2</span></code>。
+<h3>2026-11-15：用户Viser录屏反馈与奖励v2本地软件核验（尚未训练）<a class="headerlink" href="#viserv2" title="Link to this heading">#</a></h3>
+<p>用户提供录屏，时长23.242798 s，SHA256=<code class="docutils literal notranslate"><span class="pre">8162a9fe50aa7a17999c0d7eabc23a4ed4ad9619f90deddc2745fbd790e1a7d2</span></code>。
+原登记路径 <code class="docutils literal notranslate"><span class="pre">/home/asus/视频/录屏/录屏</span> <span class="pre">2026年11月15日</span> <span class="pre">22时17分45秒.webm</span></code> 当前不可访问。
 用户评价：坑底步态基本正常，前腿姿态基本正确；前轮上台后后腿借关节低位爬上，
 出坑后机身/关节离地过低；建议修改奖励，并回传初版已commit/push至GitHub保留。
 本批开始时本地HEAD和origin/main跟踪引用均为<code class="docutils literal notranslate"><span class="pre">63f293a</span></code>，工作区干净；未独立联网核实GitHub。</p>
@@ -1304,7 +1135,8 @@ force在接触坐标系，只报告旋转不变范数，不把其第3分量误�
 (-2.0，0.34 m下限，扫描高差≤3 cm且全部射线有效时启用)。
 0.22 m净空时该高度项加权速率约-0.2491，单个非轮接触通道为-0.5；RewardManager仍按dt积分。
 这些是函数尺度示例，不是新策略实测奖励，也不是已验证最优参数。
-完整设计/理由归DECISIONS；原通过判据、actor144/critic254、动作、课程、传感器、资产和PPO不变。</p>
+生效设计见<a class="reference internal" href="REFACTOR_PLAN.html"><span class="std std-doc">正式计划</span></a>，理由见<a class="reference internal" href="DECISIONS.html"><span class="std std-doc">DECISIONS</span></a>；原通过判据、
+actor144/critic254、动作、课程、传感器、资产和PPO不变。</p>
 <ul class="simple">
 <li><p>本地设备：可用内存约21 GiB，NVIDIA驱动不可用；只运行小CPU场景。</p></li>
 <li><p><a class="reference download internal" download="" href="../_downloads/b2c465d62be611db0d753b0561f1e3d1/20261115_reward_v2_cpu_tests_passed.txt"><span class="xref download myst">CPU测试</span></a>：24 passed，10.28 s，
@@ -1322,20 +1154,12 @@ force在接触坐标系，只报告旋转不变范数，不把其第3分量误�
 <a class="reference download internal" download="" href="../_downloads/8c6343818e9fd159878501f2686ea8d5/apply_phase3_reward_v2_20261115.sh"><span class="xref download myst">安装入口</span></a>与
 <a class="reference download internal" download="" href="../_downloads/b5caed61bc66063b8d1638d6f1bc3843/check_phase3_reward_v2_20261115.sh"><span class="xref download myst">独立软件核验入口</span></a>已准备；尚未远程执行。</p></li>
 </ul>
-<p>本批没有PPO、v2 checkpoint、v2成功率或改善结论。原策略评估器仍选择v1；
-v2策略复评/训练入口及是否迁移model2197尚待下一批设计，不能直接跑旧hash入口或把旧策略回放算作v2效果。
-先SSH同步并在screen zrq做CPU/GPU软件核验，回传后再安排独立短训/同条件复评；不自动commit/push。</p>
-</section>
-<section id="id17">
-<h2>2026-11-16：奖励v2远程核验部分回传，最终测试统计待确认<a class="headerlink" href="#id17" title="Link to this heading">#</a></h2>
-<p>用户贴出部分源码/测试文件hash成功，以及含原Blind-Pit、RewardV2的17项任务列表。
-内存输出MemAvailable=39907 MiB；片段截至list-envs，未含CPU/GPU pytest汇总、CUDA资源或最终证据目录。
-只确认该片段，不把注册成功当成仿真/奖励管理器核验通过，不据此启动PPO或声称v2效果。
-当前等待原命令结束后的最终回执；无新的本地源码修改、仿真、训练或Git操作。</p>
+<p>本批只有软件核验，还没有v2策略。后续远程检查和训练各自留证如下。</p>
 </section>
 <section id="list-envs">
-<h2>2026-11-16：更正远程核验状态，list-envs退出码导致提前终止<a class="headerlink" href="#list-envs" title="Link to this heading">#</a></h2>
-<p>用户明确原命令已结束，上一条“等待原命令结束”的状态不成立。
+<h3>2026-11-16：远程软件核验在list-envs提前退出<a class="headerlink" href="#list-envs" title="Link to this heading">#</a></h3>
+<p>用户回传文件hash通过、17项任务（含v1/v2）及内存MemAvailable=39907 MiB，确认脚本已结束，
+没有进入CPU/GPU测试。
 本地复现<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">--no-sync</span> <span class="pre">list-envs</span></code>打印17个任务后退出17；
 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">--no-sync</span> <span class="pre">python</span> <span class="pre">-m</span> <span class="pre">mjlab.scripts.list_envs</span></code>输出相同、退出0。
 list_environments返回任务数，console入口将它传给sys.exit；原核验脚本set -euo pipefail因此停止，CPU/GPU未进入。
@@ -1348,7 +1172,7 @@ list_environments返回任务数，console入口将它传给sys.exit；原核验
 模拟GPU不记为真实GPU通过。本机未执行GPU，远程补验待用户运行；无PPO或Git操作。</p>
 </section>
 <section id="v2cpu-gpu">
-<h2>2026-11-16：奖励v2远程CPU/GPU补验完整通过（用户回传）<a class="headerlink" href="#v2cpu-gpu" title="Link to this heading">#</a></h2>
+<h3>2026-11-16：奖励v2远程CPU/GPU补验完整通过（用户回传）<a class="headerlink" href="#v2cpu-gpu" title="Link to this heading">#</a></h3>
 <p>用户回传CPU <code class="docutils literal notranslate"><span class="pre">24</span> <span class="pre">passed,</span> <span class="pre">4</span> <span class="pre">warnings</span> <span class="pre">in</span> <span class="pre">40.63s</span></code>，GPU <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">passed,</span> <span class="pre">4</span> <span class="pre">deselected</span> <span class="pre">in</span> <span class="pre">10.15s</span></code>，
 以及补验结束行。4个警告来自既有TorchScript/ONNX导出弃用提示，不是测试失败。
 证据目录：<code class="docutils literal notranslate"><span class="pre">/home/ajifang/zrq/backups/reward_v2_resume_20261116_v4TczG</span></code>。
@@ -1360,8 +1184,8 @@ list_environments返回任务数，console入口将它传给sys.exit；原核验
 下一步准备独立迁移短训和同条件策略评估；拟仅载model2197 actor及归一化，critic/优化器/迭代/课程新建，
 入口尚未实现/执行，不能直接运行旧v1全状态续训脚本。此次仅核对了相关runner加载实现，未启动训练。</p>
 </section>
-<section id="id18">
-<h2>2026-11-16：v2迁移短训与质量复评入口本地核验完成（远程尚未执行）<a class="headerlink" href="#id18" title="Link to this heading">#</a></h2>
+<section id="v2">
+<h3>2026-11-16：v2迁移短训与质量复评入口本地核验完成（远程尚未执行）<a class="headerlink" href="#v2" title="Link to this heading">#</a></h3>
 <p>用户明确继续后，新增actor-only迁移审计、独立训练入口、v2评估选择及配对质量汇总；原v1默认评估保留。
 实际迁移边界/预算归DECISIONS本日新条目；本批仅实现并本地核验，不预填远程run或新checkpoint路径。</p>
 <ul class="simple">
@@ -1387,8 +1211,8 @@ list_environments返回任务数，console入口将它传给sys.exit；原核验
 expected model_299.pt仅是300次新迭代的计划选择器，真实文件待远程执行后回传。
 本地未访问服务器、未commit/push、未覆盖任何旧训练结果；尚无v2动作改善结论。</p>
 </section>
-<section id="v2-30-cm">
-<h2>2026-11-16：v2真实迁移短训与配对结束回传，低速30 cm初筛明显退步<a class="headerlink" href="#v2-30-cm" title="Link to this heading">#</a></h2>
+<section id="v2-299-30-cm">
+<h3>2026-11-16：v2/299迁移短训回传，低速30 cm三回合均未完整出坑<a class="headerlink" href="#v2-299-30-cm" title="Link to this heading">#</a></h3>
 <p>来源为用户粘贴comparison_0.3片段及trial结束行；原始文件尚未下载，不冒充本地重算。
 远程证据：<code class="docutils literal notranslate"><span class="pre">/home/ajifang/zrq/backups/reward_v2_trial_20261116_AuHs5A</span></code>。
 模型：<code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_blind_pit_reward_v2/20261116_121444_3330412_actor2197_512x300/model_299.pt</span></code>。
@@ -1451,13 +1275,13 @@ expected model_299.pt仅是300次新迭代的计划选择器，真实文件待�
 不读取模型或缓存，不写远程文件，下载中断保留partial，重跑使用新文件。
 本地bash语法、模拟SSH重复下载/失败保留与上下文检查通过，
 见<a class="reference download internal" download="" href="../_downloads/bbca0aaf05bcaf57c9a5d0d6a70a7761/20261116_reward_v2_collection_validation.json"><span class="xref download myst">收集工具核验</span></a>，没有实际访问服务器。
-下载待用户执行；下一步先核对完整证据与3 cm能力/30 cm停滞阶段，再决定是否调整。
-本批不修改奖励/PPO，不追加训练，不删除或替换父/候选模型，不commit/push。</p>
+此条为首次回执；下载后报告重算和追加训练见后续记录。</p>
 </section>
-<section id="id19">
-<h2>2026-11-16：用户要求延长v2训练，续训入口本地验证完成（计划，未远程执行）<a class="headerlink" href="#id19" title="Link to this heading">#</a></h2>
+<section id="id9">
+<h3>2026-11-16：用户要求延长v2训练，续训入口本地验证完成（计划，未远程执行）<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <p>用户希望先与父模型相近训练轮次再比较，已撤销此前“先不追加训练”的临时安排。
-新增continue_reward_v2_2200_20261116.sh及同名.sha256，直接SCP至~/zrq/，无需同步本地注释源码。
+当时交付continue_reward_v2_2200_20261116.sh及同名.sha256。旧的~/zrq/顶层上传方式已停用，
+现行目录用<a class="reference internal" href="PROJECT_CONTEXT.html#同步训练与回放约定"><span class="std std-ref">PROJECT_CONTEXT</span></a>。
 从回传的model299及其SHA启动完整状态续训，新run再更新1900次，1024环境/rollout24/seed7；
 预计标签model2198，但不是实际完成记录。计划v2累计2200次、50380800新奖励样本。
 父原预算约49766400样本；两者不含义为同起点消融，原因与加载边界归DECISIONS本日条目。</p>
@@ -1471,8 +1295,8 @@ expected model_299.pt仅是300次新迭代的计划选择器，真实文件待�
 启动入口校验冻结源码清单及父/候选SHA、资源、非空优化器及7200控制步计数。
 本批无真实远程训练或新checkpoint结果、无奖励/PPO实现修改，无commit/push。</p>
 </section>
-<section id="id20">
-<h2>2026-11-16：v2续训启动在自备份失败，未进入训练<a class="headerlink" href="#id20" title="Link to this heading">#</a></h2>
+<section id="id10">
+<h3>2026-11-16：v2续训启动在自备份失败，未进入训练<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <p>用户回传：脚本.sha256检查成功，证据目录
 <code class="docutils literal notranslate"><span class="pre">/home/ajifang/zrq/backups/reward_v2_continue_20261116_zNd3XT</span></code>，
 line26的cp报找不到相对continue_reward_v2_2200_20261116.sh，exit1。
@@ -1483,8 +1307,8 @@ line26的cp报找不到相对continue_reward_v2_2200_20261116.sh，exit1。
 覆盖3种启动路径、预览/重复/冲突/备份，不执行真实GPU或访问远程。
 用户新目录约定归AGENTS/PROJECT_CONTEXT/DECISIONS；修正入口待同步重试，不记为续训完成。</p>
 </section>
-<section id="id21">
-<h2>2026-11-17：用户回传v2续训结束，30 cm低速三回合质量初筛改善<a class="headerlink" href="#id21" title="Link to this heading">#</a></h2>
+<section id="v2-30-cm">
+<h3>2026-11-17：用户回传v2续训结束，30 cm低速三回合质量初筛改善<a class="headerlink" href="#v2-30-cm" title="Link to this heading">#</a></h3>
 <p>实际run时间在2026-11-16；本条为2026-11-17用户粘贴的comparison_0.3片段及完整流程结束行。
 证据目录：<code class="docutils literal notranslate"><span class="pre">/home/ajifang/zrq/backups/reward_v2_continue_20261116_scKcS4</span></code>。
 实际模型：<code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_blind_pit_reward_v2/2026-11-16_22-25-03_v2_continue_1024x1900_20261116_222451_3365307/model_2198.pt</span></code>。
@@ -1550,8 +1374,8 @@ line26的cp报找不到相对continue_reward_v2_2200_20261116.sh，exit1。
 <a class="reference download internal" download="" href="../_downloads/c1f9eaf4825cc023f6f9f101ff50897d/20261117_v2_continue_collection_validation.json"><span class="xref download myst">本地模拟核验</span></a>通过；实际下载待用户运行。
 本批仅记录/解释回传并准备证据收集，无源码/奖励/资产修改、仿真、PPO或Git提交/推送。</p>
 </section>
-<section id="v2-viser">
-<h2>2026-11-17：v2两轮证据已下载，报告/配对/训练量核对，准备Viser观察<a class="headerlink" href="#v2-viser" title="Link to this heading">#</a></h2>
+<section id="id11">
+<h3>2026-11-17：v2两轮证据已下载，报告/配对/实际训练量核对<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
 <p>归档<code class="docutils literal notranslate"><span class="pre">diagnostics/20261117_reward_v2_continue_remote/remote_evidence_tCcuUA.tar.gz</span></code>，
 SHA256=<code class="docutils literal notranslate"><span class="pre">775e111e57cf2e9296578f46eadcd058868059b52bccf9c709065bd80b248f4f</span></code>；
 98成员、85文件、143172244字节未压缩文件内容，不含模型权重。归档只读，不解压覆盖源码。
@@ -1609,10 +1433,10 @@ auto_reset=True、课程关闭；PlayConfig加载实际model2198，viewer=viser�
 默认8080，实际监听以远程启动日志为准。本批未本地启动仿真/网页，也未远程执行回放。
 给用户SSH端口转发与临时Python指令；无.sh上传、无源码/模型修改，不新增训练。</p>
 </section>
-<section id="id22">
-<h2>2026-11-17：新录屏三处姿态反馈核查及后续路线建议（未修改奖励/未开训）<a class="headerlink" href="#id22" title="Link to this heading">#</a></h2>
-<p>用户提供<a class="reference internal" href="#/home/asus/%E8%A7%86%E9%A2%91/%E5%BD%95%E5%B1%8F/%E5%BD%95%E5%B1%8F%202026%E5%B9%B411%E6%9C%8817%E6%97%A5%2017%E6%97%B621%E5%88%8606%E7%A7%92.webm"><span class="xref myst">20.224607 s录屏</span></a>，
-SHA256=<code class="docutils literal notranslate"><span class="pre">85f7ebfdd3f47ee5c3de8a47d41835943b614beb912335791efcd67d15d53543</span></code>，2618×1782、VP8；原文件只读保留。
+<section id="id12">
+<h3>2026-11-17：新录屏三处姿态反馈核查及后续路线建议（未修改奖励/未开训）<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<p>用户提供20.224607 s录屏，SHA256=<code class="docutils literal notranslate"><span class="pre">85f7ebfdd3f47ee5c3de8a47d41835943b614beb912335791efcd67d15d53543</span></code>，
+2618×1782、VP8。原登记路径 <code class="docutils literal notranslate"><span class="pre">/home/asus/视频/录屏/录屏</span> <span class="pre">2026年11月17日</span> <span class="pre">17时21分06秒.webm</span></code> 当前不可访问。
 反馈：起步右后腿抬起后回落、前腿上台后右前腿更前伸、出坑后前后腿构型不同但机身水平。
 本地抽取0～20 s的17张概览帧及3个阶段放大帧，
 <a class="reference download internal" download="" href="../_downloads/32df628c4ebaebf8b400dcb09b7f3db9/20261117_v2_video_keyframes.jpg"><span class="xref download myst">关键帧图</span></a>保留4/14/20 s的画面。
@@ -1659,13 +1483,548 @@ XML hash与归档冻结清单一致，四轮反算台面一致性误差≤1.495e
 <p>源配置核对：前腿HFE/KFE默认+0.72/-1.44、后腿-0.72/+1.44，原始角度不能直接设为相等。
 v2只管速度、机身姿态/最低高度/接触/平滑和代价，没有明确的腿构型或左右一致性目标。
 打印Mean reward分段均值500～999约39.92、1000～1499约40.78、1500～1999约40.42、末199轮约40.30；
-这是混合课程日志，既不等于配对通过率，也不能据此证明严格收敛。
-但目前没有依据指望单纯增加轮次自动消除未被明确区分的姿态偏置。</p>
-<p>建议先小幅补目标，再长训：起步抬腿暂不加惩罚；第2/3点优先考虑仅局部平地、直行、
-稳定窗口启用的一项弱默认姿态回归，保留过沿/转向自由，不全程强制四腿同角或四轮贴地。
-保留原v2/2198，新候选需独立run并设计加载边界，先有限微调/配对，确认通过/接触/净空不损失后再长训。
-如果用户只优先验证v2能力上限，可选择原奖励新增1000、+500/+1000检查的受控对照；不承诺自然变对称。
-以上是待用户选择的建议，未改src/奖励/PPO、未新增远程开训脚本、未启动训练，不把建议当已采纳决策。</p>
+这是混合课程日志，既不等于配对通过率，也不能据此证明严格收敛。</p>
+<p>回放后在“继续训v2”和“给稳定直行加一项姿态目标”之间选了后者，未在本批增加训练。
+用户随后将过沿的前伸差与出坑后的构型分开；v3只针对后者。采用及撤回的提议见
+<a class="reference internal" href="DECISIONS.html#2026-11-18按动作阶段处理问题简化初筛并分段评估"><span class="std std-ref">动作阶段决策</span></a>。</p>
+</section>
+</section>
+<section id="reward-v3">
+<h2>第二总体阶段：Reward v3 稳定直行腿构型<a class="headerlink" href="#reward-v3" title="Link to this heading">#</a></h2>
+<section id="v2push">
+<h3>2026-11-17：用户采纳姿态候选路线，v2已push保留（无新训练）<a class="headerlink" href="#v2push" title="Link to this heading">#</a></h3>
+<p>用户要求按顺序修订正式计划、更新上下文、再开始改代码，并报告奖励v2已push GitHub。
+本地本批起点HEAD和origin/main跟踪引用均9ae9d7f（第三版总体方案-第二版奖励函数设计），工作区干净。
+未联网独立核实远程GitHub，不将跟踪引用当远程实时证明，Codex未commit/push。
+本批已先修订REFACTOR_PLAN§6.1，并将采纳状态写入DECISIONS/CURRENT_STATUS/HANDOFF后再实施。
+该条仅记录顺序和版本保留；代码、软件验证与真实策略结果各见下文。</p>
+</section>
+<section id="v3-v3">
+<h3>2026-11-17：奖励v3本地实现与软件验证，尚无v3训练<a class="headerlink" href="#v3-v3" title="Link to this heading">#</a></h3>
+<p>按用户指定顺序，先修订REFACTOR_PLAN§6.1，再更新采纳状态/DECISIONS，然后修改业务代码。
+保留v2全部13项，新增独立RewardV3的一项带条件弱默认腿姿态回归（14项）。
+8腿关节减各自默认角，除0.5 rad平方均值，权重-0.05；前后角符号保持，轮转角不参与。
+初始连续1 s条件在旧v2轨迹上部分回合仅启用1.2%，故比较0.3/0.5/1 s后冻结0.5 s，其他条件不变。
+<a class="reference download internal" download="" href="../_downloads/b26aa497c1601e15d861d83e2422e27d/20261117_reward_v3_trace_calibration.json"><span class="xref download myst">初始记录</span></a>、
+<a class="reference download internal" download="" href="../_downloads/0e4002c47bb778f86e5004ecec66178a/20261117_reward_v3_hold_comparison.json"><span class="xref download myst">等待时间对比</span></a>、
+<a class="reference download internal" download="" href="../_downloads/de09f99f2d8e402272586ca636d52849/20261117_reward_v3_trace_calibration_final.json"><span class="xref download myst">最终标定</span></a>均保留。
+最终9条旧v2轨迹全回合启用17.23%～39.08%，complete+1 s窗口40.11%～73.79%，
+所取front_up至首次complete窗口0帧；启用时平均加权速率约-0.0365～-0.0241。
+这是反事实重评分/覆盖核验，无新策略、仿真/PPO或v3收益；活跃覆盖下降也可能是门控逃逸，后续需一起监测。</p>
+<ul class="simple">
+<li><p>本地资源检查：MemAvailable约22584 MiB；NVIDIA驱动不可用，只有CPU小场景。</p></li>
+<li><p>初始1 s版本5项专项通过（23.87 s）；最终0.5 s版本<a class="reference download internal" download="" href="../_downloads/c29af13d0927480b1a1e92fc379126c2/20261117_reward_v3_regression.txt"><span class="xref download myst">29项相关回归</span></a>
+通过（16.08 s），4个既有ONNX/TorchScript弃用警告。</p></li>
+<li><p>真实两环境100个控制步、0动作静态支撑下门控实际启用，14项奖励dt汇总和144/254维、
+推理内外partial reset通过；合成测试覆盖侧壁/高差/转向/无效帧、去重、丢步不累计及前后符号/尺度/轮排除。</p></li>
+<li><p>4个Python新/改文件定向Ruff/格式/ty/Pyright通过，不声称全库检查通过；没有policy或PPO更新。</p></li>
+<li><p><a class="reference download internal" download="" href="../_downloads/4f42bb0a3d5287a096c69728c70dcc16/20261117_reward_v3_sync_validation.json"><span class="xref download myst">安装及检查模拟</span></a>、
+<a class="reference download internal" download="" href="../_downloads/0aa43299166b472ab3e49fcd92d94b37/20261117_reward_v3_transport_validation.json"><span class="xref download myst">传输模拟</span></a>通过，均非实际SSH/GPU执行。
+验证旧注册备份、重复安装、未知源码/未知同名/符号链接/损坏包拒绝、CPU/资源/GPU失败停止、
+相对启动自身路径、旧模型/日志/.venv/上下文保留，以及上传前备份/复制失败不继续。</p></li>
+<li><p><a class="reference download internal" download="" href="../_downloads/b78e5b637dd80ff77908faa9444edea1/20261117_reward_v3_validation.json"><span class="xref download myst">总核验</span></a>；改前2文件（注册/changelog）源码归档与JSON
+位于backups/20261117_reward_v3_before.*，不含Markdown副本。</p></li>
+<li><p>正式交付包<code class="docutils literal notranslate"><span class="pre">artifacts/lego2_reward_v3_20261117_v1.tar.gz</span></code>，8项，SHA256=<code class="docutils literal notranslate"><span class="pre">fe02c71425a20fa88775de8ed5be103fce0cfbc433314cd3d31456096e779d15</span></code>。
+50前置来源/56新来源，包中无上下文Markdown、模型、日志；原v2实现/资产/PPO未改，旧清单保留。</p></li>
+</ul>
+<p>当前未访问服务器、未做v3 GPU、未训练真实2198或生成v3 checkpoint；首批仅交付软件核验。
+计划下一批在远程软件核验通过后设计2198起点actor/critic/归一化/优化器/实际lr继承，
+计数/环境重建的审计及有限训练/配对工具；未把计划微调写成完成。Codex未commit/push。</p>
+</section>
+<section id="v3cpu29-gpu1">
+<h3>2026-11-17：v3远程软件核验CPU29/GPU1通过（用户回传）<a class="headerlink" href="#v3cpu29-gpu1" title="Link to this heading">#</a></h3>
+<p>用户回传CPU29 passed、4 warnings、54.37 s；GPU1 passed、4 deselected、14.68 s及结束行。
+证据目录<code class="docutils literal notranslate"><span class="pre">/home/ajifang/zrq/backups/reward_v3_checks_20261117_gGYJeV</span></code>；
+<a class="reference download internal" download="" href="../_downloads/f5afbf3edc3db4c93858b348195a767d/20261117_reward_v3_remote_receipt.json"><span class="xref download myst">结构化回执</span></a>转录数值，原始文件未下载。
+4警告来自既有ONNX/TorchScript弃用。20:38:42截图RTX4090/550.144.03，工具报告空闲23806 MiB，
+只显示Xorg无其他计算进程；这是资源快照，不保证下次训练时的余量。
+结论为候选软件/门控/静态步进/reset通过，无v3策略训练或效果结论。
+按已授权计划继续实现2198起点有限微调及+500/+1000配对入口，真实运行待工具完成并回传。</p>
+</section>
+<section id="v3">
+<h3>2026-11-17：v3有限微调/姿态配对工具本地核验完成（远程未运行）<a class="headerlink" href="#v3" title="Link to this heading">#</a></h3>
+<p>新增blind_pit_v3_warmstart.py及独立v3训练入口，继承网络/优化器/实际lr，新计数和环境；
+共享评估器增加v3选择和评分门控/未门控姿态记录，v1/v2默认行为保持。新比较器校验报告/trace hash、
+真实reset，使用固定出坑+1 s窗口和原XML作FK，不推进物理时间。
+<a class="reference download internal" download="" href="../_downloads/e5a4272d80df0d9ee89586c670e5d18b/20261117_v3_trial_tests.txt"><span class="xref download myst">本地集成</span></a>9 passed、12 warnings、11.88 s；
+<a class="reference download internal" download="" href="../_downloads/fbde887da1e148cdb8f4fdf9da0df6bb/20261117_v3_trial_regression.txt"><span class="xref download myst">完整相关回归</span></a>33 passed、16 warnings、20.40 s。
+警告为既有ONNX导出弃用。新/改5个Python文件定向格式/Ruff/ty/Pyright通过。
+CPU合成模型先更新后保存假父编号2198，再验证完整继承、计数0、旧输出拒绝、48样本更新、
+v3策略加载/两步n=0评估、合成完整trace在active=0时仍报告原始姿态偏差，以及错配初态被拒绝。
+这是软件测试，不是真实2198或v3效果。本机MemAvailable约22614 MiB，无GPU运行。
+<a class="reference download internal" download="" href="../_downloads/db2fc87949be80226415d96c7c95d0a7/20261117_v3_trial_delivery_validation.json"><span class="xref download myst">交付模拟</span></a>验证安装/重复、旧评估器备份、
+模型保留，以及新入口完整16次调用/预检5次调用/CPU失败停止；均非实际SSH/CUDA。</p>
+<p>最终包artifacts/lego2_v3_trial_20261117_v1.tar.gz，SHA=8e293f1fa4445dcd7827cecb0a1c6f200e7d5359d6c9f25f9077ed90f20ebb0f，9项payload、56前置/63新hash。
+只替换旧评估工具且先备份，其余为新增文件，不包含Markdown/模型/日志，不改已核验v3奖励/资产/PPO。
+本地改前归档backups/20261117_v3_trial_before.*由前次准备保留，无Markdown备份。
+<a class="reference download internal" download="" href="../_downloads/0123d50dc7dbed8dd67a5ebcc3167c9b/20261117_v3_trial_validation.json"><span class="xref download myst">总验证</span></a>记录边界。
+计划1024×24×1000新样本24576000，模型499/999复评在训练结束后统一进行，90回合只是筛查非正式验收。
+实际run/checkpoint/训练完成状态待用户执行与回传，不预填路径，不自动commit/push。</p>
+</section>
+<section id="id13">
+<h3>2026-11-18：v3有限微调完成及一组比较片段（用户回传）<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<p>用户回传“有限微调/配对完成，仍非正式验收”及模型路径<code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_blind_pit_reward_v3/20261117_212626_3403595_pose_1024x1000/model_999.pt</span></code>。
+这是远程执行完成的用户回执；未下载stdout/迁移审计/原始报告/轨迹/权重，
+实际1000条更新、采样量、父/候选SHA及全部90回合结果尚未独立核实。
+片段缺height_m/speed_m_s和比较文件名，不能据输出顺序猜测条件或快照身份。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>指标</p></th>
+<th class="head"><p>reference</p></th>
+<th class="head"><p>candidate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>n / passed / complete / failed</p></td>
+<td><p>10 / 10 / 10 / 0</p></td>
+<td><p>10 / 10 / 10 / 0</p></td>
+</tr>
+<tr class="row-odd"><td><p>mean_speed_rmse</p></td>
+<td><p>0.02927736889181774</p></td>
+<td><p>0.017635931648430015</p></td>
+</tr>
+<tr class="row-even"><td><p>pose_eligible_fraction</p></td>
+<td><p>0.5612303290414878</p></td>
+<td><p>0.5372679814385151</p></td>
+</tr>
+<tr class="row-odd"><td><p>pose_active_fraction</p></td>
+<td><p>0.26509298998569386</p></td>
+<td><p>0.20359628770301624</p></td>
+</tr>
+<tr class="row-even"><td><p>post_complete_nonfoot_fraction</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>delayed_post_frames</p></td>
+<td><p>3270</p></td>
+<td><p>3196</p></td>
+</tr>
+<tr class="row-even"><td><p>delayed_pose_error_rad</p></td>
+<td><p>0.3590801009435537</p></td>
+<td><p>0.29612640678435004</p></td>
+</tr>
+<tr class="row-odd"><td><p>delayed_front_reach_difference_m</p></td>
+<td><p>0.06579413781368205</p></td>
+<td><p>0.10884796594300152</p></td>
+</tr>
+<tr class="row-even"><td><p>delayed_min_actual_limit_margin_deg</p></td>
+<td><p>15.91539644016783</p></td>
+<td><p>22.69648338023736</p></td>
+</tr>
+<tr class="row-odd"><td><p>delayed_saturated_frames</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>代码核对：delayed窗口为首次complete再过50控制步后的记录帧；姿态误差与前伸差
+不乘奖励门控，前伸差是两前轮相对各自HFE髋部的机身前向偏移之差的绝对值。
+当前片段显示跟速RMSE下降约39.8%、平均默认腿姿态误差下降约17.5%，
+但左右前伸差由6.58 cm增至10.88 cm（增加约65.4%）；硬限位最小余量增加约6.78°。
+全回合启用率下降6.15个百分点，不能单凭此认定门控逃逸；独立窗口误差仍下降。
+结论是有收益也有姿态质量折衷，不宣称v3整体优于v2或左右偏置已解决。
+下一步先取得四份完整comparison、证据目录和两个快照的结果，再选回放/是否长训；
+本次只更新记录，不改奖励、不自动开始训练、不commit/push。</p>
+</section>
+<section id="id14">
+<h3>2026-11-18：v3原始证据下载及四组比较重算完成<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<p>归档<code class="docutils literal notranslate"><span class="pre">diagnostics/20261118_reward_v3_trial_remote/remote_evidence_RtGBHv.tar.gz</span></code>，
+SHA256=<code class="docutils literal notranslate"><span class="pre">d5c5f71217abef1b5bd6a272c7787d103c29840f33788fc22068cd3ef95ade5c</span></code>，本地下载清单一致。
+安全检查成员后解包到同目录extracted_RtGBHv（原包保留），对应远程backups/v3_trial_20261117_Asrgbs。
+<a class="reference download internal" download="" href="../_downloads/d9863bb4efda337a82b717051585baf7/20261118_v3_downloaded_evidence_analysis.json"><span class="xref download myst">完整结构化核对</span></a>记录重算结果及逐回合前伸差。</p>
+<p>核对stdout实际迭代0～999共1000条、Total steps=24576000、耗时0:40:36、exit_code=0。
+新工具远程CPU1 passed/34.77 s、GPU1 passed/20.54 s，各6个既有ONNX弃用警告。
+正式run与预检warmstart的actor/critic/optimizer摘要一致，实际初始lr=7.59375e-5，
+计数/env/地形课程从0；正式调用1024环境/seed7/1000更新。
+模型SHA由归档远程checkpoints.sha256、报告及四份比较相互一致支持：
+父2198=27c1bdf3a05fa3455a16932dd4d5493fef526680575caee01e31a5c0d169248c，
+499=50bf6b2d987f2079b65d92cb0295f39fa4223b43f6aefe349205eec24c841000，
+999=68cf1209bd36f0fe784821be2b81b34a9942ced945088d155ebfd4bcd842575c。
+未取得.pt权重，本地未独立重算这些权重SHA或重新加载策略。</p>
+<p>4份比较输入报告hash、9份trace hash、报告来源与63项冻结清单一致；
+实际reset以1e-6容差核对，当前XML内容hash匹配，重新计算四份比较的全部results精确一致。
+逐回合speed_rmse也从trace重算通过；无物理时间推进/动力学复演。
+三个策略在三个条件各10/10通过、complete各10、failed均0，共90回合；此前片段已定位为
+comparison_step1000_0.3.json中的30 cm/0.3 m/s，不再列为条件未知。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>条件</p></th>
+<th class="head"><p>平均姿态误差rad：父 / +500 / +1000</p></th>
+<th class="head"><p>平均前伸绝对差cm：父 / +500 / +1000</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>3 cm，0.5 m/s</p></td>
+<td><p>0.400 / 0.370 / 0.339</p></td>
+<td><p>7.93 / 16.10 / 12.38</p></td>
+</tr>
+<tr class="row-odd"><td><p>30 cm，0.5 m/s</p></td>
+<td><p>0.401 / 0.368 / 0.339</p></td>
+<td><p>7.93 / 15.87 / 12.46</p></td>
+</tr>
+<tr class="row-even"><td><p>30 cm，0.3 m/s</p></td>
+<td><p>0.359 / 0.351 / 0.296</p></td>
+<td><p>6.58 / 12.71 / 10.88</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>999三条件跟速RMSE相对父降低约38%～42%、独立延迟窗口姿态误差降低约15%～18%；
+硬限位最小余量19.26°～22.70°（父14.12°～15.92°），延迟窗口均无力矩饱和帧。
+999全回合有效扫描帧中的低净空占比均0；不等同于全时刻最低机身-台面距离≥0.34 m，
+扫描参考与root-延伸台面不同，且无效扫描帧不在分母内。
+三个策略出坑后非轮接触帧均0，但爬台前轮上台至complete窗口中499高台高速有6帧、
+999高台低速有3帧非轮接触；这是帧数，不是独立碰撞事件数，也不能排除采样间碰撞。
+999独立延迟窗口启用比例为低台高速39.52%、高台高速30.60%、高台低速35.01%，
+高台低速全回合启用率20.36%；不能混淆两种分母。</p>
+<p>逐回合运动学重建：RF相对自身髋部比LF前伸更多的方向在各策略各条件中均保持。
+999高台高速10个回合均值12.19～12.65 cm，父7.92～7.94 cm；
+999高台低速10.64～11.07 cm，父5.99～7.05 cm。加重前伸偏置并非仅一回合异常值。
+500→1000虽有恢复，仍不能保证再训练会自然回到父水平；无等预算v2续训对照，
+不能把跟速/净空等所有收益单独归因于v3奖励。</p>
+<p>仅根据这批轨迹曾提出平地左右约束建议。用户随后指出主要问题在前轮已上台、后轮仍在下方；该建议
+作为过沿问题的解法已撤回，未改奖励。当前按<a class="reference internal" href="DECISIONS.html#2026-11-18按动作阶段处理问题简化初筛并分段评估"><span class="std std-ref">两段动作的决定</span></a>执行。
+另：归档含transfer_check.onnx导出策略（未执行），原采集器只排除.pt，
+因此此前“不含模型权重”的描述应限定为不含.pt检查点；保留此文件，不删除历史证据。</p>
+</section>
+<section id="id15">
+<h3>2026-11-18：训练后段趋势和前轮上台过渡段核对<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<p>从上述v3归档和<a class="reference download internal" download="" href="../_downloads/334015453b9ed6e14135b60af3bd6e45/remote_evidence_tCcuUA.tar.gz"><span class="xref download myst">此前v2归档</span></a>
+读取训练stdout，核对本地下载清单。取每次运行末尾400条迭代日志，每100条算术平均。
+v2取续训1799～2198，v3取600～999。以下均为混合高度课程训练期间的日志均值。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>运行末尾4个100更新窗口</p></th>
+<th class="head"><p>Mean reward</p></th>
+<th class="head"><p>pit_stable_pass</p></th>
+<th class="head"><p>跟速误差 error_vel_xy</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>v2续训</p></td>
+<td><p>40.76 → 40.36 → 40.09 → 40.52</p></td>
+<td><p>0.0098 → 0.0020 → 0.0018 → 0.0076</p></td>
+<td><p>0.02465 → 0.02665 → 0.02614 → 0.02492</p></td>
+</tr>
+<tr class="row-odd"><td><p>v3微调</p></td>
+<td><p>40.74 → 40.97 → 41.08 → 41.09</p></td>
+<td><p>0.0711 → 0.1416 → 0.3665 → 0.5389</p></td>
+<td><p>0.02085 → 0.01973 → 0.01848 → 0.01713</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pit_stable_pass</span></code>取训练结束回合锁存标记的日志，受课程分布、探索和结束回合构成影响。
+v3分段课程均值约5.96～6.06，Mean action std从0.293降到0.242。
+v3回报已放缓而其他量仍在变化，配对的499和999动作表现也有差别，暂无策略趋稳证据。
+v2的2200次更新末段回报无持续上升，固定条件的更晚同配置快照缺失，无法据此确认趋稳或最好表现。
+v2和v3的奖励不同且起点不同，日志回报仅在各自运行内读趋势。</p>
+<p>根据用户指出的Viser片段，从30 cm的归档轨迹取首次完整出坑前，逐帧满足
+<code class="docutils literal notranslate"><span class="pre">front_up</span> <span class="pre">and</span> <span class="pre">not</span> <span class="pre">rear_up</span></code>的记录。该定义表示前轮有台面支撑而后轮尚无，允许后轮在抬升中。
+trace SHA和对应XML SHA核对通过。用当前XML重建RF、LF轮相对各自髋部的机身前向偏移，
+先在每回合取RF减LF的均值，再对10回合平均。峰值范围是10个回合各自最大有符号差的范围。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>速度</p></th>
+<th class="head"><p>模型</p></th>
+<th class="head text-right"><p>窗口总帧数</p></th>
+<th class="head text-right"><p>RF减LF平均差</p></th>
+<th class="head text-right"><p>各回合峰值范围</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0.5 m/s</p></td>
+<td><p>2198</p></td>
+<td class="text-right"><p>470</p></td>
+<td class="text-right"><p>14.71 cm</p></td>
+<td class="text-right"><p>24.0～25.5 cm</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.5 m/s</p></td>
+<td><p>499</p></td>
+<td class="text-right"><p>414</p></td>
+<td class="text-right"><p>10.29 cm</p></td>
+<td class="text-right"><p>22.0～26.8 cm</p></td>
+</tr>
+<tr class="row-even"><td><p>0.5 m/s</p></td>
+<td><p>999</p></td>
+<td class="text-right"><p>459</p></td>
+<td class="text-right"><p>14.04 cm</p></td>
+<td class="text-right"><p>29.4～31.8 cm</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.3 m/s</p></td>
+<td><p>2198</p></td>
+<td class="text-right"><p>848</p></td>
+<td class="text-right"><p>17.55 cm</p></td>
+<td class="text-right"><p>24.7～26.0 cm</p></td>
+</tr>
+<tr class="row-even"><td><p>0.3 m/s</p></td>
+<td><p>499</p></td>
+<td class="text-right"><p>789</p></td>
+<td class="text-right"><p>12.43 cm</p></td>
+<td class="text-right"><p>23.4～24.4 cm</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.3 m/s</p></td>
+<td><p>999</p></td>
+<td class="text-right"><p>909</p></td>
+<td class="text-right"><p>18.84 cm</p></td>
+<td class="text-right"><p>32.5～34.8 cm</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这6组在统一v3配置评估，过渡窗口中<code class="docutils literal notranslate"><span class="pre">pose_eligible</span></code>和<code class="docutils literal notranslate"><span class="pre">pose_active</span></code>均为0。
+样本显示过渡时RF平均更前伸，且出坑后也可残留同方向差异。两个时段应分别观察。
+峰值用于验证回放线索，当前无证据据此认定某个幅度会妨碍通过。
+过渡段999的差异相对499增大，上一条记录的出坑后差异则缩小，二者对应不同动作时段。
+上述均为既有日志/轨迹的离线核对。日常验证及后续长训安排更新见<a class="reference internal" href="REFACTOR_PLAN.html"><span class="std std-doc">正式计划</span></a>。</p>
+</section>
+<section id="v3model2198">
+<h3>2026-11-18：v3续训至model2198（用户回传）<a class="headerlink" href="#v3model2198" title="Link to this heading">#</a></h3>
+<p>从经过SHA校验的v3/model999续训同一v3任务。命令预算为1024环境、rollout 24、seed 7，
+恢复模型、优化器及计数；新环境课程从3 cm起步。按配置1200次新增更新对应29491200样本，
+与上一段累计2200次v3更新、54067200样本；续训批次未下载完整stdout复点。
+用户回传最终模型和校验行，运行耗时49分03秒，末轮耗时2.69秒。</p>
+<ul class="simple">
+<li><p>模型：<code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_blind_pit_reward_v3/2026-11-18_21-07-08_v3_continue_2198_JVdkZM/model_2198.pt</span></code>。</p></li>
+<li><p>SHA256：<code class="docutils literal notranslate"><span class="pre">e2f0c432ff4030e289e7aae306ae293d9274e7aa65ab6e2e08d488860cd5f2ff</span></code>（用户回传）。</p></li>
+<li><p>训练证据目录由已提交命令和run后缀得出：<code class="docutils literal notranslate"><span class="pre">~/zrq/backups/v3_continue_2198_JVdkZM/</span></code>；原始文件尚未下载。</p></li>
+<li><p>末轮训练：课程mean 6.0620、max 9；error_vel_xy 0.0149；pit_stable_pass 0.5303；
+pit_front_up 0.5700、pit_rear_up 0.4934、pit_complete 0.4403；非轮接触计数均值0.0002；
+fell_over和nan终止均显示0.0000。</p></li>
+<li><p>settled_pose_active_error_rad 0.0028，未回传本轮启用覆盖，不能解释为出坑后腿构型误差。</p></li>
+</ul>
+<p>回传是单个训练迭代的混合课程统计，不代表固定30 cm的通过率、策略收敛或整个训练过程无异常。
+本批只回传续训末轮，v3/2198 的固定条件复评待确认。后续长训及回放见下一节。</p>
+</section>
+<section id="v3-30-cm">
+<h3>2026-11-20 v3 长训回传及固定 30 cm 三快照对照<a class="headerlink" href="#v3-30-cm" title="Link to this heading">#</a></h3>
+<p><strong>长训用户回执。</strong> 从 v3/2198 采用原预算新增 10000 次，按预算累计 12200 次 v3 更新。
+用户回传末轮 <code class="docutils literal notranslate"><span class="pre">Learning</span> <span class="pre">iteration</span> <span class="pre">12197/12198</span></code>，用时 6:43:49，<code class="docutils literal notranslate"><span class="pre">Total</span> <span class="pre">steps=245760000</span></code>。
+该采样量与本段 1024 环境 × 24 步 × 10000 次一致。末轮跟速误差 0.0117、课程 mean 6.0821，
+混合课程 <code class="docutils literal notranslate"><span class="pre">pit_stable_pass=1.0000</span></code>、<code class="docutils literal notranslate"><span class="pre">settled_pose_eligible=0.1888</span></code>、<code class="docutils literal notranslate"><span class="pre">settled_pose_active=0.0076</span></code>。
+完整训练 stdout、逐轮日志和训练参数文件待回传，回执只覆盖这一末轮。</p>
+<p>实际 run 为
+<code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_blind_pit_reward_v3/2026-11-18_23-01-06_v3_long_10000_yJvOTA</span></code>。
+末尾文件为 <code class="docutils literal notranslate"><span class="pre">model_12197.pt</span></code>，用户回传的 SHA256 与回放报告及清单一致。
+用户在 Viser 认为中间快照 <code class="docutils literal notranslate"><span class="pre">model_10000.pt</span></code> 的整体动作更好，反馈末尾快照出坑后持续倾斜、
+起步左侧两轮靠近、右前伸有所缓解。口述的末尾编号为 12971，本次包里的末尾模型为 12197。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>回放权重</p></th>
+<th class="head"><p>回传 SHA256</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_8000.pt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">b6a00b39475cb06356aba2ae15700c9ec9c2cfa55a9e15587ec81ee51e8461cd</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model_10000.pt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">499373e64ab1a28d5c7644b2808c3c21a07cd5eadf388dc97bd976694ba2b5a9</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_12197.pt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">200235b20af68f4c1415d95e8bdf037942bd864ea8e5f932a04b2e949fda420a</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>原始证据核查。</strong> 用户下载的 <a class="reference download internal" download="" href="../_downloads/3cd59d576df4497c238e3d20129deba5/v3_replay_UfslCz.tar.gz"><span class="xref download myst">回放原包</span></a>
+SHA256 为 <code class="docutils literal notranslate"><span class="pre">5c23ee84bc98827071602850ab18224f222eb84bd43c43642f5d6b6a1f36d42d</span></code>。
+三个 trace 的 SHA256 与各自报告一致，评估环境配置和 agent 配置相同，实际出生状态及
+actor 首帧配对最大差为 0。三份报告的 20 项源码哈希都与远端试训冻结清单一致，其中 12 项与当前本地
+工作区字节不同，机器人 XML 和本地评估器哈希一致。权重身份来自报告与清单的交叉核对，包中不含
+<code class="docutils literal notranslate"><span class="pre">.pt</span></code> 文件。用原 XML 作运动学重建，3549 个控制帧的轮底误差最大约 0.16 μm。</p>
+<p>评估固定真实 <strong>30 cm、0.50 m/s、单环境、CUDA、seed 7/8/9</strong>，控制步为 20 ms。
+每个权重各 3 个完整回合，均稳定通过且无失败。俯仰按每个回合首次四轮完整出坑再过 1 s 后的
+记录帧取平均，幅度为抬头方向。过沿前伸峰值在首次完整出坑前满足“前轮上台、后轮支撑未齐”的
+帧里计算，右前和左前都相对各自髋部。轮距为两个轮圆柱碰撞体的最近表面距离。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>权重</p></th>
+<th class="head text-right"><p>出坑后平均抬头（3 回合范围）</p></th>
+<th class="head text-right"><p>过沿右前超出左前的峰值</p></th>
+<th class="head text-right"><p>起步 2 s 内左侧轮最小间距</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_8000.pt</span></code></p></td>
+<td class="text-right"><p>3.4～4.0°</p></td>
+<td class="text-right"><p>4.3～5.5 cm</p></td>
+<td class="text-right"><p>31.9～34.9 cm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model_10000.pt</span></code></p></td>
+<td class="text-right"><p>1.9～2.7°</p></td>
+<td class="text-right"><p>5.0～6.6 cm</p></td>
+<td class="text-right"><p>3.6～4.3 cm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_12197.pt</span></code></p></td>
+<td class="text-right"><p>11.2～11.9°</p></td>
+<td class="text-right"><p>10.9～12.3 cm</p></td>
+<td class="text-right"><p>0.4～4.7 mm</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">10000</span></code> 首次完整出坑后约 0.84～1.08 s 开始连续至少 0.5 s 保持在 3° 倾角内。
+<code class="docutils literal notranslate"><span class="pre">12197</span></code> 的迟后窗口约 3.1 s，全段平整扫描有效、俯仰处于 ±25° 死区，倾角全段超过 10°，
+v3 的腿构型代价全段关闭。滚转仍受罚。独立腿误差由 <code class="docutils literal notranslate"><span class="pre">10000</span></code> 的约 0.287 rad 到
+<code class="docutils literal notranslate"><span class="pre">12197</span></code> 的约 0.367 rad，现象与水平恢复约束缺口一致，学习成因待对照验证。</p></li>
+<li><p>三份权重的过沿窗口中，右前减左前的回合均值均为负，短时仍会右前更伸。三份该段
+平均前进速度约 0.50 m/s，均完成后轮接力。全程仅 <code class="docutils literal notranslate"><span class="pre">10000</span></code> 的 seed 8 在 3.42 s
+记录 1 帧非轮接触。整回合跟速 RMSE 均值依次为 0.0151、0.0155、0.0145 m/s。</p></li>
+<li><p>左侧轮间距在 reset 帧均为约 42 cm。<code class="docutils literal notranslate"><span class="pre">10000</span></code> 和 <code class="docutils literal notranslate"><span class="pre">12197</span></code> 在约 0.7 s 出现左前轮后移、
+左后轮前移，<code class="docutils literal notranslate"><span class="pre">12197</span></code> 轮距低于 1 cm 的累计时长为 0.16～0.20 s。最窄帧前向速度仍约
+0.50 m/s，随后间距恢复。记录帧的轮距均为正，自碰撞力和控制帧间的接近情况待确认。</p></li>
+</ul>
+<p>这批证据支持选 v3/10000 作为后续 v4 的起点和历史姿态对照，覆盖一个深度、一个速度和三组初态。
+平地俯仰恢复和起步近接触随后纳入 <a class="reference internal" href="#2026-12-07-v4-%E6%96%B9%E6%A1%88%E7%9A%84%E7%A6%BB%E7%BA%BF%E9%97%A8%E6%8E%A7%E6%A0%B8%E5%AF%B9"><span class="xref myst">v4 门控核对</span></a>。
+可查 <a class="reference download internal" download="" href="../_downloads/8ba16d97fa4c07479023d3d2f241111d/20261120_v3_long_checkpoint_analysis.json"><span class="xref download myst">逐回合分析数据</span></a> 和
+<a class="reference download internal" download="" href="../_downloads/f2e819a7efeb2b913ab5e9e28ba158f4/20261120_v3_long_checkpoint_analysis.png"><span class="xref download myst">轨迹对照图</span></a>。</p>
+</section>
+<section id="v4">
+<h3>2026-12-07 v4 方案的离线门控核对<a class="headerlink" href="#v4" title="Link to this heading">#</a></h3>
+<p>复用上述固定 30 cm、0.50 m/s 三快照共九条控制帧轨迹。以四轮有效接触点高差 ≤2 cm
+判同层。首次四轮在台面有效同层支撑后 0.96～1.04 s，v3 的扫描才恢复平地判定。
+前轮首次上台至 <code class="docutils literal notranslate"><span class="pre">pit_complete</span></code> 之间，满足同层条件的帧也都在上层台面。
+对 <code class="docutils literal notranslate"><span class="pre">10000</span></code> 与 <code class="docutils literal notranslate"><span class="pre">12197</span></code> 的六个回合，起步最窄轮距发生于 0.68～0.74 s，四轮当步有效同层，
+但 v3 的半秒计时尚未满。离线核对说明评分窗口会变化，动作效果待 v4 短训验证。</p>
+<p>v4 本地 CPU 零动作诊断固定 3 cm 和 30 cm、0.50 m/s，各 32 个控制步，未运行 PPO。
+两个片段各 25 帧启用腿姿，32 帧均判平地。轨迹校验值与报告相符，各步 16 项加权速率乘
+0.02 s 后与总分一致。独立张量测试另覆盖扫描见 3 cm 跨层、缺轮、接触点分层和即时恢复。</p>
+<p>同日用户回报 v4 远端短训结束，实际配置和结果见<a class="reference internal" href="#2026-12-07-v4-%E7%9F%AD%E8%AE%AD%E5%9B%9E%E4%BC%A0%E5%8F%8A%E5%9B%BA%E5%AE%9A-30-cm-%E9%85%8D%E5%AF%B9%E6%A0%B8%E9%AA%8C"><span class="xref myst">短训回传</span></a>。</p>
+</section>
+<section id="v4-30-cm">
+<h3>2026-12-07 v4 短训回传及固定 30 cm 配对核验<a class="headerlink" href="#v4-30-cm" title="Link to this heading">#</a></h3>
+<p><a class="reference download internal" download="" href="../_downloads/5aff011af54f2738abc47986443f66ca/v4_eval_Idue3t.tar.gz"><span class="xref download myst">回传原包</span></a> 的 SHA256 与配套清单一致。
+训练日志、参数与 TensorBoard 核对实际 run 为
+<code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_blind_pit_reward_v4/2026-12-07_13-20-08_v4_from_v3_10000_JrsJKC</span></code>。
+从 v3/10000 加训 1500 次（10000～11499），1024 环境×24 步，共 36,864,000 步，
+seed 7，耗时 1:07:24。训练末轮课程均值 5.95、最高 9。最后 250 次更新的
+<code class="docutils literal notranslate"><span class="pre">pit_stable_pass</span></code> 日志均值为 0.9944（混合课程，按更新平均），末轮为 0.9565。</p>
+<p>固定 30 cm、0.50 m/s、seed 7/8/9 三组共 9 个完整回合。报告、轨迹 SHA、
+checkpoint 清单及逐 seed 的实际初态一致性已核对，原包未含模型二进制。
+模型 XML 与报告校验值一致，运动学重建的轮底高度最大误差约 0.14 µm。
+配对评估源码清单一致，和当期本地部分源码仍有字节差异，详见结构化诊断。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型</p></th>
+<th class="head text-right"><p>稳定通过</p></th>
+<th class="head text-right"><p>起步 2 s 左轮最小间隙</p></th>
+<th class="head text-right"><p>出坑 +1 s 后平均抬头范围</p></th>
+<th class="head text-right"><p>同窗口平均绝对侧倾范围</p></th>
+<th class="head text-right"><p>跟速 RMSE 均值</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>v3/10000</p></td>
+<td class="text-right"><p>3/3</p></td>
+<td class="text-right"><p>3.6～4.0 cm</p></td>
+<td class="text-right"><p>1.9～2.7°</p></td>
+<td class="text-right"><p>≤0.01°</p></td>
+<td class="text-right"><p>0.01551 m/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>v4/10750</p></td>
+<td class="text-right"><p>3/3</p></td>
+<td class="text-right"><p>13.2～15.8 cm</p></td>
+<td class="text-right"><p>1.3～1.7°</p></td>
+<td class="text-right"><p>3.0～3.3°</p></td>
+<td class="text-right"><p>0.01729 m/s</p></td>
+</tr>
+<tr class="row-even"><td><p>v4/11499</p></td>
+<td class="text-right"><p>3/3</p></td>
+<td class="text-right"><p>13.4～13.6 cm</p></td>
+<td class="text-right"><p>0.0～0.4°</p></td>
+<td class="text-right"><p>2.6～2.8°</p></td>
+<td class="text-right"><p>0.01746 m/s</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>v4/11499 起步腿姿启用为 82%～90% 帧，v3/10000 为 0%～1%。出坑 +1 s 后独立默认
+腿角误差从约 0.287 rad 到 0.163 rad，平均净空约 37.1→39.6 cm。两组 v4 无记录到的非轮
+接触或平地低净空，本次 v3/10000 有一帧后右腿非轮接触。</p></li>
+<li><p>v4/11499 四轮首次完整出坑后 0.38～0.40 s 开始连续半秒俯仰在 ±3° 内，v3/10000 为
+0.84～1.06 s。v4 的平地扫描在首次完整出坑后 0.84～0.88 s 恢复，早期回正不能单独归因
+于平地俯仰项，组合效果有待扩量验证。</p></li>
+<li><p>v4/11499 前轮上台至首次完整出坑用时 1.24～1.28 s，与 v3/10000 相当。首次完整出坑后
+左轮有效支撑短时中断 4～6 个记录帧，稳定锁存延到 1.04～1.14 s，v3/10000 为 0.48 s。
+量化初筛支持以 v4/11499 为长训候选，用户的 Viser 观察见下文。</p></li>
+</ul>
+<p><a class="reference download internal" download="" href="../_downloads/3df65dbd0dac523176267a5ccfb91d71/20261207_v4_short_training_analysis.json"><span class="xref download myst">逐回合和训练诊断</span></a> 保存回放身份、
+完整量化数据及训练警告计数。</p>
+<p><strong>用户 Viser 反馈。</strong> v4 起步时未见原先的抬腿动作，左侧两轮仍会靠近但明显缓解，
+越台后回正更快。用户未单独注明 Viser 所选快照，观察归到本批 v4 回放。
+结合固定 30 cm 配对评估，v4 通过阶段 3 长训初筛，建议从 <code class="docutils literal notranslate"><span class="pre">model_11499.pt</span></code> 续训。
+左轮间隙、轻微侧倾和出坑后短时支撑中断在长训回放继续观察。</p>
+</section>
+<section id="id16">
+<h3>2026-12-08 v4 长训末尾回执<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<p>用户报告长训结束，并回传 run
+<code class="docutils literal notranslate"><span class="pre">logs/rsl_rl/lego2_blind_pit_reward_v4/2026-12-07_21-46-55_v4_long_to_20000_HvtClK</span></code>
+的 <code class="docutils literal notranslate"><span class="pre">model_19999.pt</span></code> SHA256：
+<code class="docutils literal notranslate"><span class="pre">ecb3b413c26ba06a106052d742afe4385fab53ec95862b1d3cfe708b2fc741f4</span></code>。
+此条为用户的末尾回执。训练参数、归档核验和固定条件结果见<a class="reference internal" href="#2026-12-08-v4-%E9%95%BF%E8%AE%AD%E5%9B%9E%E4%BC%A0%E5%8F%8A%E5%80%99%E9%80%89%E6%9D%83%E9%87%8D%E6%AF%94%E8%BE%83"><span class="xref myst">长训回传</span></a>。</p>
+</section>
+<section id="id17">
+<h3>2026-12-08 v4 长训回传及候选权重比较<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<p><a class="reference download internal" download="" href="../_downloads/b2607b97d69ae05cc86651a95ea56f6b/v4_long_eval_AmcY5V.tar.gz"><span class="xref download myst">回传原包</span></a> 通过配套 SHA256 校验。
+stdout、TensorBoard 和配置确认从 v4/11499 继续执行 8501 次 PPO 更新（11499～19999），
+1024 环境、24 步/轮、seed 7，本段 208,920,576 步，耗时 7:03:25。
+训练末轮课程均值 5.98、最高 9，最后 250 次更新的混合课程稳定通过指标均值 0.9986。
+三个报告的源码清单一致，匹配 v4 发布清单，部分历史依赖与本地字节不同。归档与逐步轨迹
+已校验，checkpoint 身份由远端清单、回执与评估报告交叉核对。</p>
+<p>固定 30 cm、0.50 m/s、seed 7/8/9，共 9 个完整回合，实际 reset 初态最大差为 0。
+起步窗口为前 2 s，轮距用碰撞圆柱表面最近距离。侧倾为首次完整出坑 1 s 后的逐回合
+平均幅值。回正时间为首次完整出坑到连续半秒保持俯仰在 ±3° 内的起点。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型</p></th>
+<th class="head text-right"><p>稳定通过</p></th>
+<th class="head text-right"><p>起步左轮最小间隙</p></th>
+<th class="head text-right"><p>俯仰回正时间</p></th>
+<th class="head text-right"><p>出坑后平均侧倾</p></th>
+<th class="head text-right"><p>跟速 RMSE 均值</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>v4/11499</p></td>
+<td class="text-right"><p>3/3</p></td>
+<td class="text-right"><p>13.4～13.6 cm</p></td>
+<td class="text-right"><p>0.38～0.40 s</p></td>
+<td class="text-right"><p>2.61～2.75°</p></td>
+<td class="text-right"><p>0.01762 m/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>v4/16000</p></td>
+<td class="text-right"><p>3/3</p></td>
+<td class="text-right"><p>16.7～18.6 cm</p></td>
+<td class="text-right"><p>0.36～0.46 s</p></td>
+<td class="text-right"><p>2.41～2.60°</p></td>
+<td class="text-right"><p>0.01658 m/s</p></td>
+</tr>
+<tr class="row-even"><td><p>v4/19999</p></td>
+<td class="text-right"><p>3/3</p></td>
+<td class="text-right"><p>28.7～30.6 cm</p></td>
+<td class="text-right"><p>0.40～0.44 s</p></td>
+<td class="text-right"><p>1.97～2.11°</p></td>
+<td class="text-right"><p>0.01549 m/s</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>用户 Viser 观察为 v4 相对前版未见原先明显的起步抬腿、左轮异常靠近基本消失、越台
+回正更快。轨迹中末轮两回合仍有左前轮轮底抬高 &gt;2 cm 的短时片段，累计 0.06～0.16 s。
+出坑后平均俯仰偏离小于 0.2°，恢复速度与 v4 短训接近，维持较 v3 的优势。</p></li>
+<li><p>末轮前轮上台到完整出坑均为 1.26 s。两回合在首次完整出坑后 0.48 s 稳定锁存，
+seed 8 左侧有效支撑短时中断，1.14 s 后稳定通过。16000 有 1 帧右后小腿非轮接触，
+19999 的三个回合均无记录到的非轮接触。出坑后默认腿角误差由短训的约 0.163 rad
+降为末轮约 0.093 rad。</p></li>
+<li><p>优先以 19999 进入阶段 5，保留 11499 和 16000 对照。直线单级高台、全高度及
+其他速度的泛化待验收。本批证据见<a class="reference download internal" download="" href="../_downloads/da64bac096d60d5ea8793c42bcbf5436/20261208_v4_long_training_analysis.json"><span class="xref download myst">结构化诊断</span></a>。</p></li>
+</ul>
+</section>
 </section>
 </section>
 
@@ -1696,48 +2055,51 @@ v2只管速度、机身姿态/最低高度/接触/平滑和代价，没有明确
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">2026-08-25至2026-09-07：继承的早期实验档案</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zrq-first-run">2026-09-22：zrq_first_run历史指令线索（执行结果待确认）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rough-v1">2026-10-12：Rough V1 基线</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-climb">2026-10-15 至 2026-10-20：Platform-Climb 基线与诊断</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mm">300 mm、短训与续训</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">300 mm、接触诊断</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">150 mm、几何阈值修正后的诊断</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">150 mm、前足抬升奖励</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">150 mm、前足抬升后的较大规模运行</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#oom">4096 环境 OOM 尝试</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">第一总体阶段实验归档</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reward-v1">第二总体阶段：Reward v1 基线</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iterations">2026-10-31：阶段3首次流程短训128环境/200 iterations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2026-11-01：阶段3固定高度评估因指标缓存异常中止</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2026-11-01：固定高度评估仍在推进的用户回传（未完成）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-199-pt">2026-11-01：model_199.pt固定高度初筛完成（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">2026-11-01：1024环境低阶续训正常结束（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-1198-pt">2026-11-01：model_1198.pt低高度复评完成（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">2026-11-14：高高度初筛完成（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cm">2026-11-14：高高度原始证据及30 cm轨迹离线核查</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-119830-cm">2026-11-15：model_1198的30 cm固定速度配对初筛完成（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-2197">2026-11-15：第二轮原基线续训完成，model_2197待复评（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">2026-11-15：model_2197配对复评完成，低速改善伴随高速稳定率退步（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">2026-11-15：两模型原始配对证据已下载，支撑连续性退步离线核验</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">2026-10-21：前足接触后继续前移奖励（代码阶段，训练待验证）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">历史待验证项与当前研究边界</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">2026-10-29：全量回放反馈与研究暂停点</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">记录规则</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-9999">2026-10-30：全量训练checkpoint 9999的重复失败反馈</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2">2026-10-30：正式计划v2与接口就绪核查（非训练实验）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run">2026-10-31：指定旧run文件定位更正（非新增训练）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iterations">2026-10-31：阶段3首次流程短训128环境/200 iterations</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">2026-11-01：阶段3固定高度评估因指标缓存异常中止</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">2026-11-01：固定高度评估仍在推进的用户回传（未完成）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-199-pt">2026-11-01：model_199.pt固定高度初筛完成（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">2026-11-01：1024环境低阶续训正常结束（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-1198-pt">2026-11-01：model_1198.pt低高度复评完成（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">2026-11-14：高高度初筛完成（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cm">2026-11-14：高高度原始证据及30 cm轨迹离线核查</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-119830-cm">2026-11-15：model_1198的30 cm固定速度配对初筛完成（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-2197">2026-11-15：第二轮原基线续训完成，model_2197待复评（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">2026-11-15：model_2197配对复评完成，低速改善伴随高速稳定率退步（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">2026-11-15：两模型原始配对证据已下载，支撑连续性退步离线核验</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#viserv2">2026-11-15：用户Viser录屏反馈与奖励v2本地软件核验（尚未训练）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">2026-11-16：奖励v2远程核验部分回传，最终测试统计待确认</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#list-envs">2026-11-16：更正远程核验状态，list-envs退出码导致提前终止</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2cpu-gpu">2026-11-16：奖励v2远程CPU/GPU补验完整通过（用户回传）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">2026-11-16：v2迁移短训与质量复评入口本地核验完成（远程尚未执行）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-30-cm">2026-11-16：v2真实迁移短训与配对结束回传，低速30 cm初筛明显退步</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">2026-11-16：用户要求延长v2训练，续训入口本地验证完成（计划，未远程执行）</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">2026-11-16：v2续训启动在自备份失败，未进入训练</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">2026-11-17：用户回传v2续训结束，30 cm低速三回合质量初筛改善</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-viser">2026-11-17：v2两轮证据已下载，报告/配对/训练量核对，准备Viser观察</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">2026-11-17：新录屏三处姿态反馈核查及后续路线建议（未修改奖励/未开训）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reward-v2">第二总体阶段：Reward v2 俯仰、非轮接触和净空</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#viserv2">2026-11-15：用户Viser录屏反馈与奖励v2本地软件核验（尚未训练）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-envs">2026-11-16：远程软件核验在list-envs提前退出</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v2cpu-gpu">2026-11-16：奖励v2远程CPU/GPU补验完整通过（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v2">2026-11-16：v2迁移短训与质量复评入口本地核验完成（远程尚未执行）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-299-30-cm">2026-11-16：v2/299迁移短训回传，低速30 cm三回合均未完整出坑</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">2026-11-16：用户要求延长v2训练，续训入口本地验证完成（计划，未远程执行）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">2026-11-16：v2续训启动在自备份失败，未进入训练</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-30-cm">2026-11-17：用户回传v2续训结束，30 cm低速三回合质量初筛改善</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">2026-11-17：v2两轮证据已下载，报告/配对/实际训练量核对</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">2026-11-17：新录屏三处姿态反馈核查及后续路线建议（未修改奖励/未开训）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reward-v3">第二总体阶段：Reward v3 稳定直行腿构型</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v2push">2026-11-17：用户采纳姿态候选路线，v2已push保留（无新训练）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v3-v3">2026-11-17：奖励v3本地实现与软件验证，尚无v3训练</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v3cpu29-gpu1">2026-11-17：v3远程软件核验CPU29/GPU1通过（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v3">2026-11-17：v3有限微调/姿态配对工具本地核验完成（远程未运行）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">2026-11-18：v3有限微调完成及一组比较片段（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">2026-11-18：v3原始证据下载及四组比较重算完成</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">2026-11-18：训练后段趋势和前轮上台过渡段核对</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v3model2198">2026-11-18：v3续训至model2198（用户回传）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v3-30-cm">2026-11-20 v3 长训回传及固定 30 cm 三快照对照</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v4">2026-12-07 v4 方案的离线门控核对</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v4-30-cm">2026-12-07 v4 短训回传及固定 30 cm 配对核验</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">2026-12-08 v4 长训末尾回执</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">2026-12-08 v4 长训回传及候选权重比较</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
@@ -1771,7 +2133,7 @@ By The mjlab Developers
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 17, 2026.
+  Last updated on Dec 08, 2026.
   <br/>
 </p>
   </div>

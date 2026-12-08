@@ -8,6 +8,19 @@ Upcoming version (not yet released)
 Added
 ^^^^^
 
+- Added Lego2 RewardV4 with level-ground wheel support and pitch costs,
+  immediate leg-pose recovery on same-level support, and fixed-depth evaluation.
+
+- Added read-only SSH collection of reward-v3 trial evidence matched to its
+  training run, excluding model weights and caches and preserving partial downloads.
+
+- Added audited reward-v3 fine-tuning with inherited optimizer state and paired
+  pose comparison in a window independent of reward activation.
+
+- Added an isolated Lego2 reward-v3 candidate with a weak leg-pose cost gated
+  by sustained level-ground support and straight commands, with coverage metrics
+  and inference-safe per-environment timers, retaining the reward-v2 baseline.
+
 - Added read-only collection of reward-v2 continuation and earlier trial evidence
   for paired quality and cross-run reproducibility review.
 

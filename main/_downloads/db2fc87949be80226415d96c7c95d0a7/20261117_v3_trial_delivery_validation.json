@@ -1,0 +1,24 @@
+{
+  "bundle_sha256": "8e293f1fa4445dcd7827cecb0a1c6f200e7d5359d6c9f25f9077ed90f20ebb0f",
+  "installer_fresh_and_repeat": true,
+  "old_evaluator_backed_up": true,
+  "old_weights_preserved": true,
+  "mock_launcher": [
+    {
+      "mode": "full",
+      "calls": 16,
+      "exit": 0
+    },
+    {
+      "mode": "check",
+      "calls": 5,
+      "exit": 0
+    },
+    {
+      "mode": "cpu_fail",
+      "calls": 2,
+      "exit": 7
+    }
+  ],
+  "real_remote_or_gpu": false
+}

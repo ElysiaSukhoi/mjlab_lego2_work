@@ -1,0 +1,30 @@
+{
+  "local_regression": {
+    "passed": 33,
+    "warnings": 16,
+    "duration_s": 20.4,
+    "warnings_kind": "existing ONNX/TorchScript export deprecations"
+  },
+  "directed_ruff_format_lint_ty_pyright": true,
+  "real_local_test": "synthetic full optimizer checkpoint; two-environment CPU PPO update, actor/critic/optimizer/LR inheritance, zero counters; v3 capped evaluation; complete synthetic trace comparison and deliberate bad pairing rejection",
+  "parent_checkpoint_sha256": "27c1bdf3a05fa3455a16932dd4d5493fef526680575caee01e31a5c0d169248c",
+  "planned_num_envs": 1024,
+  "planned_updates": 1000,
+  "planned_new_samples": 24576000,
+  "snapshots": {
+    "model_499.pt": "500 new updates",
+    "model_999.pt": "1000 new updates"
+  },
+  "evaluation": "after all 1000 updates; parent and two snapshots each 3 conditions x10 seeds11..20 =90 episodes; same v3 config, independent post-complete+1s pose window",
+  "bundle_sha256": "8e293f1fa4445dcd7827cecb0a1c6f200e7d5359d6c9f25f9077ed90f20ebb0f",
+  "payload_files": 9,
+  "pre_hash_entries": 56,
+  "post_hash_entries": 63,
+  "actual_remote_training_or_gpu_validation_of_new_tools": false,
+  "limits": [
+    "Synthetic/local checks do not establish real2198 training effect",
+    "Parent is an unchanged reference, not an equal-budget v2-retraining ablation",
+    "No model weights or context Markdown in package",
+    "Exact source/weight and resource preflight precedes real training"
+  ]
+}
