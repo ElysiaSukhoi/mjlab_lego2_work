@@ -1,0 +1,56 @@
+{
+  "sequence": "formal REFACTOR_PLAN revision, context acceptance update, then business code; hold-time calibration revision followed same order",
+  "git_start": {
+    "head": "9ae9d7f",
+    "origin_main_tracking_ref": "9ae9d7f",
+    "clean": true,
+    "user_reported_reward_v2_push": true,
+    "network_verification": false
+  },
+  "candidate_task": "Mjlab-Blind-Pit-Lego2-RewardV3",
+  "reward_count": 14,
+  "v2_reward_count_preserved": 13,
+  "new_term": {
+    "name": "settled_leg_pose_l2",
+    "weight": -0.05,
+    "formula": "mean over 8 leg joints of ((q-q_default)/0.5 rad)^2, only while gate active",
+    "hold_seconds": 0.5
+  },
+  "local_tests": {
+    "final_cpu_regression_passed": 29,
+    "duration_s": 16.08,
+    "warnings": 4,
+    "warning_kind": "existing ONNX/TorchScript deprecations",
+    "initial_one_second_gate_tests_passed": 5,
+    "real_scene": "2 CPU environments, 100 control steps, no policy or PPO; actual level-ground gate activation and inference reset checked"
+  },
+  "directed_checks": {
+    "ruff_format": true,
+    "ruff_check": true,
+    "ty": true,
+    "pyright": true,
+    "full_repo_check_claimed": false
+  },
+  "source_sha256": {
+    "src/mjlab/tasks/velocity/config/lego2/blind_pit_posture.py": "4807bf1c96eaa7d59bbd3a02822d182b4bd6f0b69fa0283e850098b5912c642a",
+    "src/mjlab/tasks/velocity/config/lego2/blind_pit_reward_v3_env_cfg.py": "c95e48fbd5604cfcd636b818f9c72f36626bfabc86796e1f64f60e44b297b311",
+    "src/mjlab/tasks/velocity/config/lego2/__init__.py": "33b6a308ed38ac29447a711437a6b68ba3468e04a66574f249d9981d09598cca",
+    "tests/test_lego2_blind_pit_reward_v3.py": "c816c7a3dfb5f60229e77236e34aceb3cddb0546da4d3fa3b8e533069172dc41"
+  },
+  "bundle": {
+    "path": "docs/codex/artifacts/lego2_reward_v3_20261117_v1.tar.gz",
+    "sha256": "fe02c71425a20fa88775de8ed5be103fce0cfbc433314cd3d31456096e779d15",
+    "payload_files": 8,
+    "post_hash_entries": 56,
+    "prerequisite_entries": 50,
+    "contains_context_markdown_or_weights": false
+  },
+  "remote_gpu_check": false,
+  "actual_v3_training": false,
+  "limits": [
+    "Software correctness and old-v2 counterfactual coverage only; no claim v3 pose improves",
+    "Gated error logs have zero outside active window; read coverage jointly",
+    "Warmstart/finite training/evaluation driver is the next batch after remote software verification",
+    "v2 reward implementations/assets/PPO remain unchanged; old source manifests intentionally retained"
+  ]
+}

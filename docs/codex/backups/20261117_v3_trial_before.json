@@ -1,0 +1,7 @@
+{
+  "files": {
+    "scripts/tools/evaluate_lego2_blind_pit.py": "d92ec0494d8517b370779d5f80239df881215780eff9e603934f5af9d8740ea7",
+    "docs/source/changelog.rst": "80535bcc0868fd266eed1d69bcc5b6575c054d572b2db0bd71798f5ebff99f54"
+  },
+  "scope": "before trial tools; no Markdown backup"
+}

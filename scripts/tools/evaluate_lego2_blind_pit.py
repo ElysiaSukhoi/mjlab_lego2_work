@@ -1,6 +1,6 @@
 """用固定坑深回放策略、记录轨迹和成功率，不更新PPO。
 
-按reward_version选择v1/v2的eval配置，按checkpoint加载策略，并用PitProgress判断阶段。
+按reward_version选择v1～v4的eval配置，按checkpoint加载策略，并用PitProgress判断阶段。
 逐回合保存真实初态，供compare_lego2_reward_v2.py核对两个模型是否公平配对。
 报告同时记录速度、非轮接触和机身净空；人工截断片段不算完整评估样本。
 默认仍用v1；关闭课程本身不固定坑深，实际高度由heights参数生成。
@@ -26,6 +26,12 @@ from mjlab.tasks.velocity.config.lego2.blind_pit_metrics import PitProgress
 from mjlab.tasks.velocity.config.lego2.blind_pit_reward_v2_env_cfg import (
   lego2_blind_pit_reward_v2_eval_cfg,
 )
+from mjlab.tasks.velocity.config.lego2.blind_pit_reward_v3_env_cfg import (
+  lego2_blind_pit_reward_v3_eval_cfg,
+)
+from mjlab.tasks.velocity.config.lego2.blind_pit_reward_v4_env_cfg import (
+  lego2_blind_pit_reward_v4_eval_cfg,
+)
 from mjlab.tasks.velocity.config.lego2.blind_pit_rewards import _level_ground_clearance
 from mjlab.utils.os import dump_yaml
 
@@ -45,7 +51,9 @@ class EvalConfig:
   paired_seed_base: int | None = None
   # 软件快速检查用的步数上限；没等到自然结束的片段不计入n。
   max_steps: int | None = None
-  reward_version: Literal["v1", "v2"] = "v1"  # 选择评分配置，不会把旧权重训练成v2。
+  reward_version: Literal["v1", "v2", "v3", "v4"] = (
+    "v1"  # 选择本次固定高度评估的奖励配置。
+  )
 
 
 def sha256(path: Path) -> str:
@@ -57,12 +65,18 @@ def run(cfg: EvalConfig) -> dict:
 
   先保存实际reset状态，再统计通过；max_steps提前截断的片段不进入成功率分母。
   """
-  factory = (
-    lego2_blind_pit_reward_v2_eval_cfg
-    if cfg.reward_version == "v2"
-    else lego2_blind_pit_eval_cfg
+  factory = {
+    "v1": lego2_blind_pit_eval_cfg,
+    "v2": lego2_blind_pit_reward_v2_eval_cfg,
+    "v3": lego2_blind_pit_reward_v3_eval_cfg,
+    "v4": lego2_blind_pit_reward_v4_eval_cfg,
+  }[cfg.reward_version]
+  task = (
+    "Mjlab-Blind-Pit-Lego2"
+    + {"v1": "", "v2": "-RewardV2", "v3": "-RewardV3", "v4": "-RewardV4"}[
+      cfg.reward_version
+    ]
   )
-  task = "Mjlab-Blind-Pit-Lego2" + ("-RewardV2" if cfg.reward_version == "v2" else "")
   if cfg.episodes < 1 or (cfg.max_steps is not None and cfg.max_steps < 1):
     raise ValueError("episodes and max_steps must be positive")
   if len(set(cfg.heights)) != len(cfg.heights):
@@ -100,6 +114,8 @@ def run(cfg: EvalConfig) -> dict:
   for height in cfg.heights:
     print(f"Fixed pit depth: {height:.6f} m; requested episodes: {cfg.episodes}")
     env_cfg = factory(height, cfg.forward_speed)
+    clearance_term = env_cfg.rewards.get("minimum_base_clearance_l2")
+    clearance_params = clearance_term.params if clearance_term is not None else {}
     env_cfg.scene.num_envs = 1
     env_cfg.seed = cfg.seed
     dump_yaml(cfg.output / f"env_{height:.6f}.yaml", asdict(env_cfg))
@@ -206,8 +222,15 @@ def run(cfg: EvalConfig) -> dict:
             assert contact.found is not None
             assert contact.force is not None and contact.normal is not None
             assert nonfoot_data.found is not None and nonfoot_data.force is not None
-            clearance, eligible = _level_ground_clearance(env, "terrain_scan", 0.03)
-            low = bool(eligible[0] & (clearance[0] < 0.34))
+            clearance, eligible = _level_ground_clearance(
+              env,
+              clearance_params.get("sensor_name", "terrain_scan"),
+              clearance_params.get("max_ground_relief", 0.03),
+            )
+            low = bool(
+              eligible[0]
+              & (clearance[0] < clearance_params.get("minimum_height", 0.34))
+            )
             nf = bool(
               (
                 (nonfoot_data.found[0] > 0) & (nonfoot_data.force[0].norm(dim=-1) > 1)
@@ -269,6 +292,27 @@ def run(cfg: EvalConfig) -> dict:
               "reward_dt_contribution": {k: v * env.step_dt for k, v in rates.items()},
               "reward": float(reward[0]),
             }
+            if cfg.reward_version in ("v3", "v4"):
+              if cfg.reward_version == "v3":
+                # v3读取奖励项缓存，保留持续计时的真实覆盖。
+                pose = env.reward_manager.get_term_cfg("settled_leg_pose_l2").func
+                row["pose_active"] = float(pose.values["active"][0])
+                row["pose_eligible"] = float(pose.values["eligible"][0])
+              else:
+                # v4当步满足即启用，直接取管理器记录的评分帧指标。
+                metrics = dict(env.metrics_manager.get_active_iterable_terms(0))
+                row["flat_reward_active"] = bool(metrics["base_clearance_eligible"][0])
+                row["pose_active"] = row["pose_eligible"] = metrics[
+                  "settled_pose_active"
+                ][0]
+              defaults = robot.data.default_joint_pos
+              assert defaults is not None
+              leg_ids = [
+                i for i, n in enumerate(robot.joint_names) if n.endswith(("HFE", "KFE"))
+              ]
+              row["pose_error_rad"] = float(
+                (robot.data.joint_pos[0, leg_ids] - defaults[0, leg_ids]).abs().mean()
+              )  # 未乘门控，防止关闭窗口被误读为姿态改善。
             trace.write(json.dumps(row) + "\n")
             now = time.monotonic()
             # 只有当前步及轨迹写入完成才报进度；耗时包含仿真、GPU同步和诊断输出。
@@ -332,6 +376,10 @@ def run(cfg: EvalConfig) -> dict:
       )
     finally:
       env.close()
+  if cfg.reward_version in ("v3", "v4"):
+    report["trace_sha256"] = {
+      p.name: sha256(p) for p in sorted(cfg.output.glob("trace_*.jsonl"))
+    }
   (cfg.output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
   print(f"[eval] Report saved: {cfg.output / 'report.json'}", flush=True)
   return report

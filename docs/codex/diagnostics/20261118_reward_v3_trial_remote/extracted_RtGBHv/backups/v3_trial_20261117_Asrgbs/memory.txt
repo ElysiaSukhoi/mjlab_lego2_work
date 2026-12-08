@@ -1,0 +1,3 @@
+               total        used        free      shared  buff/cache   available
+内存：      48166        5504       31629          50       11032       42026
+交换：       1521        1516           4

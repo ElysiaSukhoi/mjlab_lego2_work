@@ -1,0 +1,333 @@
+Fixed pit depth: 0.300000 m; requested episodes: 10
+Setting seed: 7
+Warp 1.14.0 initialized:
+   CUDA Toolkit 12.9, Driver 12.4
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090" (24 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     /home/ajifang/zrq/backups/phase3_20261031_214701_2152912/cache/warp/1.14.0
+/home/ajifang/zrq/mjlab_lego2/.venv/lib/python3.13/site-packages/mujoco_warp/_src/io.py:713: UserWarning: MULTICCD is enabled, but the scene contains CCD pairs without multicontact support: [('CYLINDER', 'CYLINDER'), ('CYLINDER', 'BOX')]. At most 1 contact will be generated for these pairs.
+  warnings.warn(
+Module mujoco_warp._src.smooth e597d07 load on device 'cuda:0' took 2.44 ms  (cached)
+Module _nxn_broadphase__locals__kernel_df6640ed df6640e load on device 'cuda:0' took 0.87 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_696230ed 696230e load on device 'cuda:0' took 1.34 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_696230ed 5ab3bbd load on device 'cuda:0' took 0.84 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_1bb51816 1bb5181 load on device 'cuda:0' took 1.22 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_1bb51816 060b7cf load on device 'cuda:0' took 0.81 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_f5a0cb3a f5a0cb3 load on device 'cuda:0' took 1.15 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_f5a0cb3a 2e01198 load on device 'cuda:0' took 1.61 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_9aaa7d98 9aaa7d9 load on device 'cuda:0' took 0.50 ms  (cached)
+Module mujoco_warp._src.constraint 880bd7f load on device 'cuda:0' took 0.82 ms  (cached)
+Module _friction_dof__locals__kernel_3c14efda 3c14efd load on device 'cuda:0' took 0.74 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_4d6c55ab 4d6c55a load on device 'cuda:0' took 1.04 ms  (cached)
+Module _efc_contact_init__locals__kernel_744a1fda 744a1fd load on device 'cuda:0' took 0.89 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_760e2e1a d6aba00 load on device 'cuda:0' took 0.98 ms  (cached)
+Module _efc_contact_update__locals__kernel_c40b0799 c40b079 load on device 'cuda:0' took 0.60 ms  (cached)
+Module mujoco_warp._src.sensor 42e0a24 load on device 'cuda:0' took 3.26 ms  (cached)
+Module mujoco_warp._src.forward 687ddb7 load on device 'cuda:0' took 1.23 ms  (cached)
+Module mujoco_warp._src.passive 8ff6993 load on device 'cuda:0' took 1.91 ms  (cached)
+Module mujoco_warp._src.forward 2190340 load on device 'cuda:0' took 2.34 ms  (cached)
+Module _qfrc_smooth__locals__kernel_6eb3d958 6eb3d95 load on device 'cuda:0' took 0.88 ms  (cached)
+Module mujoco_warp._src.support d1e71d9 load on device 'cuda:0' took 0.85 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_419fe7e0 4a5ffaf load on device 'cuda:0' took 77.69 ms  (cached)
+Module _solve_init_dof__locals__kernel_99a497d1 99a497d load on device 'cuda:0' took 0.51 ms  (cached)
+Module mujoco_warp._src.solver 245b5b3 load on device 'cuda:0' took 1.59 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_16fae688 16fae68 load on device 'cuda:0' took 0.48 ms  (cached)
+Module mul_m_kernel__locals___mul_m_fd2186c4 fd2186c load on device 'cuda:0' took 0.48 ms  (cached)
+Module _update_constraint_efc__locals__kernel_4af8f110 4af8f11 load on device 'cuda:0' took 0.56 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_dense__locals__kernel_391cb5b4 391cb5b load on device 'cuda:0' took 0.86 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_cb780630 cb78063 load on device 'cuda:0' took 0.83 ms  (cached)
+Module _update_gradient_grad__locals__kernel_0cbf4927 0cbf492 load on device 'cuda:0' took 0.54 ms  (cached)
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_14aab72c 011f854 load on device 'cuda:0' took 1.77 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_3502583c 7ab5540 load on device 'cuda:0' took 82.59 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_d3ea36af e1537a9 load on device 'cuda:0' took 1.22 ms  (cached)
+Module _contact_sort__locals__contact_sort_d535624f 7776180 load on device 'cuda:0' took 0.80 ms  (cached)
+Module mujoco_warp._src.derivative e770e28 load on device 'cuda:0' took 1.00 ms  (cached)
+Module _next_time_builder__locals___next_time_95ad6d7a 95ad6d7 load on device 'cuda:0' took 0.66 ms  (cached)
+Module reset_data__locals__reset_xfrc_applied_03030511 0303051 load on device 'cuda:0' took 0.92 ms  (cached)
+Module reset_data__locals__reset_M_631075dd 631075d load on device 'cuda:0' took 0.70 ms  (cached)
+Module reset_data__locals__reset_mocap_6513201c 6513201 load on device 'cuda:0' took 0.61 ms  (cached)
+Module reset_data__locals__reset_contact_5c08f689 5c08f68 load on device 'cuda:0' took 0.43 ms  (cached)
+Module reset_data__locals__reset_sleep_50b990da 50b990d load on device 'cuda:0' took 0.52 ms  (cached)
+Module reset_data__locals__reset_nworld_69a10925 69a1092 load on device 'cuda:0' took 0.84 ms  (cached)
+Module mujoco_warp._src.render_util ff4fe80 load on device 'cuda:0' took 0.84 ms  (cached)
+Module mujoco_warp._src.bvh d9cfd91 load on device 'cuda:0' took 0.98 ms  (cached)
+Module mujoco_warp._src.ray d79c433 load on device 'cuda:0' took 1.13 ms  (cached)
+
++---------------------------------+
+|         Base Environment        |
++------------------------+--------+
+| Property               | Value  |
++------------------------+--------+
+| Number of environments | 1      |
+| Environment device     | cuda:0 |
+| Environment seed       | 7      |
+| Physics step-size      | 0.005  |
+| Environment step-size  | 0.02   |
++------------------------+--------+
+
+[INFO] <EventManager> contains 1 active terms.
++-------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++--------+----------------------------+
+| Index  | Name                       |
++--------+----------------------------+
+|   0    | reset_base                 |
+|   1    | reset_robot_joints         |
++--------+----------------------------+
+
+[INFO] <CommandManager> contains 1 active terms.
++----------------------------------------+
+|          Active Command Terms          |
++-------+-------+------------------------+
+| Index | Name  |          Type          |
++-------+-------+------------------------+
+|   0   | twist | UniformVelocityCommand |
++-------+-------+------------------------+
+
+[INFO] <ActionManager> contains 2 active terms.
++---------------------------------+
+| Active Action Terms (shape: 12) |
++-------+-----------+-------------+
+| Index | Name      |   Dimension |
++-------+-----------+-------------+
+|   0   | joint_pos |           8 |
+|   1   | joint_vel |           4 |
++-------+-----------+-------------+
+
+[INFO] <ObservationManager> contains 2 groups.
++------------------------------------------------------------+
+| Active Observation Terms in Group: 'actor' (shape: (144,)) |
++--------+-------------------------+-------------------------+
+| Index  | Name                    |          Shape          |
++--------+-------------------------+-------------------------+
+|   0    | base_ang_vel            |     (15,)  ← 5×(3,)     |
+|   1    | projected_gravity       |     (15,)  ← 5×(3,)     |
+|   2    | joint_pos               |     (40,)  ← 5×(8,)     |
+|   3    | joint_vel               |     (60,)  ← 5×(12,)    |
+|   4    | actions                 |          (12,)          |
+|   5    | command                 |           (2,)          |
++--------+-------------------------+-------------------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (254,)) |
++----------+-----------------------------------+--------------+
+|  Index   | Name                              |    Shape     |
++----------+-----------------------------------+--------------+
+|    0     | base_lin_vel                      |     (3,)     |
+|    1     | base_ang_vel                      |     (3,)     |
+|    2     | projected_gravity                 |     (3,)     |
+|    3     | joint_pos                         |     (8,)     |
+|    4     | joint_vel                         |    (12,)     |
+|    5     | actions                           |    (12,)     |
+|    6     | command                           |     (2,)     |
+|    7     | height_scan                       |    (187,)    |
+|    8     | foot_height                       |     (4,)     |
+|    9     | foot_air_time                     |     (4,)     |
+|    10    | foot_contact                      |     (4,)     |
+|    11    | foot_contact_forces               |    (12,)     |
++----------+-----------------------------------+--------------+
+
+[INFO] <TerminationManager> contains 4 active terms.
++----------------------------------+
+|     Active Termination Terms     |
++-------+---------------+----------+
+| Index | Name          | Time Out |
++-------+---------------+----------+
+|   0   | time_out      |   True   |
+|   1   | fell_over     |  False   |
+|   2   | nan           |  False   |
+|   3   | tile_boundary |   True   |
++-------+---------------+----------+
+
+[INFO] <RewardManager> contains 14 active terms.
++-------------------------------------------------+
+|               Active Reward Terms               |
++-------+------------------------------+----------+
+| Index | Name                         |   Weight |
++-------+------------------------------+----------+
+|   0   | track_lin_vel_xy_exp         |      3.0 |
+|   1   | track_ang_vel_z_exp          |      1.5 |
+|   2   | lin_vel_z_l2                 |     -0.3 |
+|   3   | ang_vel_xy_l2                |    -0.05 |
+|   4   | joint_torques_l2             | -2.5e-05 |
+|   5   | joint_acc_l2                 | -2.5e-07 |
+|   6   | joint_acc_wheel_l2           | -2.5e-09 |
+|   7   | action_rate_l2               |    -0.01 |
+|   8   | action_rate_wheel_l2         |    -0.01 |
+|   9   | joint_pos_limits             |     -5.0 |
+|   10  | pitch_relaxed_orientation_l2 |     -0.5 |
+|   11  | nonfoot_contact              |     -0.5 |
+|   12  | minimum_base_clearance_l2    |     -2.0 |
+|   13  | settled_leg_pose_l2          |    -0.05 |
++-------+------------------------------+----------+
+
+[INFO] <NullCurriculumManager> (inactive)
+[INFO] <MetricsManager> contains 13 active terms.
++---------------------------------------+
+|          Active Metrics Terms         |
++-------+-------------------------------+
+| Index | Name                          |
++-------+-------------------------------+
+|   0   | mean_action_acc               |
+|   1   | ang_vel_z_rel_error           |
+|   2   | pit_nonfoot_contact_count     |
+|   3   | pit_root_out                  |
+|   4   | pit_front_up                  |
+|   5   | pit_rear_up                   |
+|   6   | pit_complete                  |
+|   7   | pit_stable_pass               |
+|   8   | base_clearance_eligible       |
+|   9   | base_clearance_below_minimum  |
+|   10  | settled_pose_eligible         |
+|   11  | settled_pose_active           |
+|   12  | settled_pose_active_error_rad |
++-------+-------------------------------+
+
+[INFO] <NullRecorderManager> (inactive)
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ('actor',)
+	 critic :  ('critic',)
+--------------------------------------------------------------------------------
+Actor Model: MLPModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=144, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=12, bias=True)
+  )
+)
+Critic Model: MLPModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (mlp): MLP(
+    (0): Linear(in_features=254, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+[eval] Loading checkpoint: logs/rsl_rl/lego2_blind_pit_reward_v2/2026-11-16_22-25-03_v2_continue_1024x1900_20261116_222451_3365307/model_2198.pt
+[eval] Checkpoint loaded
+[eval] height=0.30m episode=1/10 resetting
+Setting seed: 11
+[eval] height=0.30m episode=1/10 running, step budget=1000
+[eval] height=0.30m episode=1/10 step=1/1000 elapsed=1.9s stable_pass=False
+[eval] height=0.30m episode=1/10 step=100/1000 elapsed=10.5s stable_pass=False
+[eval] height=0.30m episode=1/10 step=200/1000 elapsed=18.4s stable_pass=False
+[eval] height=0.30m episode=1/10 step=300/1000 elapsed=27.6s stable_pass=False
+[eval] height=0.30m episode=1/10 step=400/1000 elapsed=36.9s stable_pass=True
+[eval] height=0.30m episode=1/10 step=500/1000 elapsed=45.8s stable_pass=True
+[eval] height=0.30m episode=1/10 step=600/1000 elapsed=54.3s stable_pass=True
+[eval] height=0.30m episode=1/10 finished steps=655 completed=True passed=True elapsed=58.6s
+[eval] height=0.30m episode=2/10 resetting
+Setting seed: 12
+[eval] height=0.30m episode=2/10 running, step budget=1000
+[eval] height=0.30m episode=2/10 step=1/1000 elapsed=0.1s stable_pass=False
+[eval] height=0.30m episode=2/10 step=100/1000 elapsed=7.4s stable_pass=False
+[eval] height=0.30m episode=2/10 step=200/1000 elapsed=14.4s stable_pass=False
+[eval] height=0.30m episode=2/10 step=300/1000 elapsed=21.4s stable_pass=False
+[eval] height=0.30m episode=2/10 step=400/1000 elapsed=28.4s stable_pass=True
+[eval] height=0.30m episode=2/10 step=500/1000 elapsed=36.8s stable_pass=True
+[eval] height=0.30m episode=2/10 step=600/1000 elapsed=46.3s stable_pass=True
+[eval] height=0.30m episode=2/10 step=700/1000 elapsed=53.5s stable_pass=True
+[eval] height=0.30m episode=2/10 finished steps=753 completed=True passed=True elapsed=58.0s
+[eval] height=0.30m episode=3/10 resetting
+Setting seed: 13
+[eval] height=0.30m episode=3/10 running, step budget=1000
+[eval] height=0.30m episode=3/10 step=1/1000 elapsed=0.1s stable_pass=False
+[eval] height=0.30m episode=3/10 step=100/1000 elapsed=7.9s stable_pass=False
+[eval] height=0.30m episode=3/10 step=200/1000 elapsed=14.9s stable_pass=False
+[eval] height=0.30m episode=3/10 step=300/1000 elapsed=21.6s stable_pass=False
+[eval] height=0.30m episode=3/10 step=400/1000 elapsed=28.5s stable_pass=True
+[eval] height=0.30m episode=3/10 step=500/1000 elapsed=37.0s stable_pass=True
+[eval] height=0.30m episode=3/10 step=600/1000 elapsed=44.7s stable_pass=True
+[eval] height=0.30m episode=3/10 finished steps=687 completed=True passed=True elapsed=50.5s
+[eval] height=0.30m episode=4/10 resetting
+Setting seed: 14
+[eval] height=0.30m episode=4/10 running, step budget=1000
+[eval] height=0.30m episode=4/10 step=1/1000 elapsed=0.1s stable_pass=False
+[eval] height=0.30m episode=4/10 step=100/1000 elapsed=6.7s stable_pass=False
+[eval] height=0.30m episode=4/10 step=200/1000 elapsed=13.3s stable_pass=False
+[eval] height=0.30m episode=4/10 step=300/1000 elapsed=21.0s stable_pass=False
+[eval] height=0.30m episode=4/10 step=400/1000 elapsed=30.6s stable_pass=False
+[eval] height=0.30m episode=4/10 step=500/1000 elapsed=40.3s stable_pass=True
+[eval] height=0.30m episode=4/10 step=600/1000 elapsed=48.4s stable_pass=True
+[eval] height=0.30m episode=4/10 step=700/1000 elapsed=56.7s stable_pass=True
+[eval] height=0.30m episode=4/10 finished steps=734 completed=True passed=True elapsed=58.9s
+[eval] height=0.30m episode=5/10 resetting
+Setting seed: 15
+[eval] height=0.30m episode=5/10 running, step budget=1000
+[eval] height=0.30m episode=5/10 step=1/1000 elapsed=0.1s stable_pass=False
+[eval] height=0.30m episode=5/10 step=100/1000 elapsed=6.6s stable_pass=False
+[eval] height=0.30m episode=5/10 step=200/1000 elapsed=13.4s stable_pass=False
+[eval] height=0.30m episode=5/10 step=300/1000 elapsed=21.1s stable_pass=False
+[eval] height=0.30m episode=5/10 step=400/1000 elapsed=27.8s stable_pass=True
+[eval] height=0.30m episode=5/10 step=500/1000 elapsed=34.6s stable_pass=True
+[eval] height=0.30m episode=5/10 step=600/1000 elapsed=41.6s stable_pass=True
+[eval] height=0.30m episode=5/10 finished steps=683 completed=True passed=True elapsed=47.2s
+[eval] height=0.30m episode=6/10 resetting
+Setting seed: 16
+[eval] height=0.30m episode=6/10 running, step budget=1000
+[eval] height=0.30m episode=6/10 step=1/1000 elapsed=0.1s stable_pass=False
+[eval] height=0.30m episode=6/10 step=100/1000 elapsed=7.5s stable_pass=False
+[eval] height=0.30m episode=6/10 step=200/1000 elapsed=14.2s stable_pass=False
+[eval] height=0.30m episode=6/10 step=300/1000 elapsed=23.4s stable_pass=False
+[eval] height=0.30m episode=6/10 step=400/1000 elapsed=32.8s stable_pass=True
+[eval] height=0.30m episode=6/10 step=500/1000 elapsed=41.5s stable_pass=True
+[eval] height=0.30m episode=6/10 step=600/1000 elapsed=49.4s stable_pass=True
+[eval] height=0.30m episode=6/10 finished steps=683 completed=True passed=True elapsed=57.2s
+[eval] height=0.30m episode=7/10 resetting
+Setting seed: 17
+[eval] height=0.30m episode=7/10 running, step budget=1000
+[eval] height=0.30m episode=7/10 step=1/1000 elapsed=0.1s stable_pass=False
+[eval] height=0.30m episode=7/10 step=100/1000 elapsed=8.9s stable_pass=False
+[eval] height=0.30m episode=7/10 step=200/1000 elapsed=15.8s stable_pass=False
+[eval] height=0.30m episode=7/10 step=300/1000 elapsed=23.9s stable_pass=False
+[eval] height=0.30m episode=7/10 step=400/1000 elapsed=32.3s stable_pass=True
+[eval] height=0.30m episode=7/10 step=500/1000 elapsed=41.1s stable_pass=True
+[eval] height=0.30m episode=7/10 step=600/1000 elapsed=48.3s stable_pass=True
+[eval] height=0.30m episode=7/10 step=700/1000 elapsed=56.4s stable_pass=True
+[eval] height=0.30m episode=7/10 finished steps=732 completed=True passed=True elapsed=59.4s
+[eval] height=0.30m episode=8/10 resetting
+Setting seed: 18
+[eval] height=0.30m episode=8/10 running, step budget=1000
+[eval] height=0.30m episode=8/10 step=1/1000 elapsed=0.1s stable_pass=False
+[eval] height=0.30m episode=8/10 step=100/1000 elapsed=7.2s stable_pass=False
+[eval] height=0.30m episode=8/10 step=200/1000 elapsed=16.4s stable_pass=False
+[eval] height=0.30m episode=8/10 step=300/1000 elapsed=24.5s stable_pass=False
+[eval] height=0.30m episode=8/10 step=400/1000 elapsed=32.0s stable_pass=True
+[eval] height=0.30m episode=8/10 step=500/1000 elapsed=39.4s stable_pass=True
+[eval] height=0.30m episode=8/10 step=600/1000 elapsed=46.6s stable_pass=True
+[eval] height=0.30m episode=8/10 finished steps=699 completed=True passed=True elapsed=53.4s
+[eval] height=0.30m episode=9/10 resetting
+Setting seed: 19
+[eval] height=0.30m episode=9/10 running, step budget=1000
+[eval] height=0.30m episode=9/10 step=1/1000 elapsed=0.1s stable_pass=False
+[eval] height=0.30m episode=9/10 step=100/1000 elapsed=7.2s stable_pass=False
+[eval] height=0.30m episode=9/10 step=200/1000 elapsed=14.3s stable_pass=False
+[eval] height=0.30m episode=9/10 step=300/1000 elapsed=21.1s stable_pass=False
+[eval] height=0.30m episode=9/10 step=400/1000 elapsed=28.0s stable_pass=False
+[eval] height=0.30m episode=9/10 step=500/1000 elapsed=34.9s stable_pass=True
+[eval] height=0.30m episode=9/10 step=600/1000 elapsed=41.9s stable_pass=True
+[eval] height=0.30m episode=9/10 finished steps=699 completed=True passed=True elapsed=48.6s
+[eval] height=0.30m episode=10/10 resetting
+Setting seed: 20
+[eval] height=0.30m episode=10/10 running, step budget=1000
+[eval] height=0.30m episode=10/10 step=1/1000 elapsed=0.1s stable_pass=False
+[eval] height=0.30m episode=10/10 step=100/1000 elapsed=7.5s stable_pass=False
+[eval] height=0.30m episode=10/10 step=200/1000 elapsed=16.2s stable_pass=False
+[eval] height=0.30m episode=10/10 step=300/1000 elapsed=24.2s stable_pass=False
+[eval] height=0.30m episode=10/10 step=400/1000 elapsed=31.6s stable_pass=True
+[eval] height=0.30m episode=10/10 step=500/1000 elapsed=39.3s stable_pass=True
+[eval] height=0.30m episode=10/10 step=600/1000 elapsed=48.7s stable_pass=True
+[eval] height=0.30m episode=10/10 finished steps=665 completed=True passed=True elapsed=55.0s
+[eval] Report saved: /home/ajifang/zrq/backups/v3_trial_20261117_Asrgbs/parent_0.3/report.json

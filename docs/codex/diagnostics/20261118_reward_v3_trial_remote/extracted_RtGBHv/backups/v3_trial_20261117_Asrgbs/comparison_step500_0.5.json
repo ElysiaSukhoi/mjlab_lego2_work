@@ -1,0 +1,80 @@
+{
+  "paired_initial_states_verified": true,
+  "limits": "Screening only; delayed pose window independent of reward activation; no dynamics replay",
+  "reference_checkpoint_sha256": "27c1bdf3a05fa3455a16932dd4d5493fef526680575caee01e31a5c0d169248c",
+  "candidate_checkpoint_sha256": "50bf6b2d987f2079b65d92cb0295f39fa4223b43f6aefe349205eec24c841000",
+  "input_report_sha256": {
+    "/home/ajifang/zrq/backups/v3_trial_20261117_Asrgbs/parent_0.5/report.json": "6d7049735ca37dc3a26cfc52ce53f7610bc440249003ac70a63bb091220fa81b",
+    "/home/ajifang/zrq/backups/v3_trial_20261117_Asrgbs/step500_0.5/report.json": "ce5034115ad71b84c1dba76aed5ecf7193e328c711d38b9ea8c5692c9949eb3a"
+  },
+  "results": [
+    {
+      "height_m": 0.03,
+      "speed_m_s": 0.5,
+      "reference": {
+        "n": 10,
+        "passed": 10,
+        "complete": 10,
+        "failed": 0,
+        "mean_speed_rmse": 0.042529942509494795,
+        "pose_eligible_fraction": 0.5233270499528746,
+        "pose_active_fraction": 0.1649387370405278,
+        "post_complete_nonfoot_fraction": 0.0,
+        "delayed_post_frames": 1765,
+        "delayed_pose_error_rad": 0.3999081841946999,
+        "delayed_front_reach_difference_m": 0.07933073717310425,
+        "delayed_min_actual_limit_margin_deg": 14.118735669563486,
+        "delayed_saturated_frames": 0
+      },
+      "candidate": {
+        "n": 10,
+        "passed": 10,
+        "complete": 10,
+        "failed": 0,
+        "mean_speed_rmse": 0.03586705908688585,
+        "pose_eligible_fraction": 0.5300403704583234,
+        "pose_active_fraction": 0.18190453573972928,
+        "post_complete_nonfoot_fraction": 0.0,
+        "delayed_post_frames": 1748,
+        "delayed_pose_error_rad": 0.3703167131277189,
+        "delayed_front_reach_difference_m": 0.16104363349575052,
+        "delayed_min_actual_limit_margin_deg": 16.07586490452811,
+        "delayed_saturated_frames": 0
+      }
+    },
+    {
+      "height_m": 0.3,
+      "speed_m_s": 0.5,
+      "reference": {
+        "n": 10,
+        "passed": 10,
+        "complete": 10,
+        "failed": 0,
+        "mean_speed_rmse": 0.03574212634357167,
+        "pose_eligible_fraction": 0.5252071005917159,
+        "pose_active_fraction": 0.16497041420118344,
+        "post_complete_nonfoot_fraction": 0.0,
+        "delayed_post_frames": 1777,
+        "delayed_pose_error_rad": 0.40101024216658354,
+        "delayed_front_reach_difference_m": 0.07927216932548203,
+        "delayed_min_actual_limit_margin_deg": 14.166868012644565,
+        "delayed_saturated_frames": 0
+      },
+      "candidate": {
+        "n": 10,
+        "passed": 10,
+        "complete": 10,
+        "failed": 0,
+        "mean_speed_rmse": 0.031156808932960207,
+        "pose_eligible_fraction": 0.5352716873212583,
+        "pose_active_fraction": 0.18565300285986655,
+        "post_complete_nonfoot_fraction": 0.0,
+        "delayed_post_frames": 1770,
+        "delayed_pose_error_rad": 0.3676800377119732,
+        "delayed_front_reach_difference_m": 0.1586771929568497,
+        "delayed_min_actual_limit_margin_deg": 16.040334260465702,
+        "delayed_saturated_frames": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "before v3 code, after requested plan/context edits; no Markdown backup",
+  "files": {
+    "src/mjlab/tasks/velocity/config/lego2/__init__.py": "f42008af38feef6b3a16fbcf9c7c6c18bd4e4693b84285814c3b6917910ca021",
+    "docs/source/changelog.rst": "c0c3b0614d76696e581ab62384055367a1122dd7cac679461de7ff222009f540"
+  }
+}

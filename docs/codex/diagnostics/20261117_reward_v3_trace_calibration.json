@@ -1,0 +1,140 @@
+{
+  "archive_sha256": "775e111e57cf2e9296578f46eadcd058868059b52bccf9c709065bd80b248f4f",
+  "reward_candidate": "v3, one normalized default-leg-pose term weight -0.05",
+  "method": "Re-score existing v2 candidate traces with new pure gate and 50 consecutive valid frames; uses saved v2 scan eligibility flag at unchanged 3 cm threshold, not raw rays; no policy updates or new simulation",
+  "samples": [
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.030000.jsonl",
+      "episode": 0,
+      "frames": 412,
+      "eligible_frames": 211,
+      "active_frames": 5,
+      "active_fraction": 0.012135921977460384,
+      "active_climb_frames": 0,
+      "post_complete_plus_1s_active_fraction": 0.028248587623238564,
+      "mean_penalty_rate_when_active": -0.03450339287519455,
+      "mean_penalty_rate_all_frames": -0.000418730458477512,
+      "max_penalty_magnitude_rate": 0.034510690718889236
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.030000.jsonl",
+      "episode": 1,
+      "frames": 434,
+      "eligible_frames": 236,
+      "active_frames": 33,
+      "active_fraction": 0.07603686302900314,
+      "active_climb_frames": 0,
+      "post_complete_plus_1s_active_fraction": 0.19186046719551086,
+      "mean_penalty_rate_when_active": -0.03740411624312401,
+      "mean_penalty_rate_all_frames": -0.002844091970473528,
+      "max_penalty_magnitude_rate": 0.03747602552175522
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.030000.jsonl",
+      "episode": 2,
+      "frames": 425,
+      "eligible_frames": 226,
+      "active_frames": 36,
+      "active_fraction": 0.0847058817744255,
+      "active_climb_frames": 0,
+      "post_complete_plus_1s_active_fraction": 0.20338982343673706,
+      "mean_penalty_rate_when_active": -0.03519733250141144,
+      "mean_penalty_rate_all_frames": -0.0029814206063747406,
+      "max_penalty_magnitude_rate": 0.03523121029138565
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.300000.jsonl",
+      "episode": 0,
+      "frames": 411,
+      "eligible_frames": 212,
+      "active_frames": 29,
+      "active_fraction": 0.07055961340665817,
+      "active_climb_frames": 0,
+      "post_complete_plus_1s_active_fraction": 0.16201117634773254,
+      "mean_penalty_rate_when_active": -0.034925900399684906,
+      "mean_penalty_rate_all_frames": -0.002464357763528824,
+      "max_penalty_magnitude_rate": 0.034969910979270935
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.300000.jsonl",
+      "episode": 1,
+      "frames": 437,
+      "eligible_frames": 236,
+      "active_frames": 14,
+      "active_fraction": 0.032036613672971725,
+      "active_climb_frames": 0,
+      "post_complete_plus_1s_active_fraction": 0.07954545319080353,
+      "mean_penalty_rate_when_active": -0.03702305257320404,
+      "mean_penalty_rate_all_frames": -0.0011860934318974614,
+      "max_penalty_magnitude_rate": 0.037041809409856796
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.5/trace_0.300000.jsonl",
+      "episode": 2,
+      "frames": 423,
+      "eligible_frames": 227,
+      "active_frames": 21,
+      "active_fraction": 0.04964539036154747,
+      "active_climb_frames": 0,
+      "post_complete_plus_1s_active_fraction": 0.11797752976417542,
+      "mean_penalty_rate_when_active": -0.03580467775464058,
+      "mean_penalty_rate_all_frames": -0.0017775370506569743,
+      "max_penalty_magnitude_rate": 0.035831622779369354
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.3/trace_0.300000.jsonl",
+      "episode": 0,
+      "frames": 655,
+      "eligible_frames": 358,
+      "active_frames": 178,
+      "active_fraction": 0.27175572514533997,
+      "active_climb_frames": 0,
+      "post_complete_plus_1s_active_fraction": 0.5760517716407776,
+      "mean_penalty_rate_when_active": -0.03053041361272335,
+      "mean_penalty_rate_all_frames": -0.008296815678477287,
+      "max_penalty_magnitude_rate": 0.030617136508226395
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.3/trace_0.300000.jsonl",
+      "episode": 1,
+      "frames": 754,
+      "eligible_frames": 440,
+      "active_frames": 133,
+      "active_fraction": 0.1763925701379776,
+      "active_climb_frames": 0,
+      "post_complete_plus_1s_active_fraction": 0.30790960788726807,
+      "mean_penalty_rate_when_active": -0.025029215961694717,
+      "mean_penalty_rate_all_frames": -0.004414967726916075,
+      "max_penalty_magnitude_rate": 0.028758853673934937
+    },
+    {
+      "trace": "backups/reward_v2_continue_20261116_scKcS4/paired/candidate_0.3/trace_0.300000.jsonl",
+      "episode": 2,
+      "frames": 688,
+      "eligible_frames": 381,
+      "active_frames": 84,
+      "active_fraction": 0.12209302186965942,
+      "active_climb_frames": 0,
+      "post_complete_plus_1s_active_fraction": 0.2641509473323822,
+      "mean_penalty_rate_when_active": -0.030453437939286232,
+      "mean_penalty_rate_all_frames": -0.0037181524094194174,
+      "max_penalty_magnitude_rate": 0.03060990385711193
+    }
+  ],
+  "summary": {
+    "active_fraction_range": [
+      0.012135921977460384,
+      0.27175572514533997
+    ],
+    "max_active_climb_frames": 0,
+    "active_mean_penalty_rate_range": [
+      -0.03740411624312401,
+      -0.025029215961694717
+    ]
+  },
+  "limits": [
+    "This tests coverage and cost scale only, not trained v3 performance",
+    "Control-frame sampling and existing sensor thresholds limit contact conclusions",
+    "Delayed or lost contacts can disable the new cost; monitor active fraction together with errors"
+  ]
+}

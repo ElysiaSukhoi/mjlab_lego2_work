@@ -1,0 +1,10 @@
+{
+  "local_ssh_mock_only": true,
+  "real_remote_download": false,
+  "archive_roundtrip": true,
+  "repeat_preserves_old_download": true,
+  "four_comparisons_six_reports_and_traces": true,
+  "weights_cache_excluded": true,
+  "nonzero_remote_exit_stops_and_preserves_partial": true,
+  "source_model_preserved": true
+}

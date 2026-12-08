@@ -1,0 +1,14 @@
+{
+  "parent_checkpoint": "/home/ajifang/zrq/mjlab_lego2/logs/rsl_rl/lego2_blind_pit_reward_v2/2026-11-16_22-25-03_v2_continue_1024x1900_20261116_222451_3365307/model_2198.pt",
+  "parent_sha256": "27c1bdf3a05fa3455a16932dd4d5493fef526680575caee01e31a5c0d169248c",
+  "parent_iteration": 2198,
+  "actor_sha256": "a2647867a79aa3fad5ce1cbe8feb326f528a2abf1a8b7927733073cdbb2dd7ac",
+  "critic_sha256": "c17ed6af4b294fb66fb36ba5e01c8cdfcad1e9ac1f1a3510a51042adb332041d",
+  "optimizer_sha256": "ae1d8195d7c428a45d0061c3797ecf78f8f51fedf72f5e724ea711b214140a6f",
+  "actual_learning_rate": 7.593750000000004e-05,
+  "iteration": 0,
+  "env_step_counter": 0,
+  "transfer_type": "v3 fine-tuning: networks/optimizer retained; counters fresh",
+  "terrain_initial_level": 0,
+  "planned_new_samples": 48
+}

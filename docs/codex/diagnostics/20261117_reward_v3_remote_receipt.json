@@ -1,0 +1,28 @@
+{
+  "evidence_level": "user-pasted remote test summaries and completion line; raw files not downloaded",
+  "remote_evidence_dir": "/home/ajifang/zrq/backups/reward_v3_checks_20261117_gGYJeV",
+  "reported_on": "2026-11-17",
+  "cpu": {
+    "passed": 29,
+    "warnings": 4,
+    "duration_s": 54.37,
+    "warning_kind": "existing ONNX/TorchScript deprecations"
+  },
+  "gpu": {
+    "passed": 1,
+    "deselected": 4,
+    "duration_s": 14.68,
+    "name": "NVIDIA GeForce RTX 4090",
+    "driver_version": "550.144.03",
+    "reported_free_MiB": 23806,
+    "snapshot_time": "2026-11-17 20:38:42 Asia/Shanghai",
+    "other_compute_processes_shown": false
+  },
+  "software_verified_by_user_report": true,
+  "v3_training_completed": false,
+  "limits": [
+    "Raw test output/source hashes not independently rechecked locally",
+    "Resource snapshot must be rechecked at next launch",
+    "Software pass does not establish trained posture improvement"
+  ]
+}

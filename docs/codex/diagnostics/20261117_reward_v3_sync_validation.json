@@ -1,0 +1,41 @@
+{
+  "installer_checks": [
+    "fresh install/idempotence: all 56 hashes pass; registry backed up; model/env/context retained",
+    "unknown_source rejected without registry overwrite",
+    "unknown_new_file rejected without registry overwrite",
+    "symlink_target rejected without registry overwrite",
+    "corrupt_bundle rejected without registry overwrite"
+  ],
+  "remote_checker_mock_flows": [
+    {
+      "mode": "cpu",
+      "exit_code": 0,
+      "mock_uv_calls": 3
+    },
+    {
+      "mode": "gpu",
+      "exit_code": 0,
+      "mock_uv_calls": 5
+    },
+    {
+      "mode": "cpu_fail",
+      "exit_code": 7,
+      "mock_uv_calls": 3
+    },
+    {
+      "mode": "resource_fail",
+      "exit_code": 9,
+      "mock_uv_calls": 4
+    },
+    {
+      "mode": "gpu_fail",
+      "exit_code": 11,
+      "mock_uv_calls": 5
+    }
+  ],
+  "actual_remote_install_or_gpu_tests": false,
+  "bundle_sha256": "fe02c71425a20fa88775de8ed5be103fce0cfbc433314cd3d31456096e779d15",
+  "payload_files": 8,
+  "pre_sources": 50,
+  "post_sources": 56
+}

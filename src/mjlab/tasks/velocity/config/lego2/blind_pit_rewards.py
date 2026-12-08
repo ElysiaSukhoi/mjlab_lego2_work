@@ -1,6 +1,6 @@
-"""计算v2新增的姿态和机身离地高度代价。
+"""计算v2姿态与净空代价，以及v4的平地回平代价。
 
-blind_pit_reward_v2_env_cfg.py决定哪些函数启用，以及各自权重和阈值。
+各版blind_pit_reward_*_env_cfg.py决定代价的权重与阈值。
 本文件只返回每个环境的代价值；reward_manager.py乘权重和控制周期后汇总。
 地面扫描只供训练评分和评估使用，机器人选动作时仍使用原144维盲走输入。
 """
@@ -80,6 +80,17 @@ def minimum_base_clearance_l2(
   # 净空已截为非负，归一化缺口平方落在[0,1]；权重-2时最大加权速率为-2。
   deficit = (minimum_height - clearance).clamp_min(0) / minimum_height
   return torch.where(eligible, deficit.square(), 0.0)
+
+
+def flat_base_pitch_l2(
+  env: ManagerBasedRlEnv, sensor_name: str, max_ground_relief: float
+) -> torch.Tensor:
+  """扫描判平地时，对机身抬头或低头给连续的回平代价。"""
+  _, flat = _level_ground_clearance(env, sensor_name, max_ground_relief)
+  robot: Entity = env.scene["robot"]
+  # 前向重力投影的平方等于sin²(俯仰角)，零度时为零。
+  pitch_cost = robot.data.projected_gravity_b[:, 0].square()
+  return torch.where(flat, pitch_cost, 0.0)
 
 
 def base_clearance_eligible(

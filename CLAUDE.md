@@ -104,7 +104,10 @@ Added/Changed/Fixed categories. Reference issues with `:issue:\`123\``
   synchronization/check commands, with short explanations. Check device resources
   before simulation and use small local runs. Long remote training uses the
   screen name recorded in PROJECT_CONTEXT.
-- 远程服务器默认恢复SSH直接传输：先完成本地修改/验证，再提供明确文件清单、
+- 已验证的环境、接口和未改配置沿用现有证据。阶段3/4的新奖励候选先短训约1000～2000次更新，
+  由用户看Viser并反馈。Codex提供远程基本测试指令，用户执行并回传数据，再综合研判长训
+  资格。能连贯越台、继续行驶即可考虑扩量，轻微且不影响越台的问题可暂缓。见正式计划§6。
+- 远程服务器默认使用SCP/SSH直接传输：先完成本地修改/验证，再提供明确文件清单、
   备份与SCP/SSH同步及远程核验指令；以实际传输文件的内容校验值确认版本，保护旧训练结果。
   GitHub仅用于本地代码的可选版本管理，是否commit/push及何时进行均由用户决定，
   服务器同步和验证不以commit、push、GitHub连通或提交SHA为前置条件。
@@ -113,8 +116,12 @@ Added/Changed/Fixed categories. Reference issues with `:issue:\`123\``
   `~/zrq/mjlab_lego2/docs/codex/artifacts/`，不再散放到`~/zrq/`顶层。
   传输前备份目标同名文件，启动时明确源码目录与脚本路径；脚本应在切换工作目录前
   解析自身绝对路径，不能依赖用户启动时的当前目录来读取自身或相邻资源。
-  整理旧上传物时先备份并记录原路径/新路径/内容校验值，同名不同内容禁止覆盖；
+  部署源码按清单备份后更新；上传批次和归档中同名不同内容禁止覆盖。
+  整理旧上传物时先备份并记录原路径/新路径/内容校验值；
   历史副本可移至artifacts下独立历史目录，不删除，也不把未适配路径的旧脚本当当前入口执行。
+- 本地从远端服务器回传的测试数据统一存入源码根目录下的 `docs/codex/remote_results/`，
+  包括原始报告、轨迹、日志、压缩包和配套校验清单。下载指令明确该目录，按批次保留原包和
+  校验值。`docs/codex/backups/` 用于回退备份，本地派生分析放 `docs/codex/diagnostics/`。
 - Before a handoff, verify links, current/remote/experiment distinctions, obsolete
   decisions, and changed-file scope. Check whether existing sync archives contain
   older context files; do not let an old bundle overwrite the current handoff.
